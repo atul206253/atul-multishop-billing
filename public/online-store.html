@@ -457,13 +457,16 @@ text-align:center;
 padding:35px;
 color:var(--muted);
 }
+
+/* CUSTOMER LOGIN AND REGISTRATION */
 .auth-input{
 width:100%;
 padding:12px;
-border:1px solid #ddd;
+border:1px solid #dce3ed;
 border-radius:8px;
 margin-bottom:13px;
 outline:none;
+background:#fff;
 }
 .auth-input:focus{border-color:var(--primary2)}
 .auth-label{
@@ -477,8 +480,25 @@ border:0;
 background:none;
 color:var(--primary2);
 font-weight:800;
-padding:4px;
+padding:5px;
 }
+.auth-message{
+font-size:13px;
+margin-bottom:12px;
+color:#d62828;
+line-height:1.5;
+}
+.auth-submit{
+width:100%;
+padding:13px;
+border:0;
+border-radius:8px;
+background:var(--primary);
+color:#fff;
+font-weight:800;
+}
+.auth-submit:disabled{opacity:.6;cursor:wait}
+
 @media(max-width:1000px){
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .header{flex-wrap:wrap}
@@ -753,10 +773,11 @@ async function refreshCustomerSession() {
 const button = $("customerAccountBtn");
 
 try {
-const response = await fetch("/api/store/customer/me", {
+const response = await fetch("/api/store/customer/me",{
 method:"GET",
 credentials:"same-origin",
-cache:"no-store"
+cache:"no-store",
+headers:{"Accept":"application/json"}
 });
 
 const data = await response.json();
@@ -772,7 +793,8 @@ button.onclick = openCustomerAccount;
 button.textContent = "Login";
 button.onclick = () => openCustomerAuth("login");
 }
-} catch (error) {
+
+} catch(error) {
 currentCustomer = null;
 button.textContent = "Login";
 button.onclick = () => openCustomerAuth("login");
@@ -810,11 +832,9 @@ maxlength="150" placeholder="आपका Email Address">
 required minlength="8" maxlength="128"
 placeholder="कम से कम 8 अक्षर">
 
-<div id="customerAuthMessage"
-style="font-size:13px;margin-bottom:12px;color:#d62828"></div>
+<div id="customerAuthMessage" class="auth-message"></div>
 
-<button type="submit" id="customerAuthSubmit"
-class="add-btn" style="width:100%;padding:13px">
+<button type="submit" id="customerAuthSubmit" class="auth-submit">
 ${isRegister ? "Create Account" : "Login"}
 </button>
 </form>
@@ -822,11 +842,9 @@ ${isRegister ? "Create Account" : "Login"}
 <div style="text-align:center;margin-top:16px;font-size:13px">
 ${isRegister
 ? `पहले से Account है?
-<button type="button" class="auth-switch"
-onclick="openCustomerAuth('login')">Login करें</button>`
+<button type="button" class="auth-switch" onclick="openCustomerAuth('login')">Login करें</button>`
 : `नया Customer Account बनाना है?
-<button type="button" class="auth-switch"
-onclick="openCustomerAuth('register')">Registration करें</button>`
+<button type="button" class="auth-switch" onclick="openCustomerAuth('register')">Registration करें</button>`
 }
 </div>
 `);
@@ -886,9 +904,15 @@ return;
 }
 
 await refreshCustomerSession();
+
+if (!currentCustomer) {
+throw new Error("Login हुआ, लेकिन Customer Session नहीं मिला। कृपया दोबारा Login करें।");
+}
+
 closeModal();
-showToast("स्वागत है, " + (currentCustomer?.name || "Customer") + "!");
-} catch (error) {
+showToast("स्वागत है, " + currentCustomer.name + "!");
+
+} catch(error) {
 messageBox.textContent = error.message || "कृपया दोबारा कोशिश करें।";
 submitButton.disabled = false;
 submitButton.textContent = mode === "register" ? "Create Account" : "Login";
@@ -914,8 +938,8 @@ openModal(`
 आपका Customer Account सफलतापूर्वक Login है।
 </div>
 
-<button type="button" class="add-btn"
-style="width:100%;padding:13px;margin-top:15px"
+<button type="button" class="auth-submit"
+style="margin-top:15px;background:#c62828"
 onclick="customerLogout()">Logout</button>
 `);
 }
@@ -1392,7 +1416,7 @@ $("year").textContent = new Date().getFullYear();
 updateCartCount();
 loadStore();
 refreshCustomerSession();
-</script>
 
+</script>
 </body>
 </html>
