@@ -3,822 +3,1144 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#073b91">
-<title>Atul Jan Seva Kendra | Online Store</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b72">
+<title>Atul Jan Seva Kendra - Online Store</title>
+<meta name="description" content="Atul Jan Seva Kendra Online Store - Digital Products, Online Services and Useful Resources.">
 <style>
 :root{
---navy:#063b91;--blue:#0860d7;--deep:#062d70;
---orange:#ff941b;--ink:#092b62;--muted:#64748b;
---line:#dce6f5;--bg:#f4f7fc
+  --primary:#123b72;
+  --primary2:#1764b1;
+  --accent:#ff9f1c;
+  --dark:#172033;
+  --muted:#64748b;
+  --bg:#f4f7fb;
+  --white:#fff;
+  --border:#e5eaf1;
+  --green:#159957;
+  --shadow:0 8px 28px rgba(20,45,80,.09);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;background:var(--bg);color:var(--ink);
-font-family:Arial,"Noto Sans Devanagari",sans-serif;
-font-size:14px
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
 }
 button,input{font:inherit}
-button,a{cursor:pointer}
-a{color:inherit;text-decoration:none}
-
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
 .topbar{
-min-height:31px;background:#062e79;color:#fff;
-display:flex;align-items:center;justify-content:space-between;
-padding:5px 24px;font-size:13px;font-weight:700;gap:10px
+  background:#0d2c55;
+  color:#fff;
+  padding:9px 5%;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:13px;
 }
-.topbar .offer{color:#ffe329}
-.toplinks{display:flex;gap:17px}
-.toplinks a:hover{text-decoration:underline}
-
+.topbar a{color:#fff}
 .header{
-background:#fff;min-height:86px;padding:10px 24px;
-display:grid;grid-template-columns:minmax(300px,.95fr) minmax(300px,1.35fr) auto;
-gap:22px;align-items:center;border-bottom:1px solid #d7e1ef
+  background:#fff;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  gap:20px;
+  box-shadow:0 2px 12px rgba(0,0,0,.05);
 }
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
-.logo{
-width:108px;height:62px;display:flex;align-items:center;
-justify-content:center;position:relative;color:#07439b;
-font-weight:900;font-size:34px;letter-spacing:-3px;
-transform:skew(-7deg)
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:220px;
 }
-.logo:before{
-content:"";position:absolute;width:95px;height:40px;
-border:5px solid #f2c43c;border-right-color:transparent;
-border-radius:50%;transform:rotate(-22deg)
+.brand-logo{
+  width:55px;
+  height:55px;
+  border-radius:13px;
+  background:#edf4ff;
+  object-fit:contain;
+  padding:4px;
 }
-.logo small{font-size:13px;letter-spacing:-1px;color:#073b91}
-.brandname{font-size:28px;font-weight:800;white-space:nowrap;color:#073b91}
-.tagline{font-size:16px;font-style:italic;font-weight:700;margin-top:3px;color:#123d83}
-
-.searchbar{
-display:flex;height:49px;border:1px solid #a9c4eb;
-border-radius:13px;overflow:hidden;box-shadow:0 0 0 2px #eef4ff
+.brand-name{
+  font-size:19px;
+  font-weight:800;
+  color:var(--primary);
 }
-.searchbar input{
-min-width:0;flex:1;border:0;outline:0;padding:0 18px;font-size:15px
+.brand-tag{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
 }
-.searchbar button{
-border:4px solid #fff;border-radius:12px;
-background:#0759d1;color:white;width:57px;font-size:20px
+.search-wrap{
+  flex:1;
+  display:flex;
+  max-width:650px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  background:#f8fafc;
 }
-.account{
-display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;min-width:260px
+.search-wrap input{
+  width:100%;
+  border:0;
+  outline:0;
+  padding:13px 15px;
+  background:transparent;
 }
-.account button{
-border:1px solid #0a438f;border-radius:8px;padding:8px 10px;
-background:#fff;color:#063b91;font-weight:700
+.search-wrap button{
+  border:0;
+  background:var(--primary);
+  color:white;
+  padding:0 20px;
+  font-weight:bold;
 }
-.account .login{background:#073b91;color:#fff}
-.account .signup{background:#ff941b;color:white;border-color:#ff941b}
-.account button:hover,.searchbar button:hover{filter:brightness(1.08)}
-
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-left:auto;
+}
+.header-btn{
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px 13px;
+  background:#fff;
+  color:var(--primary);
+  font-weight:700;
+  white-space:nowrap;
+}
+.header-btn:hover{background:#edf4ff}
+.cart-btn{
+  background:var(--accent);
+  color:#222;
+  border:0;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:800;
+  white-space:nowrap;
+}
 .nav{
-min-height:43px;background:#07377f;color:#fff;
-display:flex;align-items:stretch;padding:0 24px;gap:0;
-position:sticky;top:0;z-index:10;box-shadow:0 2px 5px #0002
+  background:var(--primary);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:25px;
+  padding:13px 5%;
+  overflow-x:auto;
+  white-space:nowrap;
 }
-.nav a,.nav button{
-display:flex;align-items:center;padding:0 20px;
-color:white;background:transparent;border:0;font-weight:700;white-space:nowrap
-}
-.nav a:hover,.nav button:hover,.nav .active{background:#0865df}
-.nav .hamb{font-size:20px;padding:0 12px}
-.nav .hot{
-background:#e51d39;border-radius:12px;padding:2px 7px;
-font-size:11px;margin-left:5px
-}
-
-.layout{
-display:grid;grid-template-columns:235px minmax(0,1fr);
-gap:14px;padding:9px 24px 0;align-items:start
-}
-.sidebar{
-background:#fff;border:1px solid #e1e8f2;border-radius:8px;
-padding:0 0 8px;height:max-content;position:sticky;
-top:52px;overflow:hidden
-}
-.side-title{
-background:#073b91;color:#fff;padding:14px 15px;
-font-weight:800;font-size:15px
-}
-.sidebar a{
-display:flex;align-items:center;gap:13px;padding:12px 15px;
-font-size:14px;font-weight:600;border-bottom:1px solid #f0f3f8;
-transition:.15s
-}
-.sidebar a:hover{background:#edf4ff;color:#0759c7}
-.sidebar a.active{
-background:#e4efff;color:#0649a9;
-border-left:4px solid #ff941b;padding-left:11px;font-weight:800
-}
-.sideicon{width:24px;text-align:center;font-size:19px}
-
-main{min-width:0}
+.nav a{font-size:14px;font-weight:700}
+.nav a:hover{color:#ffd18a}
+.container{width:90%;max-width:1400px;margin:auto}
 .hero{
-height:200px;border-radius:10px;overflow:hidden;position:relative;
-background:linear-gradient(105deg,#0750b9,#0783ed 48%,#052f86);
-color:white;display:flex;align-items:center;justify-content:center;
-padding:20px 28px;box-shadow:0 2px 5px #0b397c22
+  margin:24px auto;
+  min-height:270px;
+  border-radius:18px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(115deg,#123b72,#2879c9);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  padding:35px 6%;
+  box-shadow:var(--shadow);
 }
-.hero:before{
-content:"";position:absolute;inset:0;
-background:radial-gradient(circle at 18% 80%,#2da7ff88,transparent 27%),
-radial-gradient(circle at 90% 15%,#12d8ff55,transparent 20%),
-linear-gradient(90deg,#002d7a55,transparent 45%,#001c6155)
+.hero-content{max-width:650px;position:relative;z-index:2}
+.hero h1{font-size:36px;line-height:1.2;margin:0 0 13px}
+.hero p{font-size:16px;line-height:1.7;margin:0 0 22px;color:#e7f1ff}
+.hero-btn{
+  background:var(--accent);
+  border:0;
+  color:#222;
+  padding:13px 23px;
+  border-radius:9px;
+  font-weight:800;
 }
-.hero-copy{
-position:relative;z-index:1;text-align:center;
-max-width:690px;margin:auto
-}
-.hero h1{font-size:39px;line-height:1.08;margin:0 0 5px;font-weight:900;letter-spacing:-1px}
-.hero h1 span{color:#ffdf26}
-.hero p{font-size:23px;font-weight:800;margin:0 0 15px}
-.hero-actions{display:flex;gap:12px;justify-content:center}
-.pill{
-border:0;border-radius:25px;padding:10px 22px;
-background:#ffcf24;color:#082c67;font-weight:800
-}
-.pill.outline{background:transparent;border:1px solid white;color:white}
 .hero-art{
-position:absolute;right:3%;bottom:12px;font-size:78px;
-filter:drop-shadow(0 5px 4px #001d5566)
+  position:absolute;
+  right:7%;
+  font-size:125px;
+  opacity:.9;
 }
-.hero-art .files{font-size:30px;display:block;text-align:center}
-.hero-person{
-position:absolute;left:4%;bottom:-10px;font-size:95px;
-filter:drop-shadow(0 3px 3px #00285c66)
-}
-.arrow{
-position:absolute;top:42%;z-index:2;border:0;border-radius:50%;
-width:38px;height:38px;background:#fff;color:#063b91;font-size:25px;line-height:1
-}
-.arrow.left{left:13px}
-.arrow.right{right:13px}
-.dots{
-position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
-display:flex;gap:9px
-}
-.dots i{width:9px;height:9px;background:#fff;border-radius:50%;opacity:.75}
-.dots i.on{background:#ffd52b;opacity:1}
-
-.sections{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:14px}
-.product-section{min-width:0}
+.section{margin:35px auto}
 .section-head{
-min-height:37px;border-radius:8px 8px 0 0;color:white;
-display:flex;align-items:center;justify-content:space-between;
-padding:8px 13px;font-size:18px;font-weight:800;
-background:linear-gradient(90deg,#06439b,#0874df)
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
 }
-.section-head.green{background:linear-gradient(90deg,#006c62,#008c5c)}
-.section-head a{font-size:12px;color:#fff}
-.products{
-display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-gap:8px;padding:9px 0 0
+.section-head h2{margin:0;font-size:23px;color:var(--primary)}
+.section-head button{
+  border:0;
+  background:none;
+  color:var(--primary2);
+  font-weight:800;
 }
-.product{
-background:#fff;border:1px solid #e1e8f2;border-radius:9px;
-padding:7px;min-width:0;box-shadow:0 2px 5px #0b367e12;
-position:relative
+.categories{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:3px 0 12px;
 }
-.product:hover{box-shadow:0 5px 15px #0b367e20;transform:translateY(-2px)}
-.product-art{
-height:72px;border-radius:6px;background:linear-gradient(135deg,#edf3ff,#dce8ff);
-display:flex;align-items:center;justify-content:center;font-size:48px;
-position:relative;overflow:hidden
+.category-btn{
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:#fff;
+  padding:10px 17px;
+  border-radius:30px;
+  color:#334155;
+  font-weight:700;
 }
-.product-art.pdf{color:#e22b36}
-.product-art.excel{color:#159b55}
-.product-art.design{color:#8846d7}
-.product-art.doc{color:#3274d4}
-.product-art .label{
-position:absolute;top:0;right:0;background:#e32642;color:#fff;
-border-radius:0 0 0 8px;padding:3px 8px;font-size:10px;font-weight:800
+.category-btn.active,.category-btn:hover{
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
 }
-.product-art .label.new{
-background:#21aa5c;left:0;right:auto;border-radius:0 0 8px 0
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
 }
-.product h3{font-size:13px;line-height:1.22;margin:7px 0 5px;min-height:32px;color:#082b63}
-.rating{color:#e5a500;font-weight:800;font-size:12px;margin:2px 0 5px}
-.rating small{color:#718096;font-weight:400}
-.price{font-weight:900;font-size:16px;color:#111;margin:4px 0 7px}
-.price del{font-size:12px;color:#8b929d;font-weight:400;margin-left:5px}
-.add{
-width:100%;border:0;border-radius:7px;background:#075bd0;color:#fff;
-padding:7px 3px;font-weight:800;font-size:12px
+.product-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
 }
-.add:hover{background:#03449f}
-.empty{
-padding:30px;text-align:center;color:#64748b;
-background:#fff;grid-column:1/-1;border-radius:8px
+.product-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
 }
-
-.promo-banners{
-display:grid;grid-template-columns:1fr 1.18fr;gap:10px;margin:14px 0 9px
+.product-image{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  background:#edf2f7;
 }
-.promo{
-min-height:65px;border-radius:8px;color:#fff;display:flex;
-align-items:center;padding:7px 16px;gap:12px;
-background:linear-gradient(100deg,#7020cf,#923ac2);overflow:hidden
+.product-placeholder{
+  height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  background:linear-gradient(135deg,#e8f1ff,#f7faff);
 }
-.promo.retail{background:linear-gradient(100deg,#00856d,#0aa58d)}
-.promo .big{font-size:35px}
-.promo strong{font-size:19px;display:block}
-.promo small{font-size:13px}
-.promo button{
-margin-left:auto;border:0;border-radius:20px;
-background:#ffcc24;color:#142b59;padding:8px 18px;
-font-weight:800;white-space:nowrap
+.product-info{padding:14px;display:flex;flex-direction:column;flex:1}
+.product-category{
+  color:var(--primary2);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:7px;
 }
-
-.trust{
-display:grid;grid-template-columns:repeat(4,1fr);
-background:#fff;padding:9px 10px;margin:0 -24px;
-justify-items:center;color:#092c62;font-weight:700
+.product-name{
+  font-size:16px;
+  font-weight:800;
+  line-height:1.4;
+  margin:0 0 8px;
+  min-height:43px;
 }
-.trust span{padding:0 12px;border-right:1px solid #153c78}
-.trust span:last-child{border:0}
-
-footer{background:#062d70;color:#fff;margin-top:0}
-.footergrid{
-display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr .85fr .8fr;
-padding:12px 24px;gap:12px
+.product-desc{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:12px;
+  flex:1;
 }
-.footergrid>div{border-right:1px solid #ffffff55;padding:0 10px}
-.footergrid>div:last-child{border:0}
-.footerbrand{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:800}
-.footerbrand .logo{width:58px;height:42px;color:white;font-size:22px}
-.footerbrand .logo:before{width:55px;height:25px;border-width:3px}
-.footergrid h4{margin:0 0 7px;font-size:13px}
-.footergrid p,.footergrid a{font-size:11px;line-height:1.8;margin:0;display:block}
-.copyright{text-align:center;padding:8px;border-top:1px solid #ffffff33;font-size:12px}
-
-.cart-float{
-position:fixed;right:20px;bottom:20px;background:#ff941b;color:#fff;
-border:0;border-radius:30px;padding:12px 17px;font-weight:800;
-box-shadow:0 4px 15px #0003;z-index:20
+.price-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.price{font-size:19px;font-weight:900;color:var(--primary)}
+.old-price{font-size:13px;color:#94a3b8;text-decoration:line-through}
+.product-actions{display:flex;gap:8px}
+.product-actions button{
+  flex:1;
+  border-radius:8px;
+  padding:10px 7px;
+  font-size:12px;
+  font-weight:800;
+}
+.view-btn{background:#edf4ff;color:var(--primary);border:1px solid #d6e6fb}
+.add-btn{background:var(--primary);color:#fff;border:1px solid var(--primary)}
+.add-btn:hover{background:var(--primary2)}
+.empty-state{
+  grid-column:1/-1;
+  background:#fff;
+  border:1px dashed #cbd5e1;
+  border-radius:12px;
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+}
+.banner-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.promo-banner{
+  background:linear-gradient(110deg,#174a83,#2583c7);
+  color:#fff;
+  min-height:155px;
+  border-radius:15px;
+  padding:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  overflow:hidden;
+}
+.promo-banner h3{font-size:21px;margin:0 0 8px}
+.promo-banner p{font-size:13px;margin:0;line-height:1.6;color:#e6f1ff}
+.promo-icon{font-size:60px;margin-left:10px}
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:35px auto;
+}
+.trust-item{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 10px;
+  text-align:center;
+}
+.trust-icon{font-size:28px;margin-bottom:8px}
+.trust-item strong{display:block;color:var(--primary);font-size:14px}
+.trust-item small{color:var(--muted);font-size:11px}
+.footer{
+  background:#102c50;
+  color:#fff;
+  padding:35px 5% 20px;
+  margin-top:45px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:25px;
+}
+.footer h3{margin-top:0}
+.footer p,.footer a{font-size:13px;line-height:1.8;color:#d6e2f0}
+.footer-links{display:flex;flex-direction:column;gap:5px}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.15);
+  text-align:center;
+  margin-top:25px;
+  padding-top:17px;
+  color:#cbd5e1;
+  font-size:12px;
+}
+.floating-cart{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:20;
+  border:0;
+  border-radius:50px;
+  padding:14px 20px;
+  background:var(--accent);
+  color:#222;
+  font-weight:900;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+.cart-count{
+  background:#d62828;
+  color:white;
+  border-radius:50px;
+  padding:3px 7px;
+  margin-left:5px;
+  font-size:11px;
+}
+.modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(10,20,35,.65);
+  z-index:50;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:#fff;
+  width:100%;
+  max-width:520px;
+  max-height:90vh;
+  overflow:auto;
+  border-radius:15px;
+  padding:22px;
+  position:relative;
+}
+.modal-close{
+  position:absolute;
+  right:14px;
+  top:12px;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:#edf2f7;
+  font-size:20px;
+}
+.modal h2{margin:0 35px 18px 0;color:var(--primary);font-size:21px}
+.modal-product-image{
+  width:100%;
+  max-height:240px;
+  object-fit:contain;
+  background:#f1f5f9;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+.cart-line{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.cart-line-info{flex:1}
+.cart-line-info strong{display:block;font-size:14px}
+.cart-line-info small{color:var(--muted)}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-controls button{
+  width:27px;height:27px;border:1px solid var(--border);
+  background:#f8fafc;border-radius:6px;
+}
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  font-size:18px;
+  font-weight:900;
+  margin:18px 0;
+}
+.notice{
+  background:#fff8e8;
+  border:1px solid #f5d99d;
+  border-radius:9px;
+  padding:12px;
+  font-size:12px;
+  color:#80530b;
+  line-height:1.6;
 }
 .toast{
-position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
-background:#102e5e;color:#fff;padding:11px 18px;border-radius:8px;
-opacity:0;pointer-events:none;transition:.25s;z-index:30
+  position:fixed;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#172033;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:9px;
+  z-index:100;
+  display:none;
+  font-size:13px;
+  box-shadow:var(--shadow);
+  max-width:90%;
+  text-align:center;
 }
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.modal{
-display:none;position:fixed;inset:0;background:#00163899;z-index:50;
-align-items:center;justify-content:center;padding:15px
+.toast.show{display:block}
+.loading{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
 }
-.modal.show{display:flex}
-.modalbox{
-background:white;border-radius:12px;width:min(420px,100%);
-padding:22px;box-shadow:0 15px 45px #00163855
+@media(max-width:1000px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .header{flex-wrap:wrap}
+  .search-wrap{order:3;max-width:none;flex-basis:100%}
 }
-.modalbox h2{margin:0 0 15px;color:#073b91}
-.modalbox input{
-width:100%;padding:12px;margin:6px 0;
-border:1px solid #ccd8e8;border-radius:7px
-}
-.modalbox button{
-padding:10px 14px;border:0;border-radius:7px;
-background:#075bd0;color:white;font-weight:700
-}
-.modalbox .close{float:right;background:#e9eef7;color:#123}
-
-@media(max-width:1150px){
-.header{grid-template-columns:1fr 1.2fr}
-.account{grid-column:1/-1;display:flex;justify-content:flex-end}
-.account button{min-width:120px}
-.layout{grid-template-columns:205px minmax(0,1fr)}
-.brandname{font-size:23px}
-.hero h1{font-size:32px}
-.sections{grid-template-columns:1fr}
-.products{grid-template-columns:repeat(4,minmax(0,1fr))}
-.footergrid{grid-template-columns:repeat(3,1fr)}
-}
-
-@media(max-width:760px){
-.topbar{padding:6px 10px;font-size:11px}
-.toplinks{display:none}
-.header{display:flex;flex-wrap:wrap;padding:10px;gap:10px}
-.brand{width:100%}
-.logo{width:75px;font-size:27px}
-.logo:before{width:70px}
-.brandname{font-size:21px}
-.tagline{font-size:13px}
-.searchbar{width:100%;height:43px}
-.account{width:100%;display:grid;grid-template-columns:repeat(4,1fr);min-width:0}
-.account button{min-width:0;padding:7px 3px;font-size:11px}
-.nav{overflow-x:auto;padding:0 5px;height:42px}
-.nav a,.nav button{padding:0 12px;font-size:12px}
-.layout{display:block;padding:9px 10px 0}
-.sidebar{
-display:none;position:relative;top:auto;
-margin-bottom:10px;max-height:65vh;overflow-y:auto
-}
-.sidebar.mobile-open{display:block}
-.hero{height:190px;padding:15px}
-.hero h1{font-size:27px}
-.hero p{font-size:16px}
-.hero-person{font-size:55px;left:2%}
-.hero-art{font-size:50px;right:2%}
-.hero-actions .pill{padding:8px 13px;font-size:12px}
-.sections{display:block}
-.product-section{margin-bottom:14px}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.product-art{height:85px}
-.product h3{font-size:13px}
-.promo-banners{grid-template-columns:1fr}
-.promo{height:60px}
-.promo strong{font-size:16px}
-.trust{margin:0 -10px;grid-template-columns:repeat(2,1fr);gap:8px;font-size:12px}
-.trust span{border:0}
-.footergrid{grid-template-columns:repeat(2,1fr);padding:12px 10px}
-.footergrid>div{border:0}
-.cart-float{right:10px;bottom:10px}
+@media(max-width:700px){
+  .topbar{padding:8px 4%;font-size:11px}
+  .header{padding:12px 4%;gap:10px}
+  .brand{min-width:0}
+  .brand-logo{width:43px;height:43px}
+  .brand-name{font-size:15px}
+  .brand-tag{font-size:9px}
+  .header-actions{gap:6px}
+  .header-btn{padding:8px;font-size:11px}
+  .cart-btn{padding:9px;font-size:12px}
+  .nav{padding:12px 4%;gap:19px}
+  .container{width:92%}
+  .hero{min-height:230px;padding:25px 6%;margin:17px auto}
+  .hero h1{font-size:25px}
+  .hero p{font-size:13px;max-width:75%}
+  .hero-art{font-size:75px;right:4%}
+  .section{margin:27px auto}
+  .section-head h2{font-size:19px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-image,.product-placeholder{height:145px}
+  .product-info{padding:10px}
+  .product-name{font-size:13px;min-height:37px}
+  .product-desc{font-size:11px}
+  .price{font-size:16px}
+  .old-price{font-size:11px}
+  .product-actions{gap:5px}
+  .product-actions button{font-size:10px;padding:9px 4px}
+  .banner-grid{grid-template-columns:1fr}
+  .promo-banner{min-height:125px;padding:18px}
+  .promo-banner h3{font-size:18px}
+  .promo-icon{font-size:45px}
+  .trust-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .trust-item{padding:14px 5px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .floating-cart{right:12px;bottom:12px;padding:12px 16px}
 }
 @media(max-width:380px){
-.brandname{font-size:18px}
-.hero h1{font-size:23px}
-.hero-art{opacity:.55}
-.hero-person{opacity:.65}
+  .header-btn{font-size:10px;padding:7px}
+  .brand-name{font-size:13px}
+  .product-grid{gap:8px}
+  .product-image,.product-placeholder{height:125px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="topbar">
-<span>Welcome to Atul Jan Seva Kendra!</span>
-<span class="offer">📣 Special Offer: Get 20% OFF on Digital Products 🎁</span>
-<div class="toplinks">
-<a href="#help">❔ Help</a>
-<a href="#track">▣ Track Order</a>
-<a href="#contact">☎ Contact</a>
-</div>
+  <div>Welcome to Atul Jan Seva Kendra Online Store</div>
+  <div>📞 <a id="topMobile" href="tel:7248855446">7248855446</a> &nbsp; | &nbsp; Digital Products & Online Services</div>
 </div>
 
 <header class="header">
-<a class="brand" href="#">
-<div class="logo">AJ<small>SK</small></div>
-<div>
-<div class="brandname">Atul Jan Seva Kendra</div>
-<div class="tagline">Online Store – Your Work, Our Priority</div>
-</div>
-</a>
+  <a href="/online-store" class="brand">
+    <img id="storeLogo" class="brand-logo" src="/logo.png" alt="Atul Jan Seva Kendra Logo">
+    <div>
+      <div class="brand-name" id="storeName">ATUL JAN SEVA KENDRA</div>
+      <div class="brand-tag" id="storeTagline">Online Store - Your Work, Our Priority</div>
+    </div>
+  </a>
 
-<form class="searchbar" id="searchForm">
-<input id="searchInput" placeholder="Search products, services, PDFs, templates..." aria-label="Search products">
-<button aria-label="Search">⌕</button>
-</form>
+  <form class="search-wrap" id="searchForm">
+    <input type="search" id="searchInput" placeholder="Search products and services...">
+    <button type="submit">Search</button>
+  </form>
 
-<div class="account">
-<button class="login" data-modal="Login">♟ Login</button>
-<button class="signup" data-modal="Sign Up">♟ Sign Up</button>
-<button data-modal="Retailer Login">▣ Retailer Login</button>
-<button data-modal="Seller Login">♟ Seller Login</button>
-</div>
+  <div class="header-actions">
+    <button class="header-btn" type="button" onclick="showInfo('Customer Login अभी उपलब्ध नहीं है।')">Login</button>
+    <button class="cart-btn" type="button" onclick="openCart()">🛒 Cart <span id="headerCartCount">0</span></button>
+  </div>
 </header>
 
 <nav class="nav">
-<button class="hamb" id="menuToggle" aria-label="Toggle categories menu">☰</button>
-<a class="active" href="#">⌂ Home</a>
-<a href="#products" id="allProductsLink">All Products</a>
-<a href="#offers">Offers <span class="hot">Hot</span></a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
+  <a href="/online-store">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#trending">Products</a>
+  <a href="#banners">Offers</a>
+  <a href="#footer">Contact Us</a>
 </nav>
 
-<div class="layout">
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1 id="heroTitle">Welcome to Our Online Store</h1>
+      <p id="heroText">आपकी जरूरत के डिजिटल प्रोडक्ट और ऑनलाइन सेवाएं अब एक ही जगह पर।</p>
+      <button class="hero-btn" type="button" onclick="scrollToProducts()">Explore Products →</button>
+    </div>
+    <div class="hero-art">🛍️</div>
+  </section>
 
-<aside class="sidebar" id="categories" aria-label="Product categories">
-<div class="side-title">☰　All Categories</div>
+  <section class="section" id="categories">
+    <div class="section-head">
+      <h2>Shop by Category</h2>
+    </div>
+    <div class="categories" id="categoryList">
+      <button class="category-btn active" data-category="all" type="button">All Products</button>
+    </div>
+  </section>
 
-<a href="#products" data-filter="PDF & eBooks">
-<span class="sideicon">▣</span>PDF & eBooks
-</a>
-<a href="#products" data-filter="Excel Templates">
-<span class="sideicon">🟩</span>Excel Templates
-</a>
-<a href="#products" data-filter="Design & Printables">
-<span class="sideicon">🎨</span>Design & Printables
-</a>
-<a href="#products" data-filter="Online Services">
-<span class="sideicon">🌐</span>Online Services
-</a>
-<a href="#products" data-filter="Software & Tools">
-<span class="sideicon">⚙</span>Software & Tools
-</a>
-<a href="#products" data-filter="Retailer Supplies">
-<span class="sideicon">🏪</span>Retailer Supplies
-</a>
-<a href="#products" data-filter="Education Material">
-<span class="sideicon">🎓</span>Education Material
-</a>
-<a href="#products" data-filter="Business Templates">
-<span class="sideicon">💼</span>Business Templates
-</a>
-<a href="#products" data-filter="More Categories">
-<span class="sideicon">•••</span>More Categories
-</a>
-</aside>
+  <section class="section" id="trending">
+    <div class="section-head">
+      <h2 id="productsHeading">Our Products & Services</h2>
+      <button type="button" onclick="showAllProducts()">View All →</button>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <div class="loading">Products लोड हो रहे हैं...</div>
+    </div>
+  </section>
 
-<main>
+  <section class="section" id="banners">
+    <div class="banner-grid" id="bannerGrid">
+      <div class="promo-banner">
+        <div>
+          <h3>Digital Products</h3>
+          <p>Useful digital resources and online services.</p>
+        </div>
+        <div class="promo-icon">💻</div>
+      </div>
+      <div class="promo-banner">
+        <div>
+          <h3>Atul Jan Seva Kendra</h3>
+          <p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p>
+        </div>
+        <div class="promo-icon">🏪</div>
+      </div>
+    </div>
+  </section>
 
-<section class="hero" aria-label="Store promotion">
-<button class="arrow left" id="prevSlide">‹</button>
-<div class="hero-person">👩🏻</div>
-
-<div class="hero-copy">
-<h1 id="heroTitle">Everything You Need, <span>Online</span></h1>
-<p id="heroSubtitle">Digital Products, Online Services & More</p>
-<div class="hero-actions">
-<button class="pill" onclick="document.querySelector('#products').scrollIntoView()">Explore Products ➜</button>
-<button class="pill outline" onclick="document.querySelector('#products').scrollIntoView()">View Services ➜</button>
-</div>
-</div>
-
-<div class="hero-art">
-<span class="files">📕　📗　☁️</span>💻🛒
-</div>
-
-<button class="arrow right" id="nextSlide">›</button>
-<div class="dots">
-<i class="on"></i><i></i><i></i><i></i>
-</div>
-</section>
-
-<div class="sections" id="products">
-
-<section class="product-section">
-<div class="section-head">🔥 Trending Products <a href="#products">View All →</a></div>
-<div class="products" id="trending"></div>
-</section>
-
-<section class="product-section">
-<div class="section-head green">⭐ New Arrivals <a href="#products">View All →</a></div>
-<div class="products" id="newArrivals"></div>
-</section>
-
-</div>
-
-<section class="promo-banners" id="offers">
-<div class="promo">
-<span class="big">🏬</span>
-<div>
-<strong>Become a Seller</strong>
-<small>Sell Your Digital Products & Services</small>
-</div>
-<button data-modal="Seller Registration">Join Now ➜</button>
-</div>
-
-<div class="promo retail">
-<span class="big">🤝</span>
-<div>
-<strong>Retailer Partner Program</strong>
-<small>Grow Your Business with Us</small>
-</div>
-<button data-modal="Retailer Registration">Join Now ➜</button>
-<span class="big">🏪</span>
-</div>
-</section>
-
+  <section class="trust-grid">
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <strong>Trusted Service</strong>
+      <small>Customer Support</small>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💻</div>
+      <strong>Digital Products</strong>
+      <small>Online Resources</small>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📞</div>
+      <strong>Customer Help</strong>
+      <small>Contact Support</small>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🏪</div>
+      <strong>Our Store</strong>
+      <small>Atul Jan Seva Kendra</small>
+    </div>
+  </section>
 </main>
-</div>
 
-<div class="trust">
-<span>🛡️　Secure Cashfree Payments</span>
-<span>⚡　Instant Digital Delivery</span>
-<span>✉️　Email Delivery</span>
-<span>🟢　WhatsApp Support</span>
-</div>
-
-<footer>
-<div class="footergrid">
-
-<div class="footerbrand">
-<div class="logo">AJ<small>SK</small></div>
-<div>
-Atul Jan Seva Kendra
-<p><i>Online Store – Your Work, Our Priority</i></p>
-</div>
-</div>
-
-<div id="contact">
-<h4>Customer Care</h4>
-<p>☎ +91 7248855446</p>
-<p>✉️ support@atuljansevakendra.in</p>
-</div>
-
-<div>
-<h4>Quick Links</h4>
-<a href="#">Home</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-<a href="#track">Track Order</a>
-</div>
-
-<div>
-<h4>For Partners</h4>
-<a href="#" data-modal="Seller Login">Seller Login</a>
-<a href="#" data-modal="Retailer Login">Retailer Login</a>
-</div>
-
-<div>
-<h4>Follow Us</h4>
-<p>▶️　f　✈️　🟢</p>
-</div>
-
-<div>
-<h4>Our Policies</h4>
-<a href="#privacy">Privacy Policy</a>
-<a href="#terms">Terms & Conditions</a>
-<a href="#refund">Return & Refund</a>
-</div>
-
-</div>
-
-<div class="copyright">
-© 2026 Atul Jan Seva Kendra. All Rights Reserved.
-<span style="float:right;margin-right:20px">Made with ❤️ in India 🇮🇳</span>
-</div>
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+    <div>
+      <h3 id="footerStoreName">Atul Jan Seva Kendra</h3>
+      <p id="footerTagline">Online Store - Your Work, Our Priority</p>
+      <p id="footerAddress">Akbarpur, Basrehar, Etawah, Uttar Pradesh</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <div class="footer-links">
+        <a href="/online-store">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#trending">Products</a>
+        <a href="#banners">Offers</a>
+      </div>
+    </div>
+    <div>
+      <h3>Contact Us</h3>
+      <p>Mobile: <a id="footerMobile" href="tel:7248855446">7248855446</a></p>
+      <p id="footerEmail"></p>
+      <a id="whatsappLink" href="https://wa.me/917248855446" target="_blank" rel="noopener">WhatsApp Support</a>
+    </div>
+  </div>
+  <div class="copyright">
+    © <span id="year"></span> Atul Jan Seva Kendra. All Rights Reserved.
+  </div>
 </footer>
 
-<button class="cart-float" id="cartButton">
-🛒 Cart (<span id="cartCount">0</span>)
+<button class="floating-cart" type="button" onclick="openCart()">
+  🛒 My Cart <span class="cart-count" id="floatingCartCount">0</span>
 </button>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" type="button" onclick="closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
-<div class="modal" id="modal">
-<div class="modalbox">
-<button class="close" id="closeModal">✕</button>
-<h2 id="modalTitle">Login</h2>
-<form id="modalForm">
-<input placeholder="Your Name" id="modalName">
-<input placeholder="Mobile Number" required inputmode="numeric" maxlength="10">
-<input placeholder="Email Address (optional)" type="email">
-<input placeholder="Password" type="password">
-<button type="submit">Continue</button>
-</form>
-<p style="font-size:11px;color:#64748b">
-यह डेमो फॉर्म है। वास्तविक Login/Signup के लिए backend और user database जोड़ना होगा।
-</p>
-</div>
-</div>
-
 <script>
+"use strict";
 
-const products=[
-{name:"Government Form PDF Pack",category:"PDF & eBooks",price:99,old:199,rating:"4.8",reviews:"1.2k",icon:"📕",kind:"pdf",tag:"Trending"},
-{name:"Excel Budget Template",category:"Excel Templates",price:149,old:249,rating:"4.7",reviews:"856",icon:"▦",kind:"excel",tag:"Trending"},
-{name:"Professional Resume Template",category:"Design & Printables",price:79,old:149,rating:"4.7",reviews:"620",icon:"📄",kind:"doc",tag:"Trending"},
-{name:"Certificate Design Template",category:"Design & Printables",price:59,old:99,rating:"4.6",reviews:"473",icon:"🏅",kind:"design",tag:"Trending"},
-{name:"Digital Planner (2025-26)",category:"PDF & eBooks",price:129,old:199,rating:"4.8",reviews:"320",icon:"📔",kind:"doc",tag:"New"},
-{name:"Accounting Excel Template",category:"Excel Templates",price:99,old:149,rating:"4.7",reviews:"278",icon:"📊",kind:"excel",tag:"New"},
-{name:"Online Form Assistance",category:"Online Services",price:199,old:299,rating:"4.9",reviews:"410",icon:"📋",kind:"doc",tag:"New"},
-{name:"Graphic Design Bundle",category:"Design & Printables",price:149,old:249,rating:"4.8",reviews:"275",icon:"🎨",kind:"design",tag:"New"}
-];
+const API_URL = "/api/store/catalog";
+const DEFAULT_MOBILE = "7248855446";
 
-let cart=[];
+let allProducts = [];
+let allBanners = [];
+let storeSettings = {};
+let activeCategory = "all";
+let searchTerm = "";
+let cart = loadCart();
 
-function card(p){
-return `
-<article class="product">
-<div class="product-art ${p.kind}">
-<span>${p.icon}</span>
-<span class="label ${p.tag==='New'?'new':''}">${p.tag}</span>
-</div>
-<h3>${p.name}</h3>
-<div class="rating">★ ${p.rating} <small>(${p.reviews})</small></div>
-<div class="price">₹${p.price} <del>₹${p.old}</del></div>
-<button class="add" data-add="${p.name}">🛒 Add to Cart</button>
-</article>`;
+const $ = (id) => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-function render(){
-document.getElementById('trending').innerHTML=products.slice(0,4).map(card).join('');
-document.getElementById('newArrivals').innerHTML=products.slice(4).map(card).join('');
+function safeImageURL(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(String(value), window.location.origin);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return url.href;
+  } catch {
+    return "";
+  }
 }
 
-render();
+function safeLinkURL(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(String(value), window.location.origin);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    return url.href;
+  } catch {
+    return "";
+  }
+}
 
-const sections=document.querySelector('.sections');
-const defaultSectionsHTML=sections.innerHTML;
+function money(value) {
+  const amount = Number(value || 0);
+  return "₹" + amount.toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
+}
 
-function setActiveCategory(cat){
-document.querySelectorAll('.sidebar [data-filter]').forEach(a=>{
-a.classList.toggle('active',a.dataset.filter===cat);
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function showInfo(message) {
+  showToast(message);
+}
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("atul_store_cart") || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem("atul_store_cart", JSON.stringify(cart));
+  } catch {}
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+  $("headerCartCount").textContent = count;
+  $("floatingCartCount").textContent = count;
+}
+
+function applySettings(settings) {
+  storeSettings = settings && typeof settings === "object" ? settings : {};
+
+  const storeName = storeSettings.store_name || "ATUL JAN SEVA KENDRA";
+  const tagline = storeSettings.tagline || "Online Store - Your Work, Our Priority";
+  const mobile = String(storeSettings.contact_mobile || DEFAULT_MOBILE).replace(/\s/g, "");
+  const email = storeSettings.contact_email || "";
+  const address = storeSettings.address || "Akbarpur, Basrehar, Etawah, Uttar Pradesh";
+  const logo = safeImageURL(storeSettings.logo_url);
+
+  $("storeName").textContent = storeName;
+  $("footerStoreName").textContent = storeName;
+  $("storeTagline").textContent = tagline;
+  $("footerTagline").textContent = tagline;
+  $("footerAddress").textContent = address;
+
+  $("topMobile").textContent = mobile;
+  $("topMobile").href = "tel:" + mobile;
+  $("footerMobile").textContent = mobile;
+  $("footerMobile").href = "tel:" + mobile;
+  $("footerEmail").textContent = email;
+
+  const digits = mobile.replace(/\D/g, "");
+  $("whatsappLink").href = "https://wa.me/" + (digits.length === 10 ? "91" + digits : digits);
+
+  if (logo) {
+    $("storeLogo").src = logo;
+  } else {
+    $("storeLogo").src = "/logo.png";
+  }
+
+  document.title = storeName + " - Online Store";
+}
+
+function renderCategories() {
+  const categories = [...new Set(
+    allProducts.map(product => String(product.category || "Other").trim()).filter(Boolean)
+  )];
+
+  const list = $("categoryList");
+  list.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className = "category-btn" + (activeCategory === "all" ? " active" : "");
+  allButton.type = "button";
+  allButton.textContent = "All Products";
+  allButton.dataset.category = "all";
+  list.appendChild(allButton);
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.className = "category-btn" + (activeCategory === category ? " active" : "");
+    button.type = "button";
+    button.textContent = category;
+    button.dataset.category = category;
+    list.appendChild(button);
+  });
+}
+
+function getFilteredProducts() {
+  return allProducts.filter(product => {
+    const category = String(product.category || "Other");
+    const matchesCategory = activeCategory === "all" || category === activeCategory;
+
+    const text = [
+      product.name,
+      product.category,
+      product.description,
+      product.product_type
+    ].join(" ").toLowerCase();
+
+    const matchesSearch = !searchTerm || text.includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+}
+
+function productImageHTML(product) {
+  const image = safeImageURL(product.image_url);
+  if (!image) {
+    return '<div class="product-placeholder">📦</div>';
+  }
+
+  return '<img class="product-image" src="' + escapeHTML(image) +
+    '" alt="' + escapeHTML(product.name || "Product") +
+    '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;product-placeholder&quot;>📦</div>\'">';
+}
+
+function renderProducts() {
+  const grid = $("productGrid");
+  const products = getFilteredProducts();
+
+  if (!products.length) {
+    grid.innerHTML = '<div class="empty-state"><div style="font-size:35px">🔎</div><h3>कोई Product नहीं मिला</h3><p>दूसरा नाम या Category Search करके देखें।</p></div>';
+    return;
+  }
+
+  grid.innerHTML = products.map(product => {
+    const id = escapeHTML(product.id);
+    const name = escapeHTML(product.name || "Product");
+    const category = escapeHTML(product.category || "Other");
+    const description = escapeHTML(product.description || "अधिक जानकारी के लिए View Details पर क्लिक करें।");
+    const price = money(product.price);
+    const oldPrice = Number(product.old_price || 0);
+    const oldPriceHTML = oldPrice > Number(product.price || 0)
+      ? '<span class="old-price">' + money(oldPrice) + '</span>'
+      : "";
+
+    return `
+      <article class="product-card">
+        ${productImageHTML(product)}
+        <div class="product-info">
+          <div class="product-category">${category}</div>
+          <h3 class="product-name">${name}</h3>
+          <div class="product-desc">${description}</div>
+          <div class="price-row">
+            <span class="price">${price}</span>
+            ${oldPriceHTML}
+          </div>
+          <div class="product-actions">
+            <button class="view-btn" type="button" data-view="${id}">View Details</button>
+            <button class="add-btn" type="button" data-add="${id}">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderBanners() {
+  const grid = $("bannerGrid");
+  const activeBanners = allBanners.filter(banner => banner.status === "active");
+
+  if (!activeBanners.length) return;
+
+  grid.innerHTML = activeBanners.map(banner => {
+    const title = escapeHTML(banner.title || "Special Offer");
+    const image = safeImageURL(banner.image_url);
+    const link = safeLinkURL(banner.link_url);
+    const imagePart = image
+      ? '<img src="' + escapeHTML(image) + '" alt="' + title + '" style="width:100%;height:150px;object-fit:cover;border-radius:10px">'
+      : '<div class="promo-icon">🎁</div>';
+
+    const content = `
+      <div style="flex:1;min-width:0">
+        <h3>${title}</h3>
+        <p>Atul Jan Seva Kendra Online Store</p>
+      </div>
+      ${imagePart}
+    `;
+
+    if (link) {
+      return '<a class="promo-banner" href="' + escapeHTML(link) + '" target="_blank" rel="noopener">' + content + '</a>';
+    }
+    return '<div class="promo-banner">' + content + '</div>';
+  }).join("");
+}
+
+async function loadStore() {
+  const grid = $("productGrid");
+  try {
+    const response = await fetch(API_URL, {
+      method: "GET",
+      headers: { "Accept": "application/json" },
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Store API response error");
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.message || "Store data load failed");
+    }
+
+    allProducts = Array.isArray(data.products) ? data.products : [];
+    allBanners = Array.isArray(data.banners) ? data.banners : [];
+
+    applySettings(data.settings || {});
+    renderCategories();
+    renderProducts();
+    renderBanners();
+
+  } catch (error) {
+    console.error("Store loading error:", error);
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:35px">⚠️</div>
+        <h3>Store अभी लोड नहीं हो पाया</h3>
+        <p>कृपया कुछ समय बाद दोबारा प्रयास करें।</p>
+        <button class="hero-btn" type="button" onclick="loadStore()">Retry</button>
+      </div>
+    `;
+  }
+}
+
+function findProduct(id) {
+  return allProducts.find(product => String(product.id) === String(id));
+}
+
+function addToCart(id) {
+  const product = findProduct(id);
+  if (!product) return;
+
+  const existing = cart.find(item => String(item.id) === String(id));
+  if (existing) {
+    existing.quantity = Math.min(99, Number(existing.quantity || 1) + 1);
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price || 0),
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  showToast("Product Cart में जोड़ दिया गया।");
+}
+
+function changeQuantity(id, change) {
+  const item = cart.find(entry => String(entry.id) === String(id));
+  if (!item) return;
+
+  item.quantity = Number(item.quantity || 1) + change;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(entry => String(entry.id) !== String(id));
+  } else if (item.quantity > 99) {
+    item.quantity = 99;
+  }
+
+  saveCart();
+  openCart();
+}
+
+function openModal(content) {
+  $("modalContent").innerHTML = content;
+  $("modalBackdrop").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  $("modalBackdrop").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+function backdropClose(event) {
+  if (event.target === $("modalBackdrop")) closeModal();
+}
+
+function showProductDetails(id) {
+  const product = findProduct(id);
+  if (!product) return;
+
+  const image = safeImageURL(product.image_url);
+  const imageHTML = image
+    ? '<img class="modal-product-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(product.name) + '">'
+    : '<div class="product-placeholder" style="border-radius:10px;margin-bottom:15px">📦</div>';
+
+  openModal(`
+    <h2>${escapeHTML(product.name || "Product Details")}</h2>
+    ${imageHTML}
+    <p style="color:#1764b1;font-weight:800">${escapeHTML(product.category || "Other")}</p>
+    <p style="line-height:1.7;color:#475569">${escapeHTML(product.description || "इस Product के बारे में अधिक जानकारी उपलब्ध नहीं है।")}</p>
+    <div style="font-size:22px;font-weight:900;color:#123b72;margin:15px 0">${money(product.price)}</div>
+    <button class="add-btn" style="width:100%;padding:13px" type="button" onclick="addToCart('${escapeHTML(product.id)}');closeModal()">Add to Cart</button>
+  `);
+}
+
+function openCart() {
+  if (!cart.length) {
+    openModal(`
+      <h2>🛒 आपका Cart</h2>
+      <div class="empty-state">
+        <div style="font-size:45px">🛒</div>
+        <h3>आपका Cart खाली है</h3>
+        <p>Products देखकर Cart में जोड़ें।</p>
+      </div>
+      <button class="hero-btn" style="width:100%" type="button" onclick="closeModal();scrollToProducts()">Explore Products</button>
+    `);
+    return;
+  }
+
+  const total = cart.reduce((sum, item) =>
+    sum + Number(item.price || 0) * Number(item.quantity || 0), 0
+  );
+
+  const lines = cart.map(item => `
+    <div class="cart-line">
+      <div class="cart-line-info">
+        <strong>${escapeHTML(item.name)}</strong>
+        <small>${money(item.price)} × ${Number(item.quantity)}</small>
+      </div>
+      <div class="qty-controls">
+        <button type="button" onclick="changeQuantity('${escapeHTML(item.id)}',-1)">−</button>
+        <strong>${Number(item.quantity)}</strong>
+        <button type="button" onclick="changeQuantity('${escapeHTML(item.id)}',1)">+</button>
+      </div>
+    </div>
+  `).join("");
+
+  openModal(`
+    <h2>🛒 आपका Cart</h2>
+    ${lines}
+    <div class="cart-total"><span>Total Amount</span><span>${money(total)}</span></div>
+    <div class="notice">
+      अभी Online Payment और Order Confirmation की सुविधा चालू नहीं है।
+      कृपया ऑर्डर देने से पहले WhatsApp पर संपर्क करें।
+    </div>
+    <button class="hero-btn" style="width:100%;margin-top:15px" type="button" onclick="contactOnWhatsApp()">WhatsApp पर Order पूछें</button>
+    <button type="button" style="width:100%;margin-top:9px;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff" onclick="clearCart()">Clear Cart</button>
+  `);
+}
+
+function clearCart() {
+  cart = [];
+  saveCart();
+  openCart();
+}
+
+function contactOnWhatsApp() {
+  const mobile = String(storeSettings.contact_mobile || DEFAULT_MOBILE).replace(/\D/g, "");
+  const phone = mobile.length === 10 ? "91" + mobile : mobile;
+  const lines = cart.map(item =>
+    item.name + " - Qty: " + item.quantity + " - " + money(item.price * item.quantity)
+  );
+  const total = cart.reduce((sum, item) =>
+    sum + Number(item.price || 0) * Number(item.quantity || 0), 0
+  );
+
+  const message = [
+    "Namaste, mujhe Atul Jan Seva Kendra Online Store se ye products chahiye:",
+    "",
+    ...lines,
+    "",
+    "Total: " + money(total),
+    "Kripya order ki jankari dein."
+  ].join("\n");
+
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+}
+
+function showAllProducts() {
+  activeCategory = "all";
+  searchTerm = "";
+  $("searchInput").value = "";
+  renderCategories();
+  renderProducts();
+  $("productsHeading").textContent = "All Products & Services";
+  scrollToProducts();
+}
+
+function scrollToProducts() {
+  $("trending").scrollIntoView({ behavior: "smooth" });
+}
+
+$("categoryList").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  activeCategory = button.dataset.category;
+  renderCategories();
+  renderProducts();
 });
-}
 
-function showAllProducts(){
-sections.innerHTML=defaultSectionsHTML;
-render();
-setActiveCategory('');
-sections.scrollIntoView({behavior:'smooth',block:'start'});
-}
+$("productGrid").addEventListener("click", event => {
+  const addButton = event.target.closest("[data-add]");
+  const viewButton = event.target.closest("[data-view]");
 
-function showFiltered(cat){
-
-setActiveCategory(cat);
-
-let found=[];
-
-if(cat==='More Categories'){
-found=products;
-}else{
-found=products.filter(p=>p.category===cat);
-}
-
-const title=cat==='More Categories'?'More Categories – All Products':cat;
-
-sections.innerHTML=`
-<section class="product-section" style="grid-column:1/-1">
-<div class="section-head">
-${title}
-<a href="#" id="showAllProducts">Show All →</a>
-</div>
-<div class="products" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-${found.length?found.map(card).join(''):'<div class="empty">इस Category में अभी कोई Product उपलब्ध नहीं है। जल्द ही नए Products जोड़े जाएंगे।</div>'}
-</div>
-</section>`;
-
-document.getElementById('showAllProducts').addEventListener('click',e=>{
-e.preventDefault();
-showAllProducts();
+  if (addButton) addToCart(addButton.dataset.add);
+  if (viewButton) showProductDetails(viewButton.dataset.view);
 });
 
-sections.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-document.addEventListener('click',e=>{
-
-const add=e.target.closest('[data-add]');
-
-if(add){
-const p=products.find(x=>x.name===add.dataset.add);
-if(p){
-cart.push(p);
-document.getElementById('cartCount').textContent=cart.length;
-notify(p.name+' cart में जोड़ दिया गया');
-}
-}
-
-const filter=e.target.closest('.sidebar [data-filter]');
-
-if(filter){
-e.preventDefault();
-showFiltered(filter.dataset.filter);
-
-if(window.matchMedia('(max-width:760px)').matches){
-document.querySelector('.sidebar').classList.remove('mobile-open');
-}
-}
-
-const modal=e.target.closest('[data-modal]');
-
-if(modal){
-e.preventDefault();
-openModal(modal.dataset.modal);
-}
-
+$("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  searchTerm = $("searchInput").value.trim();
+  activeCategory = "all";
+  renderCategories();
+  renderProducts();
+  $("productsHeading").textContent = searchTerm
+    ? "Search Results"
+    : "Our Products & Services";
+  scrollToProducts();
 });
 
-document.getElementById('allProductsLink').addEventListener('click',e=>{
-e.preventDefault();
-showAllProducts();
+$("searchInput").addEventListener("input", event => {
+  searchTerm = event.target.value.trim();
+  renderProducts();
 });
 
-document.getElementById('searchForm').addEventListener('submit',e=>{
-
-e.preventDefault();
-
-const q=document.getElementById('searchInput').value.trim().toLowerCase();
-
-const found=products.filter(p=>
-(p.name+' '+p.category).toLowerCase().includes(q)
-);
-
-setActiveCategory('');
-
-sections.innerHTML=`
-<section class="product-section" style="grid-column:1/-1">
-<div class="section-head">
-Search Results
-<a href="#" id="showAllProducts">Show All →</a>
-</div>
-<div class="products" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-${found.length?found.map(card).join(''):'<div class="empty">कोई matching product नहीं मिला।</div>'}
-</div>
-</section>`;
-
-document.getElementById('showAllProducts').addEventListener('click',e=>{
-e.preventDefault();
-showAllProducts();
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
 });
 
-sections.scrollIntoView({behavior:'smooth',block:'start'});
-
-});
-
-function notify(msg){
-const t=document.getElementById('toast');
-t.textContent=msg;
-t.classList.add('show');
-setTimeout(()=>t.classList.remove('show'),2200);
-}
-
-function openModal(title){
-document.getElementById('modalTitle').textContent=title;
-document.getElementById('modal').classList.add('show');
-}
-
-document.getElementById('closeModal').onclick=()=>{
-document.getElementById('modal').classList.remove('show');
-};
-
-document.getElementById('modal').addEventListener('click',e=>{
-if(e.target.id==='modal')e.currentTarget.classList.remove('show');
-});
-
-document.getElementById('modalForm').addEventListener('submit',e=>{
-e.preventDefault();
-notify('यह फॉर्म अभी demo है — backend जोड़ना बाकी है।');
-document.getElementById('modal').classList.remove('show');
-});
-
-document.getElementById('cartButton').onclick=()=>{
-
-if(!cart.length){
-notify('आपका cart अभी खाली है');
-return;
-}
-
-const total=cart.reduce((s,p)=>s+p.price,0);
-
-alert(
-'आपके Cart में:\n'+
-cart.map(p=>p.name+' — ₹'+p.price).join('\n')+
-'\n\nTotal: ₹'+total+
-'\n\nCheckout और Cashfree payment को backend integration के बाद चालू किया जाएगा।'
-);
-
-};
-
-const slides=[
-['Everything You Need, <span>Online</span>','Digital Products, Online Services & More'],
-['Smart Tools for Your <span>Business</span>','Templates, PDFs, Designs & Useful Services'],
-['Your Work, Our <span>Priority</span>','Easy Online Shopping at Atul Jan Seva Kendra'],
-['Shop Smart, Go <span>Digital</span>','Explore Products and Online Services']
-];
-
-let slide=0;
-
-function setSlide(){
-document.getElementById('heroTitle').innerHTML=slides[slide][0];
-document.getElementById('heroSubtitle').textContent=slides[slide][1];
-
-document.querySelectorAll('.dots i').forEach((d,i)=>{
-d.classList.toggle('on',i===slide);
-});
-}
-
-document.getElementById('nextSlide').onclick=()=>{
-slide=(slide+1)%slides.length;
-setSlide();
-};
-
-document.getElementById('prevSlide').onclick=()=>{
-slide=(slide+slides.length-1)%slides.length;
-setSlide();
-};
-
-document.getElementById('menuToggle').onclick=()=>{
-
-const s=document.querySelector('.sidebar');
-
-if(window.matchMedia('(max-width:760px)').matches){
-
-s.classList.toggle('mobile-open');
-
-if(s.classList.contains('mobile-open')){
-s.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-}else{
-
-document.querySelector('.layout').scrollIntoView({
-behavior:'smooth',
-block:'start'
-});
-
-}
-
-};
-
+$("year").textContent = new Date().getFullYear();
+updateCartCount();
+loadStore();
 </script>
 </body>
 </html>
