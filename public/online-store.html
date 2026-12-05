@@ -10,548 +10,132 @@
 
 <style>
 :root{
---primary:#123b72;
---primary2:#1764b1;
---accent:#ff9f1c;
---dark:#172033;
---muted:#64748b;
---bg:#f4f7fb;
---white:#fff;
---border:#e5eaf1;
---green:#159957;
---shadow:0 8px 28px rgba(20,45,80,.09);
+--primary:#123b72;--primary2:#1764b1;--accent:#ff9f1c;
+--dark:#172033;--muted:#64748b;--bg:#f4f7fb;
+--white:#fff;--border:#e5eaf1;--green:#159957;
+--shadow:0 8px 28px rgba(20,45,80,.09)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;
-font-family:Arial,Helvetica,sans-serif;
-background:var(--bg);
-color:var(--dark);
-}
-button,input{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.topbar{
-background:#0d2c55;
-color:#fff;
-padding:9px 5%;
-display:flex;
-justify-content:space-between;
-gap:12px;
-flex-wrap:wrap;
-font-size:13px;
-}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark)}
+button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+.topbar{background:#0d2c55;color:#fff;padding:9px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
 .topbar a{color:#fff}
-.header{
-background:#fff;
-padding:15px 5%;
-display:flex;
-align-items:center;
-gap:20px;
-box-shadow:0 2px 12px rgba(0,0,0,.05);
-}
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-min-width:220px;
-}
-.brand-logo{
-width:55px;
-height:55px;
-border-radius:13px;
-background:#edf4ff;
-object-fit:contain;
-padding:4px;
-}
-.brand-name{
-font-size:19px;
-font-weight:800;
-color:var(--primary);
-}
-.brand-tag{
-font-size:11px;
-color:var(--muted);
-margin-top:4px;
-}
-.search-wrap{
-flex:1;
-display:flex;
-max-width:650px;
-border:1px solid var(--border);
-border-radius:10px;
-overflow:hidden;
-background:#f8fafc;
-}
-.search-wrap input{
-width:100%;
-border:0;
-outline:0;
-padding:13px 15px;
-background:transparent;
-}
-.search-wrap button{
-border:0;
-background:var(--primary);
-color:white;
-padding:0 20px;
-font-weight:bold;
-}
-.header-actions{
-display:flex;
-align-items:center;
-gap:10px;
-margin-left:auto;
-}
-.header-btn{
-border:1px solid var(--border);
-border-radius:9px;
-padding:10px 13px;
-background:#fff;
-color:var(--primary);
-font-weight:700;
-white-space:nowrap;
-}
+.header{background:#fff;padding:15px 5%;display:flex;align-items:center;gap:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.brand{display:flex;align-items:center;gap:11px;min-width:220px}
+.brand-logo{width:55px;height:55px;border-radius:13px;background:#edf4ff;object-fit:contain;padding:4px}
+.brand-name{font-size:19px;font-weight:800;color:var(--primary)}
+.brand-tag{font-size:11px;color:var(--muted);margin-top:4px}
+.search-wrap{flex:1;display:flex;max-width:650px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#f8fafc}
+.search-wrap input{width:100%;border:0;outline:0;padding:13px 15px;background:transparent}
+.search-wrap button{border:0;background:var(--primary);color:white;padding:0 20px;font-weight:bold}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.header-btn{border:1px solid var(--border);border-radius:9px;padding:10px 13px;background:#fff;color:var(--primary);font-weight:700;white-space:nowrap}
 .header-btn:hover{background:#edf4ff}
-.cart-btn{
-background:var(--accent);
-color:#222;
-border:0;
-border-radius:9px;
-padding:11px 15px;
-font-weight:800;
-white-space:nowrap;
-}
-.nav{
-background:var(--primary);
-color:#fff;
-display:flex;
-align-items:center;
-gap:25px;
-padding:13px 5%;
-overflow-x:auto;
-white-space:nowrap;
-}
-.nav a{font-size:14px;font-weight:700}
-.nav a:hover{color:#ffd18a}
+.cart-btn{background:var(--accent);color:#222;border:0;border-radius:9px;padding:11px 15px;font-weight:800;white-space:nowrap}
+.nav{background:var(--primary);color:#fff;display:flex;align-items:center;gap:25px;padding:13px 5%;overflow-x:auto;white-space:nowrap}
+.nav a{font-size:14px;font-weight:700}.nav a:hover{color:#ffd18a}
 .container{width:90%;max-width:1400px;margin:auto}
-.hero{
-margin:24px auto;
-min-height:270px;
-border-radius:18px;
-overflow:hidden;
-position:relative;
-background:linear-gradient(115deg,#123b72,#2879c9);
-color:#fff;
-display:flex;
-align-items:center;
-padding:35px 6%;
-box-shadow:var(--shadow);
-}
+.hero{margin:24px auto;min-height:270px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(115deg,#123b72,#2879c9);color:#fff;display:flex;align-items:center;padding:35px 6%;box-shadow:var(--shadow)}
 .hero-content{max-width:650px;position:relative;z-index:2}
 .hero h1{font-size:36px;line-height:1.2;margin:0 0 13px}
 .hero p{font-size:16px;line-height:1.7;margin:0 0 22px;color:#e7f1ff}
-.hero-btn{
-background:var(--accent);
-border:0;
-color:#222;
-padding:13px 23px;
-border-radius:9px;
-font-weight:800;
-}
-.hero-art{
-position:absolute;
-right:7%;
-font-size:125px;
-opacity:.9;
-}
+.hero-btn{background:var(--accent);border:0;color:#222;padding:13px 23px;border-radius:9px;font-weight:800}
+.hero-art{position:absolute;right:7%;font-size:125px;opacity:.9}
 .section{margin:35px auto}
-.section-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:18px;
-}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
 .section-head h2{margin:0;font-size:23px;color:var(--primary)}
-.section-head button{
-border:0;
-background:none;
-color:var(--primary2);
-font-weight:800;
-}
-.categories{
-display:flex;
-gap:10px;
-overflow-x:auto;
-padding:3px 0 12px;
-}
-.category-btn{
-flex-shrink:0;
-border:1px solid var(--border);
-background:#fff;
-padding:10px 17px;
-border-radius:30px;
-color:#334155;
-font-weight:700;
-}
-.category-btn.active,.category-btn:hover{
-background:var(--primary);
-color:#fff;
-border-color:var(--primary);
-}
-.product-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:18px;
-}
-.product-card{
-background:#fff;
-border:1px solid var(--border);
-border-radius:13px;
-overflow:hidden;
-transition:.2s;
-display:flex;
-flex-direction:column;
-min-width:0;
-}
-.product-card:hover{
-transform:translateY(-4px);
-box-shadow:var(--shadow);
-}
-.product-image{
-width:100%;
-height:190px;
-object-fit:cover;
-background:#edf2f7;
-}
-.product-placeholder{
-height:190px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:65px;
-background:linear-gradient(135deg,#e8f1ff,#f7faff);
-}
+.section-head button{border:0;background:none;color:var(--primary2);font-weight:800}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 0 12px}
+.category-btn{flex-shrink:0;border:1px solid var(--border);background:#fff;padding:10px 17px;border-radius:30px;color:#334155;font-weight:700}
+.category-btn.active,.category-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:.2s;display:flex;flex-direction:column;min-width:0}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product-image{width:100%;height:190px;object-fit:cover;background:#edf2f7}
+.product-placeholder{height:190px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#e8f1ff,#f7faff)}
 .product-info{padding:14px;display:flex;flex-direction:column;flex:1}
-.product-category{
-color:var(--primary2);
-font-size:11px;
-font-weight:800;
-text-transform:uppercase;
-margin-bottom:7px;
-}
-.product-name{
-font-size:16px;
-font-weight:800;
-line-height:1.4;
-margin:0 0 8px;
-min-height:43px;
-}
-.product-desc{
-color:var(--muted);
-font-size:12px;
-line-height:1.5;
-margin-bottom:12px;
-flex:1;
-}
-.price-row{
-display:flex;
-align-items:center;
-gap:8px;
-margin-bottom:12px;
-}
+.product-category{color:var(--primary2);font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:7px}
+.product-name{font-size:16px;font-weight:800;line-height:1.4;margin:0 0 8px;min-height:43px}
+.product-desc{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px;flex:1}
+.price-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .price{font-size:19px;font-weight:900;color:var(--primary)}
 .old-price{font-size:13px;color:#94a3b8;text-decoration:line-through}
 .product-actions{display:flex;gap:8px}
-.product-actions button{
-flex:1;
-border-radius:8px;
-padding:10px 7px;
-font-size:12px;
-font-weight:800;
-}
+.product-actions button{flex:1;border-radius:8px;padding:10px 7px;font-size:12px;font-weight:800}
 .view-btn{background:#edf4ff;color:var(--primary);border:1px solid #d6e6fb}
 .add-btn{background:var(--primary);color:#fff;border:1px solid var(--primary)}
 .add-btn:hover{background:var(--primary2)}
-.empty-state{
-grid-column:1/-1;
-background:#fff;
-border:1px dashed #cbd5e1;
-border-radius:12px;
-padding:35px 15px;
-text-align:center;
-color:var(--muted);
-}
-.banner-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:18px;
-}
-.promo-banner{
-background:linear-gradient(110deg,#174a83,#2583c7);
-color:#fff;
-min-height:155px;
-border-radius:15px;
-padding:25px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-overflow:hidden;
-}
+.empty-state{grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:35px 15px;text-align:center;color:var(--muted)}
+.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.promo-banner{background:linear-gradient(110deg,#174a83,#2583c7);color:#fff;min-height:155px;border-radius:15px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;overflow:hidden}
 .promo-banner h3{font-size:21px;margin:0 0 8px}
 .promo-banner p{font-size:13px;margin:0;line-height:1.6;color:#e6f1ff}
-.promo-icon{font-size:60px;margin-left:10px}
-.trust-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:15px;
-margin:35px auto;
-}
-.trust-item{
-background:#fff;
-border:1px solid var(--border);
-border-radius:12px;
-padding:18px 10px;
-text-align:center;
-}
+.promo-icon{font-size:60px;margin-left:10px;flex-shrink:0}
+.banner-image{width:44%;max-width:220px;height:140px;object-fit:cover;border-radius:10px;background:#edf2f7}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:35px auto}
+.trust-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 10px;text-align:center}
 .trust-icon{font-size:28px;margin-bottom:8px}
 .trust-item strong{display:block;color:var(--primary);font-size:14px}
 .trust-item small{color:var(--muted);font-size:11px}
-.footer{
-background:#102c50;
-color:#fff;
-padding:35px 5% 20px;
-margin-top:45px;
-}
-.footer-grid{
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:25px;
-}
+.footer{background:#102c50;color:#fff;padding:35px 5% 20px;margin-top:45px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
 .footer h3{margin-top:0}
 .footer p,.footer a{font-size:13px;line-height:1.8;color:#d6e2f0}
 .footer-links{display:flex;flex-direction:column;gap:5px}
-.copyright{
-border-top:1px solid rgba(255,255,255,.15);
-text-align:center;
-margin-top:25px;
-padding-top:17px;
-color:#cbd5e1;
-font-size:12px;
-}
-.floating-cart{
-position:fixed;
-right:20px;
-bottom:20px;
-z-index:20;
-border:0;
-border-radius:50px;
-padding:14px 20px;
-background:var(--accent);
-color:#222;
-font-weight:900;
-box-shadow:0 5px 20px rgba(0,0,0,.2);
-}
-.cart-count{
-background:#d62828;
-color:white;
-border-radius:50px;
-padding:3px 7px;
-margin-left:5px;
-font-size:11px;
-}
-.modal-backdrop{
-display:none;
-position:fixed;
-inset:0;
-background:rgba(10,20,35,.65);
-z-index:50;
-align-items:center;
-justify-content:center;
-padding:15px;
-}
+.copyright{border-top:1px solid rgba(255,255,255,.15);text-align:center;margin-top:25px;padding-top:17px;color:#cbd5e1;font-size:12px}
+.floating-cart{position:fixed;right:20px;bottom:20px;z-index:20;border:0;border-radius:50px;padding:14px 20px;background:var(--accent);color:#222;font-weight:900;box-shadow:0 5px 20px rgba(0,0,0,.2)}
+.cart-count{background:#d62828;color:white;border-radius:50px;padding:3px 7px;margin-left:5px;font-size:11px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,35,.65);z-index:50;align-items:center;justify-content:center;padding:15px}
 .modal-backdrop.show{display:flex}
-.modal{
-background:#fff;
-width:100%;
-max-width:520px;
-max-height:90vh;
-overflow:auto;
-border-radius:15px;
-padding:22px;
-position:relative;
-}
-.modal-close{
-position:absolute;
-right:14px;
-top:12px;
-width:34px;
-height:34px;
-border:0;
-border-radius:50%;
-background:#edf2f7;
-font-size:20px;
-}
+.modal{background:#fff;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:15px;padding:22px;position:relative}
+.modal-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#edf2f7;font-size:20px}
 .modal h2{margin:0 35px 18px 0;color:var(--primary);font-size:21px}
-.modal-product-image{
-width:100%;
-max-height:240px;
-object-fit:contain;
-background:#f1f5f9;
-border-radius:10px;
-margin-bottom:15px;
-}
-.cart-line{
-display:flex;
-justify-content:space-between;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid var(--border);
-}
-.cart-line-info{flex:1}
-.cart-line-info strong{display:block;font-size:14px}
+.modal-product-image{width:100%;max-height:240px;object-fit:contain;background:#f1f5f9;border-radius:10px;margin-bottom:15px}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cart-line-info{flex:1}.cart-line-info strong{display:block;font-size:14px}
 .cart-line-info small{color:var(--muted)}
 .qty-controls{display:flex;align-items:center;gap:8px}
-.qty-controls button{
-width:27px;height:27px;border:1px solid var(--border);
-background:#f8fafc;border-radius:6px;
-}
-.cart-total{
-display:flex;
-justify-content:space-between;
-font-size:18px;
-font-weight:900;
-margin:18px 0;
-}
-.notice{
-background:#fff8e8;
-border:1px solid #f5d99d;
-border-radius:9px;
-padding:12px;
-font-size:12px;
-color:#80530b;
-line-height:1.6;
-}
-.toast{
-position:fixed;
-bottom:85px;
-left:50%;
-transform:translateX(-50%);
-background:#172033;
-color:#fff;
-padding:12px 18px;
-border-radius:9px;
-z-index:100;
-display:none;
-font-size:13px;
-box-shadow:var(--shadow);
-max-width:90%;
-text-align:center;
-}
+.qty-controls button{width:27px;height:27px;border:1px solid var(--border);background:#f8fafc;border-radius:6px}
+.cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:18px 0}
+.notice{background:#fff8e8;border:1px solid #f5d99d;border-radius:9px;padding:12px;font-size:12px;color:#80530b;line-height:1.6}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 18px;border-radius:9px;z-index:100;display:none;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}
 .toast.show{display:block}
-.loading{
-grid-column:1/-1;
-text-align:center;
-padding:35px;
-color:var(--muted);
-}
-
-/* CUSTOMER LOGIN AND REGISTRATION */
-.auth-input{
-width:100%;
-padding:12px;
-border:1px solid #dce3ed;
-border-radius:8px;
-margin-bottom:13px;
-outline:none;
-background:#fff;
-}
+.loading{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.auth-input{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:8px;margin-bottom:13px;outline:none;background:#fff}
 .auth-input:focus{border-color:var(--primary2)}
-.auth-label{
-display:block;
-font-size:13px;
-font-weight:700;
-margin-bottom:6px;
-}
-.auth-switch{
-border:0;
-background:none;
-color:var(--primary2);
-font-weight:800;
-padding:5px;
-}
-.auth-message{
-font-size:13px;
-margin-bottom:12px;
-color:#d62828;
-line-height:1.5;
-}
-.auth-submit{
-width:100%;
-padding:13px;
-border:0;
-border-radius:8px;
-background:var(--primary);
-color:#fff;
-font-weight:800;
-}
+.auth-label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.auth-switch{border:0;background:none;color:var(--primary2);font-weight:800;padding:5px}
+.auth-message{font-size:13px;margin-bottom:12px;color:#d62828;line-height:1.5}
+.auth-submit{width:100%;padding:13px;border:0;border-radius:8px;background:var(--primary);color:#fff;font-weight:800}
 .auth-submit:disabled{opacity:.6;cursor:wait}
-
-@media(max-width:1000px){
-.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.header{flex-wrap:wrap}
-.search-wrap{order:3;max-width:none;flex-basis:100%}
-}
+.image-error{display:flex;align-items:center;justify-content:center;background:#edf2f7;color:#64748b;border-radius:8px;min-height:90px;padding:15px;text-align:center;font-size:12px}
+@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header{flex-wrap:wrap}.search-wrap{order:3;max-width:none;flex-basis:100%}}
 @media(max-width:700px){
-.topbar{padding:8px 4%;font-size:11px}
-.header{padding:12px 4%;gap:10px}
-.brand{min-width:0}
-.brand-logo{width:43px;height:43px}
-.brand-name{font-size:15px}
-.brand-tag{font-size:9px}
-.header-actions{gap:6px}
-.header-btn{padding:8px;font-size:11px}
-.cart-btn{padding:9px;font-size:12px}
-.nav{padding:12px 4%;gap:19px}
-.container{width:92%}
-.hero{min-height:230px;padding:25px 6%;margin:17px auto}
-.hero h1{font-size:25px}
-.hero p{font-size:13px;max-width:75%}
-.hero-art{font-size:75px;right:4%}
-.section{margin:27px auto}
-.section-head h2{font-size:19px}
+.topbar{padding:8px 4%;font-size:11px}.header{padding:12px 4%;gap:10px}
+.brand{min-width:0}.brand-logo{width:43px;height:43px}.brand-name{font-size:15px}.brand-tag{font-size:9px}
+.header-actions{gap:6px}.header-btn{padding:8px;font-size:11px}.cart-btn{padding:9px;font-size:12px}
+.nav{padding:12px 4%;gap:19px}.container{width:92%}
+.hero{min-height:230px;padding:25px 6%;margin:17px auto}.hero h1{font-size:25px}
+.hero p{font-size:13px;max-width:75%}.hero-art{font-size:75px;right:4%}
+.section{margin:27px auto}.section-head h2{font-size:19px}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .product-image,.product-placeholder{height:145px}
-.product-info{padding:10px}
-.product-name{font-size:13px;min-height:37px}
-.product-desc{font-size:11px}
-.price{font-size:16px}
-.old-price{font-size:11px}
-.product-actions{gap:5px}
-.product-actions button{font-size:10px;padding:9px 4px}
-.banner-grid{grid-template-columns:1fr}
-.promo-banner{min-height:125px;padding:18px}
-.promo-banner h3{font-size:18px}
-.promo-icon{font-size:45px}
+.product-info{padding:10px}.product-name{font-size:13px;min-height:37px}
+.product-desc{font-size:11px}.price{font-size:16px}.old-price{font-size:11px}
+.product-actions{gap:5px}.product-actions button{font-size:10px;padding:9px 4px}
+.banner-grid{grid-template-columns:1fr}.promo-banner{min-height:125px;padding:15px}
+.promo-banner h3{font-size:18px}.promo-icon{font-size:45px}.banner-image{height:110px}
 .trust-grid{grid-template-columns:repeat(2,1fr);gap:9px}
-.trust-item{padding:14px 5px}
-.footer-grid{grid-template-columns:1fr 1fr}
+.trust-item{padding:14px 5px}.footer-grid{grid-template-columns:1fr 1fr}
 .footer-grid>div:first-child{grid-column:1/-1}
 .floating-cart{right:12px;bottom:12px;padding:12px 16px}
 }
-@media(max-width:380px){
-.header-btn{font-size:10px;padding:7px}
-.brand-name{font-size:13px}
-.product-grid{gap:8px}
-.product-image,.product-placeholder{height:125px}
-}
+@media(max-width:380px){.header-btn{font-size:10px;padding:7px}.brand-name{font-size:13px}.product-grid{gap:8px}.product-image,.product-placeholder{height:125px}}
 </style>
 </head>
 
 <body>
-
 <div class="topbar">
 <div>Welcome to Atul Jan Seva Kendra Online Store</div>
 <div>📞 <a id="topMobile" href="tel:7248855446">7248855446</a> &nbsp; | &nbsp; Digital Products & Online Services</div>
@@ -586,7 +170,6 @@ font-weight:800;
 </nav>
 
 <main class="container">
-
 <section class="hero">
 <div class="hero-content">
 <h1 id="heroTitle">Welcome to Our Online Store</h1>
@@ -597,9 +180,7 @@ font-weight:800;
 </section>
 
 <section class="section" id="categories">
-<div class="section-head">
-<h2>Shop by Category</h2>
-</div>
+<div class="section-head"><h2>Shop by Category</h2></div>
 <div class="categories" id="categoryList">
 <button class="category-btn active" data-category="all" type="button">All Products</button>
 </div>
@@ -617,46 +198,17 @@ font-weight:800;
 
 <section class="section" id="banners">
 <div class="banner-grid" id="bannerGrid">
-<div class="promo-banner">
-<div>
-<h3>Digital Products</h3>
-<p>Useful digital resources and online services.</p>
-</div>
-<div class="promo-icon">💻</div>
-</div>
-<div class="promo-banner">
-<div>
-<h3>Atul Jan Seva Kendra</h3>
-<p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p>
-</div>
-<div class="promo-icon">🏪</div>
-</div>
+<div class="promo-banner"><div><h3>Digital Products</h3><p>Useful digital resources and online services.</p></div><div class="promo-icon">💻</div></div>
+<div class="promo-banner"><div><h3>Atul Jan Seva Kendra</h3><p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p></div><div class="promo-icon">🏪</div></div>
 </div>
 </section>
 
 <section class="trust-grid">
-<div class="trust-item">
-<div class="trust-icon">🔒</div>
-<strong>Trusted Service</strong>
-<small>Customer Support</small>
-</div>
-<div class="trust-item">
-<div class="trust-icon">💻</div>
-<strong>Digital Products</strong>
-<small>Online Resources</small>
-</div>
-<div class="trust-item">
-<div class="trust-icon">📞</div>
-<strong>Customer Help</strong>
-<small>Contact Support</small>
-</div>
-<div class="trust-item">
-<div class="trust-icon">🏪</div>
-<strong>Our Store</strong>
-<small>Atul Jan Seva Kendra</small>
-</div>
+<div class="trust-item"><div class="trust-icon">🔒</div><strong>Trusted Service</strong><small>Customer Support</small></div>
+<div class="trust-item"><div class="trust-icon">💻</div><strong>Digital Products</strong><small>Online Resources</small></div>
+<div class="trust-item"><div class="trust-icon">📞</div><strong>Customer Help</strong><small>Contact Support</small></div>
+<div class="trust-item"><div class="trust-icon">🏪</div><strong>Our Store</strong><small>Atul Jan Seva Kendra</small></div>
 </section>
-
 </main>
 
 <footer class="footer" id="footer">
@@ -669,10 +221,7 @@ font-weight:800;
 <div>
 <h3>Quick Links</h3>
 <div class="footer-links">
-<a href="/online-store">Home</a>
-<a href="#categories">Categories</a>
-<a href="#trending">Products</a>
-<a href="#banners">Offers</a>
+<a href="/online-store">Home</a><a href="#categories">Categories</a><a href="#trending">Products</a><a href="#banners">Offers</a>
 </div>
 </div>
 <div>
@@ -682,14 +231,10 @@ font-weight:800;
 <a id="whatsappLink" href="https://wa.me/917248855446" target="_blank" rel="noopener">WhatsApp Support</a>
 </div>
 </div>
-<div class="copyright">
-© <span id="year"></span> Atul Jan Seva Kendra. All Rights Reserved.
-</div>
+<div class="copyright">© <span id="year"></span> Atul Jan Seva Kendra. All Rights Reserved.</div>
 </footer>
 
-<button class="floating-cart" type="button" onclick="openCart()">
-🛒 My Cart <span class="cart-count" id="floatingCartCount">0</span>
-</button>
+<button class="floating-cart" type="button" onclick="openCart()">🛒 My Cart <span class="cart-count" id="floatingCartCount">0</span></button>
 
 <div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
 <div class="modal" role="dialog" aria-modal="true">
@@ -697,410 +242,312 @@ font-weight:800;
 <div id="modalContent"></div>
 </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
-const API_URL = "/api/store/catalog";
-const DEFAULT_MOBILE = "7248855446";
+const API_URL="/api/store/catalog";
+const DEFAULT_MOBILE="7248855446";
 
-let allProducts = [];
-let allBanners = [];
-let storeSettings = {};
-let activeCategory = "all";
-let searchTerm = "";
-let cart = loadCart();
-let currentCustomer = null;
+let allProducts=[];
+let allBanners=[];
+let storeSettings={};
+let activeCategory="all";
+let searchTerm="";
+let cart=loadCart();
+let currentCustomer=null;
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-function escapeHTML(value) {
-return String(value ?? "").replace(/[&<>"']/g, char => ({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 })[char]);
 }
 
-function safeImageURL(value) {
-if (!value) return "";
-try {
-const url = new URL(String(value), window.location.origin);
-if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+/* Image URL ko safely handle karta hai.
+   Relative URL, https URL aur http URL sab support hain. */
+function safeImageURL(value){
+if(value===null||value===undefined)return "";
+let raw=String(value).trim();
+if(!raw)return "";
+raw=raw.replace(/^["']|["']$/g,"");
+if(raw.startsWith("//"))raw="https:"+raw;
+try{
+const url=new URL(raw,window.location.origin);
+if(!["http:","https:"].includes(url.protocol))return "";
 return url.href;
-} catch {
+}catch(error){
 return "";
 }
 }
 
-function safeLinkURL(value) {
-if (!value) return "";
-try {
-const url = new URL(String(value), window.location.origin);
-if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+function safeLinkURL(value){
+if(!value)return "";
+try{
+const url=new URL(String(value).trim(),window.location.origin);
+if(!["http:","https:"].includes(url.protocol))return "";
 return url.href;
-} catch {
-return "";
-}
+}catch(error){return ""}
 }
 
-function money(value) {
-const amount = Number(value || 0);
-return "₹" + amount.toLocaleString("en-IN", {
-maximumFractionDigits:2
-});
+function money(value){
+const amount=Number(value||0);
+return "₹"+amount.toLocaleString("en-IN",{maximumFractionDigits:2});
 }
 
-function showToast(message) {
-const toast = $("toast");
-toast.textContent = message;
+function showToast(message){
+const toast=$("toast");
+toast.textContent=message;
 toast.classList.add("show");
 clearTimeout(showToast.timer);
-showToast.timer = setTimeout(() => toast.classList.remove("show"),2600);
+showToast.timer=setTimeout(()=>toast.classList.remove("show"),2800);
 }
 
-function showInfo(message) {
-showToast(message);
-}
+function showInfo(message){showToast(message)}
 
 /* CUSTOMER ACCOUNT */
 
-async function refreshCustomerSession() {
-const button = $("customerAccountBtn");
-
-try {
-const response = await fetch("/api/store/customer/me",{
-method:"GET",
-credentials:"same-origin",
-cache:"no-store",
+async function refreshCustomerSession(){
+const button=$("customerAccountBtn");
+try{
+const response=await fetch("/api/store/customer/me",{
+method:"GET",credentials:"same-origin",cache:"no-store",
 headers:{"Accept":"application/json"}
 });
-
-const data = await response.json();
-
-currentCustomer = data.success && data.loggedIn
-? data.customer
-: null;
-
-if (currentCustomer) {
-button.textContent = "👤 " + currentCustomer.name;
-button.onclick = openCustomerAccount;
-} else {
-button.textContent = "Login";
-button.onclick = () => openCustomerAuth("login");
+const data=await response.json();
+currentCustomer=data.success&&data.loggedIn?data.customer:null;
+if(currentCustomer){
+button.textContent="👤 "+currentCustomer.name;
+button.onclick=openCustomerAccount;
+}else{
+button.textContent="Login";
+button.onclick=()=>openCustomerAuth("login");
 }
-
-} catch(error) {
-currentCustomer = null;
-button.textContent = "Login";
-button.onclick = () => openCustomerAuth("login");
+}catch(error){
+currentCustomer=null;
+button.textContent="Login";
+button.onclick=()=>openCustomerAuth("login");
 }
 }
 
-function openCustomerAuth(mode = "login") {
-const isRegister = mode === "register";
-
+function openCustomerAuth(mode="login"){
+const isRegister=mode==="register";
 openModal(`
-<h2>${isRegister ? "Customer Registration" : "Customer Login"}</h2>
-
+<h2>${isRegister?"Customer Registration":"Customer Login"}</h2>
 <form id="customerAuthForm">
-
-${isRegister ? `
+${isRegister?`
 <label class="auth-label">आपका नाम *</label>
-<input class="auth-input" name="name" type="text"
-required minlength="2" maxlength="100"
-placeholder="अपना पूरा नाम लिखें">
-` : ""}
-
+<input class="auth-input" name="name" type="text" required minlength="2" maxlength="100" placeholder="अपना पूरा नाम लिखें">
+`:""}
 <label class="auth-label">मोबाइल नंबर *</label>
-<input class="auth-input" name="mobile" type="tel"
-required maxlength="12" inputmode="numeric"
-placeholder="10 अंकों का मोबाइल नंबर">
-
-${isRegister ? `
+<input class="auth-input" name="mobile" type="tel" required maxlength="12" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर">
+${isRegister?`
 <label class="auth-label">Email (वैकल्पिक)</label>
-<input class="auth-input" name="email" type="email"
-maxlength="150" placeholder="आपका Email Address">
-` : ""}
-
+<input class="auth-input" name="email" type="email" maxlength="150" placeholder="आपका Email Address">
+`:""}
 <label class="auth-label">Password *</label>
-<input class="auth-input" name="password" type="password"
-required minlength="8" maxlength="128"
-placeholder="कम से कम 8 अक्षर">
-
+<input class="auth-input" name="password" type="password" required minlength="8" maxlength="128" placeholder="कम से कम 8 अक्षर">
 <div id="customerAuthMessage" class="auth-message"></div>
-
-<button type="submit" id="customerAuthSubmit" class="auth-submit">
-${isRegister ? "Create Account" : "Login"}
-</button>
+<button type="submit" id="customerAuthSubmit" class="auth-submit">${isRegister?"Create Account":"Login"}</button>
 </form>
-
 <div style="text-align:center;margin-top:16px;font-size:13px">
-${isRegister
-? `पहले से Account है?
-<button type="button" class="auth-switch" onclick="openCustomerAuth('login')">Login करें</button>`
-: `नया Customer Account बनाना है?
-<button type="button" class="auth-switch" onclick="openCustomerAuth('register')">Registration करें</button>`
-}
+${isRegister?`पहले से Account है? <button type="button" class="auth-switch" onclick="openCustomerAuth('login')">Login करें</button>`:`नया Customer Account बनाना है? <button type="button" class="auth-switch" onclick="openCustomerAuth('register')">Registration करें</button>`}
 </div>
 `);
-
-$("customerAuthForm").addEventListener("submit",event => {
-submitCustomerAuth(event,mode);
-});
+$("customerAuthForm").addEventListener("submit",event=>submitCustomerAuth(event,mode));
 }
 
-async function submitCustomerAuth(event,mode) {
+async function submitCustomerAuth(event,mode){
 event.preventDefault();
-
-const form = event.currentTarget;
-const submitButton = $("customerAuthSubmit");
-const messageBox = $("customerAuthMessage");
-const formData = new FormData(form);
-
-const payload = {
-mobile:String(formData.get("mobile") || "").trim(),
-password:String(formData.get("password") || "")
+const form=event.currentTarget;
+const submitButton=$("customerAuthSubmit");
+const messageBox=$("customerAuthMessage");
+const formData=new FormData(form);
+const payload={
+mobile:String(formData.get("mobile")||"").trim(),
+password:String(formData.get("password")||"")
 };
-
-if (mode === "register") {
-payload.name = String(formData.get("name") || "").trim();
-payload.email = String(formData.get("email") || "").trim();
+if(mode==="register"){
+payload.name=String(formData.get("name")||"").trim();
+payload.email=String(formData.get("email")||"").trim();
 }
-
-submitButton.disabled = true;
-submitButton.textContent = "Please wait...";
-messageBox.textContent = "";
-
-try {
-const endpoint = mode === "register"
-? "/api/store/customer/register"
-: "/api/store/customer/login";
-
-const response = await fetch(endpoint,{
-method:"POST",
-credentials:"same-origin",
-headers:{
-"Content-Type":"application/json",
-"Accept":"application/json"
-},
+submitButton.disabled=true;
+submitButton.textContent="Please wait...";
+messageBox.textContent="";
+try{
+const endpoint=mode==="register"?"/api/store/customer/register":"/api/store/customer/login";
+const response=await fetch(endpoint,{
+method:"POST",credentials:"same-origin",
+headers:{"Content-Type":"application/json","Accept":"application/json"},
 body:JSON.stringify(payload)
 });
-
-const data = await response.json();
-
-if (!response.ok || !data.success) {
-throw new Error(data.message || "Request सफल नहीं हुआ।");
-}
-
-if (mode === "register") {
+const data=await response.json();
+if(!response.ok||!data.success)throw new Error(data.message||"Request सफल नहीं हुआ।");
+if(mode==="register"){
 showToast("Registration सफल! अब Login करें।");
 openCustomerAuth("login");
 return;
 }
-
 await refreshCustomerSession();
-
-if (!currentCustomer) {
-throw new Error("Login हुआ, लेकिन Customer Session नहीं मिला। कृपया दोबारा Login करें।");
-}
-
+if(!currentCustomer)throw new Error("Login हुआ, लेकिन Customer Session नहीं मिला।");
 closeModal();
-showToast("स्वागत है, " + currentCustomer.name + "!");
-
-} catch(error) {
-messageBox.textContent = error.message || "कृपया दोबारा कोशिश करें।";
-submitButton.disabled = false;
-submitButton.textContent = mode === "register" ? "Create Account" : "Login";
+showToast("स्वागत है, "+currentCustomer.name+"!");
+}catch(error){
+messageBox.textContent=error.message||"कृपया दोबारा कोशिश करें।";
+submitButton.disabled=false;
+submitButton.textContent=mode==="register"?"Create Account":"Login";
 }
 }
 
-function openCustomerAccount() {
-if (!currentCustomer) {
-openCustomerAuth("login");
-return;
-}
-
+function openCustomerAccount(){
+if(!currentCustomer){openCustomerAuth("login");return}
 openModal(`
 <h2>👤 Customer Account</h2>
-
 <div style="background:#f4f7fb;padding:16px;border-radius:10px;margin-bottom:15px">
-<p style="margin:0 0 12px"><strong>नाम:</strong> ${escapeHTML(currentCustomer.name)}</p>
-<p style="margin:0 0 12px"><strong>मोबाइल:</strong> ${escapeHTML(currentCustomer.mobile)}</p>
-<p style="margin:0"><strong>Email:</strong> ${escapeHTML(currentCustomer.email || "उपलब्ध नहीं")}</p>
+<p><strong>नाम:</strong> ${escapeHTML(currentCustomer.name)}</p>
+<p><strong>मोबाइल:</strong> ${escapeHTML(currentCustomer.mobile)}</p>
+<p><strong>Email:</strong> ${escapeHTML(currentCustomer.email||"उपलब्ध नहीं")}</p>
 </div>
-
-<div class="notice">
-आपका Customer Account सफलतापूर्वक Login है।
-</div>
-
-<button type="button" class="auth-submit"
-style="margin-top:15px;background:#c62828"
-onclick="customerLogout()">Logout</button>
+<div class="notice">आपका Customer Account सफलतापूर्वक Login है।</div>
+<button type="button" class="auth-submit" style="margin-top:15px;background:#c62828" onclick="customerLogout()">Logout</button>
 `);
 }
 
-async function customerLogout() {
-try {
-const response = await fetch("/api/store/customer/logout",{
-method:"POST",
-credentials:"same-origin",
+async function customerLogout(){
+try{
+const response=await fetch("/api/store/customer/logout",{
+method:"POST",credentials:"same-origin",
 headers:{"Accept":"application/json"}
 });
-
-const data = await response.json();
-
-if (!response.ok || !data.success) {
-throw new Error(data.message || "Logout नहीं हो पाया।");
-}
-
-currentCustomer = null;
+const data=await response.json();
+if(!response.ok||!data.success)throw new Error(data.message||"Logout नहीं हो पाया।");
+currentCustomer=null;
 await refreshCustomerSession();
 closeModal();
 showToast("आप सफलतापूर्वक Logout हो गए हैं।");
-
-} catch(error) {
-showToast(error.message || "Logout में समस्या आई।");
-}
+}catch(error){showToast(error.message||"Logout में समस्या आई।")}
 }
 
 /* CART */
 
-function loadCart() {
-try {
-const saved = JSON.parse(localStorage.getItem("atul_store_cart") || "[]");
-return Array.isArray(saved) ? saved : [];
-} catch {
-return [];
-}
+function loadCart(){
+try{
+const saved=JSON.parse(localStorage.getItem("atul_store_cart")||"[]");
+return Array.isArray(saved)?saved:[];
+}catch(error){return []}
 }
 
-function saveCart() {
-try {
-localStorage.setItem("atul_store_cart",JSON.stringify(cart));
-} catch {}
+function saveCart(){
+try{localStorage.setItem("atul_store_cart",JSON.stringify(cart))}catch(error){}
 updateCartCount();
 }
 
-function updateCartCount() {
-const count = cart.reduce((sum,item) => sum + Number(item.quantity || 0),0);
-$("headerCartCount").textContent = count;
-$("floatingCartCount").textContent = count;
+function updateCartCount(){
+const count=cart.reduce((sum,item)=>sum+Number(item.quantity||0),0);
+$("headerCartCount").textContent=count;
+$("floatingCartCount").textContent=count;
 }
 
-/* STORE SETTINGS */
+/* SETTINGS AND LOGO */
 
-function applySettings(settings) {
-storeSettings = settings && typeof settings === "object" ? settings : {};
+function applySettings(settings){
+storeSettings=settings&&typeof settings==="object"?settings:{};
 
-const storeName = storeSettings.store_name || "ATUL JAN SEVA KENDRA";
-const tagline = storeSettings.tagline || "Online Store - Your Work, Our Priority";
-const mobile = String(storeSettings.contact_mobile || DEFAULT_MOBILE).replace(/\s/g,"");
-const email = storeSettings.contact_email || "";
-const address = storeSettings.address || "Akbarpur, Basrehar, Etawah, Uttar Pradesh";
-const logo = safeImageURL(storeSettings.logo_url);
+const storeName=storeSettings.store_name||"ATUL JAN SEVA KENDRA";
+const tagline=storeSettings.tagline||"Online Store - Your Work, Our Priority";
+const mobile=String(storeSettings.contact_mobile||DEFAULT_MOBILE).replace(/\s/g,"");
+const email=storeSettings.contact_email||"";
+const address=storeSettings.address||"Akbarpur, Basrehar, Etawah, Uttar Pradesh";
 
-$("storeName").textContent = storeName;
-$("footerStoreName").textContent = storeName;
-$("storeTagline").textContent = tagline;
-$("footerTagline").textContent = tagline;
-$("footerAddress").textContent = address;
+$("storeName").textContent=storeName;
+$("footerStoreName").textContent=storeName;
+$("storeTagline").textContent=tagline;
+$("footerTagline").textContent=tagline;
+$("footerAddress").textContent=address;
 
-$("topMobile").textContent = mobile;
-$("topMobile").href = "tel:" + mobile;
-$("footerMobile").textContent = mobile;
-$("footerMobile").href = "tel:" + mobile;
-$("footerEmail").textContent = email;
+$("topMobile").textContent=mobile;
+$("topMobile").href="tel:"+mobile;
+$("footerMobile").textContent=mobile;
+$("footerMobile").href="tel:"+mobile;
+$("footerEmail").textContent=email;
 
-const digits = mobile.replace(/\D/g,"");
-$("whatsappLink").href = "https://wa.me/" + (digits.length === 10 ? "91" + digits : digits);
+const digits=mobile.replace(/\D/g,"");
+$("whatsappLink").href="https://wa.me/"+(digits.length===10?"91"+digits:digits);
 
-$("storeLogo").src = logo || "/logo.png";
-document.title = storeName + " - Online Store";
+const logoURL=safeImageURL(storeSettings.logo_url);
+const logo=$("storeLogo");
+
+if(logoURL){
+logo.src=logoURL;
+logo.onerror=function(){
+this.onerror=null;
+this.src="/logo.png";
+};
+}else{
+logo.src="/logo.png";
+}
+
+document.title=storeName+" - Online Store";
 }
 
 /* CATEGORIES */
 
-function renderCategories() {
-const categories = [...new Set(
-allProducts.map(product => String(product.category || "Other").trim()).filter(Boolean)
-)];
-
-const list = $("categoryList");
-list.innerHTML = "";
-
-const allButton = document.createElement("button");
-allButton.className = "category-btn" + (activeCategory === "all" ? " active" : "");
-allButton.type = "button";
-allButton.textContent = "All Products";
-allButton.dataset.category = "all";
+function renderCategories(){
+const categories=[...new Set(allProducts.map(product=>String(product.category||"Other").trim()).filter(Boolean))];
+const list=$("categoryList");
+list.innerHTML="";
+const allButton=document.createElement("button");
+allButton.className="category-btn"+(activeCategory==="all"?" active":"");
+allButton.type="button";
+allButton.textContent="All Products";
+allButton.dataset.category="all";
 list.appendChild(allButton);
 
-categories.forEach(category => {
-const button = document.createElement("button");
-button.className = "category-btn" + (activeCategory === category ? " active" : "");
-button.type = "button";
-button.textContent = category;
-button.dataset.category = category;
+categories.forEach(category=>{
+const button=document.createElement("button");
+button.className="category-btn"+(activeCategory===category?" active":"");
+button.type="button";
+button.textContent=category;
+button.dataset.category=category;
 list.appendChild(button);
 });
 }
 
-function getFilteredProducts() {
-return allProducts.filter(product => {
-const category = String(product.category || "Other");
-const matchesCategory = activeCategory === "all" || category === activeCategory;
-
-const text = [
-product.name,
-product.category,
-product.description,
-product.product_type
-].join(" ").toLowerCase();
-
-const matchesSearch = !searchTerm || text.includes(searchTerm.toLowerCase());
-return matchesCategory && matchesSearch;
+function getFilteredProducts(){
+return allProducts.filter(product=>{
+const category=String(product.category||"Other");
+const matchesCategory=activeCategory==="all"||category===activeCategory;
+const text=[product.name,product.category,product.description,product.product_type].join(" ").toLowerCase();
+const matchesSearch=!searchTerm||text.includes(searchTerm.toLowerCase());
+return matchesCategory&&matchesSearch;
 });
 }
 
 /* PRODUCTS */
 
-function productImageHTML(product) {
-const image = safeImageURL(product.image_url);
-
-if (!image) {
-return '<div class="product-placeholder">📦</div>';
+function productImageHTML(product){
+const image=safeImageURL(product.image_url);
+if(!image)return '<div class="product-placeholder">📦</div>';
+return '<img class="product-image" src="'+escapeHTML(image)+'" alt="'+escapeHTML(product.name||"Product")+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;product-placeholder&quot;>📦</div>\'">';
 }
 
-return '<img class="product-image" src="' + escapeHTML(image) +
-'" alt="' + escapeHTML(product.name || "Product") +
-'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;product-placeholder&quot;>📦</div>\'">';
-}
-
-function renderProducts() {
-const grid = $("productGrid");
-const products = getFilteredProducts();
-
-if (!products.length) {
-grid.innerHTML = '<div class="empty-state"><div style="font-size:35px">🔎</div><h3>कोई Product नहीं मिला</h3><p>दूसरा नाम या Category Search करके देखें।</p></div>';
+function renderProducts(){
+const grid=$("productGrid");
+const products=getFilteredProducts();
+if(!products.length){
+grid.innerHTML='<div class="empty-state"><div style="font-size:35px">🔎</div><h3>कोई Product नहीं मिला</h3><p>दूसरा नाम या Category Search करके देखें।</p></div>';
 return;
 }
-
-grid.innerHTML = products.map(product => {
-const id = escapeHTML(product.id);
-const name = escapeHTML(product.name || "Product");
-const category = escapeHTML(product.category || "Other");
-const description = escapeHTML(product.description || "अधिक जानकारी के लिए View Details पर क्लिक करें।");
-const price = money(product.price);
-const oldPrice = Number(product.old_price || 0);
-const oldPriceHTML = oldPrice > Number(product.price || 0)
-? '<span class="old-price">' + money(oldPrice) + '</span>'
-: "";
-
+grid.innerHTML=products.map(product=>{
+const id=escapeHTML(product.id);
+const name=escapeHTML(product.name||"Product");
+const category=escapeHTML(product.category||"Other");
+const description=escapeHTML(product.description||"अधिक जानकारी के लिए View Details पर क्लिक करें।");
+const price=money(product.price);
+const oldPrice=Number(product.old_price||0);
+const oldPriceHTML=oldPrice>Number(product.price||0)?'<span class="old-price">'+money(oldPrice)+'</span>':"";
 return `
 <article class="product-card">
 ${productImageHTML(product)}
@@ -1108,170 +555,156 @@ ${productImageHTML(product)}
 <div class="product-category">${category}</div>
 <h3 class="product-name">${name}</h3>
 <div class="product-desc">${description}</div>
-<div class="price-row">
-<span class="price">${price}</span>
-${oldPriceHTML}
-</div>
+<div class="price-row"><span class="price">${price}</span>${oldPriceHTML}</div>
 <div class="product-actions">
 <button class="view-btn" type="button" data-view="${id}">View Details</button>
 <button class="add-btn" type="button" data-add="${id}">Add to Cart</button>
 </div>
 </div>
-</article>
-`;
+</article>`;
 }).join("");
 }
 
-/* BANNERS */
+/* BANNERS - ADMIN SE IMAGE URL */
 
-function renderBanners() {
-const grid = $("bannerGrid");
-const activeBanners = allBanners.filter(banner => banner.status === "active");
+function renderBanners(){
+const grid=$("bannerGrid");
+const banners=Array.isArray(allBanners)?allBanners:[];
 
-if (!activeBanners.length) return;
-
-grid.innerHTML = activeBanners.map(banner => {
-const title = escapeHTML(banner.title || "Special Offer");
-const image = safeImageURL(banner.image_url);
-const link = safeLinkURL(banner.link_url);
-
-const imagePart = image
-? '<img src="' + escapeHTML(image) + '" alt="' + title + '" style="width:100%;height:150px;object-fit:cover;border-radius:10px">'
-: '<div class="promo-icon">🎁</div>';
-
-const content = `
-<div style="flex:1;min-width:0">
-<h3>${title}</h3>
-<p>Atul Jan Seva Kendra Online Store</p>
-</div>
-${imagePart}
-`;
-
-if (link) {
-return '<a class="promo-banner" href="' + escapeHTML(link) + '" target="_blank" rel="noopener">' + content + '</a>';
+if(!banners.length){
+grid.innerHTML=`
+<div class="promo-banner"><div><h3>Digital Products</h3><p>Useful digital resources and online services.</p></div><div class="promo-icon">💻</div></div>
+<div class="promo-banner"><div><h3>Atul Jan Seva Kendra</h3><p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p></div><div class="promo-icon">🏪</div></div>`;
+return;
 }
 
-return '<div class="promo-banner">' + content + '</div>';
+grid.innerHTML=banners.map(banner=>{
+const title=escapeHTML(banner.title||"Special Offer");
+const image=safeImageURL(banner.image_url);
+const link=safeLinkURL(banner.link_url);
+
+const imagePart=image
+?'<img class="banner-image" src="'+escapeHTML(image)+'" alt="'+title+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;promo-icon&quot;>🎁</div>\'">'
+:'<div class="promo-icon">🎁</div>';
+
+const content='<div style="flex:1;min-width:0"><h3>'+title+'</h3><p>Atul Jan Seva Kendra Online Store</p></div>'+imagePart;
+
+if(link){
+return '<a class="promo-banner" href="'+escapeHTML(link)+'" target="_blank" rel="noopener">'+content+'</a>';
+}
+return '<div class="promo-banner">'+content+'</div>';
 }).join("");
 }
 
-/* LOAD STORE */
+/* LOAD STORE DATA */
 
-async function loadStore() {
-const grid = $("productGrid");
+async function loadStore(){
+const grid=$("productGrid");
+grid.innerHTML='<div class="loading">Store लोड हो रहा है...</div>';
 
-try {
-const response = await fetch(API_URL,{
+try{
+const response=await fetch(API_URL,{
 method:"GET",
 headers:{"Accept":"application/json"},
 cache:"no-store"
 });
 
-if (!response.ok) throw new Error("Store API response error");
+if(!response.ok)throw new Error("Catalog API Error: "+response.status);
 
-const data = await response.json();
+const data=await response.json();
+if(!data.success)throw new Error(data.message||"Store data load failed");
 
-if (!data.success) throw new Error(data.message || "Store data load failed");
+allProducts=Array.isArray(data.products)?data.products:[];
+allBanners=Array.isArray(data.banners)?data.banners:[];
 
-allProducts = Array.isArray(data.products) ? data.products : [];
-allBanners = Array.isArray(data.banners) ? data.banners : [];
+/* API se aayi settings ko apply karein */
+applySettings(data.settings||{});
 
-applySettings(data.settings || {});
+/* Banner aur products ko render karein */
 renderCategories();
 renderProducts();
 renderBanners();
 
-} catch(error) {
-console.error("Store loading error:",error);
+/* Debug ke liye browser console mein data */
+console.log("Store catalog loaded:",{
+products:allProducts.length,
+banners:allBanners.length,
+settings:data.settings
+});
 
-grid.innerHTML = `
+}catch(error){
+console.error("Store loading error:",error);
+grid.innerHTML=`
 <div class="empty-state">
 <div style="font-size:35px">⚠️</div>
 <h3>Store अभी लोड नहीं हो पाया</h3>
-<p>कृपया कुछ समय बाद दोबारा प्रयास करें।</p>
+<p>${escapeHTML(error.message)}</p>
 <button class="hero-btn" type="button" onclick="loadStore()">Retry</button>
-</div>
-`;
+</div>`;
 }
 }
 
 /* CART FUNCTIONS */
 
-function findProduct(id) {
-return allProducts.find(product => String(product.id) === String(id));
+function findProduct(id){
+return allProducts.find(product=>String(product.id)===String(id));
 }
 
-function addToCart(id) {
-const product = findProduct(id);
-if (!product) return;
-
-const existing = cart.find(item => String(item.id) === String(id));
-
-if (existing) {
-existing.quantity = Math.min(99,Number(existing.quantity || 1) + 1);
-} else {
-cart.push({
-id:product.id,
-name:product.name,
-price:Number(product.price || 0),
-quantity:1
-});
+function addToCart(id){
+const product=findProduct(id);
+if(!product)return;
+const existing=cart.find(item=>String(item.id)===String(id));
+if(existing){
+existing.quantity=Math.min(99,Number(existing.quantity||1)+1);
+}else{
+cart.push({id:product.id,name:product.name,price:Number(product.price||0),quantity:1});
 }
-
 saveCart();
 showToast("Product Cart में जोड़ दिया गया।");
 }
 
-function changeQuantity(id,change) {
-const item = cart.find(entry => String(entry.id) === String(id));
-if (!item) return;
-
-item.quantity = Number(item.quantity || 1) + change;
-
-if (item.quantity <= 0) {
-cart = cart.filter(entry => String(entry.id) !== String(id));
-} else if (item.quantity > 99) {
-item.quantity = 99;
-}
-
+function changeQuantity(id,change){
+const item=cart.find(entry=>String(entry.id)===String(id));
+if(!item)return;
+item.quantity=Number(item.quantity||1)+change;
+if(item.quantity<=0)cart=cart.filter(entry=>String(entry.id)!==String(id));
+else if(item.quantity>99)item.quantity=99;
 saveCart();
 openCart();
 }
 
 /* MODAL */
 
-function openModal(content) {
-$("modalContent").innerHTML = content;
+function openModal(content){
+$("modalContent").innerHTML=content;
 $("modalBackdrop").classList.add("show");
-document.body.style.overflow = "hidden";
+document.body.style.overflow="hidden";
 }
 
-function closeModal() {
+function closeModal(){
 $("modalBackdrop").classList.remove("show");
-document.body.style.overflow = "";
+document.body.style.overflow="";
 }
 
-function backdropClose(event) {
-if (event.target === $("modalBackdrop")) closeModal();
+function backdropClose(event){
+if(event.target===$("modalBackdrop"))closeModal();
 }
 
 /* PRODUCT DETAILS */
 
-function showProductDetails(id) {
-const product = findProduct(id);
-if (!product) return;
-
-const image = safeImageURL(product.image_url);
-
-const imageHTML = image
-? '<img class="modal-product-image" src="' + escapeHTML(image) + '" alt="' + escapeHTML(product.name) + '">'
-: '<div class="product-placeholder" style="border-radius:10px;margin-bottom:15px">📦</div>';
+function showProductDetails(id){
+const product=findProduct(id);
+if(!product)return;
+const image=safeImageURL(product.image_url);
+const imageHTML=image
+?'<img class="modal-product-image" src="'+escapeHTML(image)+'" alt="'+escapeHTML(product.name)+'" onerror="this.outerHTML=\'<div class=&quot;product-placeholder&quot;>📦</div>\'">'
+:'<div class="product-placeholder" style="border-radius:10px;margin-bottom:15px">📦</div>';
 
 openModal(`
-<h2>${escapeHTML(product.name || "Product Details")}</h2>
+<h2>${escapeHTML(product.name||"Product Details")}</h2>
 ${imageHTML}
-<p style="color:#1764b1;font-weight:800">${escapeHTML(product.category || "Other")}</p>
-<p style="line-height:1.7;color:#475569">${escapeHTML(product.description || "इस Product के बारे में अधिक जानकारी उपलब्ध नहीं है।")}</p>
+<p style="color:#1764b1;font-weight:800">${escapeHTML(product.category||"Other")}</p>
+<p style="line-height:1.7;color:#475569">${escapeHTML(product.description||"इस Product के बारे में अधिक जानकारी उपलब्ध नहीं है।")}</p>
 <div style="font-size:22px;font-weight:900;color:#123b72;margin:15px 0">${money(product.price)}</div>
 <button class="add-btn" style="width:100%;padding:13px" type="button" onclick="addToCart('${escapeHTML(product.id)}');closeModal()">Add to Cart</button>
 `);
@@ -1279,144 +712,111 @@ ${imageHTML}
 
 /* CART DISPLAY */
 
-function openCart() {
-if (!cart.length) {
+function openCart(){
+if(!cart.length){
 openModal(`
 <h2>🛒 आपका Cart</h2>
-<div class="empty-state">
-<div style="font-size:45px">🛒</div>
-<h3>आपका Cart खाली है</h3>
-<p>Products देखकर Cart में जोड़ें।</p>
-</div>
+<div class="empty-state"><div style="font-size:45px">🛒</div><h3>आपका Cart खाली है</h3><p>Products देखकर Cart में जोड़ें।</p></div>
 <button class="hero-btn" style="width:100%" type="button" onclick="closeModal();scrollToProducts()">Explore Products</button>
 `);
 return;
 }
 
-const total = cart.reduce((sum,item) =>
-sum + Number(item.price || 0) * Number(item.quantity || 0),0
-);
-
-const lines = cart.map(item => `
+const total=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.quantity||0),0);
+const lines=cart.map(item=>`
 <div class="cart-line">
-<div class="cart-line-info">
-<strong>${escapeHTML(item.name)}</strong>
-<small>${money(item.price)} × ${Number(item.quantity)}</small>
-</div>
+<div class="cart-line-info"><strong>${escapeHTML(item.name)}</strong><small>${money(item.price)} × ${Number(item.quantity)}</small></div>
 <div class="qty-controls">
 <button type="button" onclick="changeQuantity('${escapeHTML(item.id)}',-1)">−</button>
 <strong>${Number(item.quantity)}</strong>
 <button type="button" onclick="changeQuantity('${escapeHTML(item.id)}',1)">+</button>
 </div>
-</div>
-`).join("");
+</div>`).join("");
 
 openModal(`
 <h2>🛒 आपका Cart</h2>
 ${lines}
 <div class="cart-total"><span>Total Amount</span><span>${money(total)}</span></div>
-<div class="notice">
-अभी Online Payment और Order Confirmation की सुविधा चालू नहीं है।
-कृपया ऑर्डर देने से पहले WhatsApp पर संपर्क करें।
-</div>
+<div class="notice">अभी Online Payment और Order Confirmation की सुविधा चालू नहीं है। कृपया ऑर्डर देने से पहले WhatsApp पर संपर्क करें।</div>
 <button class="hero-btn" style="width:100%;margin-top:15px" type="button" onclick="contactOnWhatsApp()">WhatsApp पर Order पूछें</button>
 <button type="button" style="width:100%;margin-top:9px;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff" onclick="clearCart()">Clear Cart</button>
 `);
 }
 
-function clearCart() {
-cart = [];
+function clearCart(){
+cart=[];
 saveCart();
 openCart();
 }
 
-function contactOnWhatsApp() {
-const mobile = String(storeSettings.contact_mobile || DEFAULT_MOBILE).replace(/\D/g,"");
-const phone = mobile.length === 10 ? "91" + mobile : mobile;
-
-const lines = cart.map(item =>
-item.name + " - Qty: " + item.quantity + " - " + money(item.price * item.quantity)
-);
-
-const total = cart.reduce((sum,item) =>
-sum + Number(item.price || 0) * Number(item.quantity || 0),0
-);
-
-const message = [
+function contactOnWhatsApp(){
+const mobile=String(storeSettings.contact_mobile||DEFAULT_MOBILE).replace(/\D/g,"");
+const phone=mobile.length===10?"91"+mobile:mobile;
+const lines=cart.map(item=>item.name+" - Qty: "+item.quantity+" - "+money(item.price*item.quantity));
+const total=cart.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.quantity||0),0);
+const message=[
 "Namaste, mujhe Atul Jan Seva Kendra Online Store se ye products chahiye:",
-"",
-...lines,
-"",
-"Total: " + money(total),
-"Kripya order ki jankari dein."
+"",...lines,"","Total: "+money(total),"Kripya order ki jankari dein."
 ].join("\n");
-
-window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message),"_blank","noopener");
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
 
-/* SEARCH AND NAVIGATION */
+/* SEARCH */
 
-function showAllProducts() {
-activeCategory = "all";
-searchTerm = "";
-$("searchInput").value = "";
+function showAllProducts(){
+activeCategory="all";
+searchTerm="";
+$("searchInput").value="";
 renderCategories();
 renderProducts();
-$("productsHeading").textContent = "All Products & Services";
+$("productsHeading").textContent="All Products & Services";
 scrollToProducts();
 }
 
-function scrollToProducts() {
+function scrollToProducts(){
 $("trending").scrollIntoView({behavior:"smooth"});
 }
 
-$("categoryList").addEventListener("click",event => {
-const button = event.target.closest("[data-category]");
-if (!button) return;
-
-activeCategory = button.dataset.category;
+$("categoryList").addEventListener("click",event=>{
+const button=event.target.closest("[data-category]");
+if(!button)return;
+activeCategory=button.dataset.category;
 renderCategories();
 renderProducts();
 });
 
-$("productGrid").addEventListener("click",event => {
-const addButton = event.target.closest("[data-add]");
-const viewButton = event.target.closest("[data-view]");
-
-if (addButton) addToCart(addButton.dataset.add);
-if (viewButton) showProductDetails(viewButton.dataset.view);
+$("productGrid").addEventListener("click",event=>{
+const addButton=event.target.closest("[data-add]");
+const viewButton=event.target.closest("[data-view]");
+if(addButton)addToCart(addButton.dataset.add);
+if(viewButton)showProductDetails(viewButton.dataset.view);
 });
 
-$("searchForm").addEventListener("submit",event => {
+$("searchForm").addEventListener("submit",event=>{
 event.preventDefault();
-searchTerm = $("searchInput").value.trim();
-activeCategory = "all";
+searchTerm=$("searchInput").value.trim();
+activeCategory="all";
 renderCategories();
 renderProducts();
-
-$("productsHeading").textContent = searchTerm
-? "Search Results"
-: "Our Products & Services";
-
+$("productsHeading").textContent=searchTerm?"Search Results":"Our Products & Services";
 scrollToProducts();
 });
 
-$("searchInput").addEventListener("input",event => {
-searchTerm = event.target.value.trim();
+$("searchInput").addEventListener("input",event=>{
+searchTerm=event.target.value.trim();
 renderProducts();
 });
 
-document.addEventListener("keydown",event => {
-if (event.key === "Escape") closeModal();
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")closeModal();
 });
 
 /* INITIAL LOAD */
 
-$("year").textContent = new Date().getFullYear();
+$("year").textContent=new Date().getFullYear();
 updateCartCount();
 loadStore();
 refreshCustomerSession();
-
 </script>
 </body>
 </html>
