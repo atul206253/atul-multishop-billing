@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -458,7 +457,6 @@ padding:35px;
 color:var(--muted);
 }
 
-/* CUSTOMER LOGIN AND REGISTRATION */
 .auth-input{
 width:100%;
 padding:12px;
@@ -763,8 +761,18 @@ clearTimeout(showToast.timer);
 showToast.timer = setTimeout(() => toast.classList.remove("show"),2600);
 }
 
-function showInfo(message) {
-showToast(message);
+function scrollToProducts() {
+const el = $("trending");
+if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+function showAllProducts() {
+activeCategory = "all";
+searchTerm = "";
+if ($("searchInput")) $("searchInput").value = "";
+renderCategories();
+renderProducts();
+scrollToProducts();
 }
 
 /* CUSTOMER ACCOUNT */
@@ -990,6 +998,36 @@ function updateCartCount() {
 const count = cart.reduce((sum,item) => sum + Number(item.quantity || 0),0);
 $("headerCartCount").textContent = count;
 $("floatingCartCount").textContent = count;
+}
+
+function clearCart() {
+cart = [];
+saveCart();
+openCart();
+showToast("Cart खाली कर दिया गया है।");
+}
+
+function contactOnWhatsApp() {
+const mobile = String(storeSettings.contact_mobile || DEFAULT_MOBILE).replace(/\D/g,"");
+const waNumber = mobile.length === 10 ? "91" + mobile : (mobile || "917248855446");
+
+const total = cart.reduce((sum,item) =>
+sum + Number(item.price || 0) * Number(item.quantity || 0),0
+);
+
+const lines = cart.map(item =>
+`• ${item.name} (${money(item.price)} × ${Number(item.quantity)})`
+).join("\n");
+
+const customerInfo = currentCustomer
+? `\nCustomer: ${currentCustomer.name} (${currentCustomer.mobile})`
+: "";
+
+const message =
+`नमस्ते ${storeSettings.store_name || "Atul Jan Seva Kendra"},\nमैं निम्नलिखित items का order करना चाहता/चाहती हूँ:\n\n${lines}\n\nTotal Amount: ${money(total)}${customerInfo}`;
+
+const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+window.open(url, "_blank", "noopener");
 }
 
 /* STORE SETTINGS */
@@ -1320,103 +1358,51 @@ ${lines}
 कृपया ऑर्डर देने से पहले WhatsApp पर संपर्क करें।
 </div>
 <button class="hero-btn" style="width:100%;margin-top:15px" type="button" onclick="contactOnWhatsApp()">WhatsApp पर Order पूछें</button>
-<button type="button" style="width:100%;margin-top:9px;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff" onclick="clearCart()">Clear Cart</button>
+<button type="button" style="width:100%;margin-top:9px;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#334155;font-weight:700" onclick="clearCart()">Cart खाली करें</button>
 `);
 }
 
-function clearCart() {
-cart = [];
-saveCart();
-openCart();
-}
+/* EVENTS & INIT */
 
-function contactOnWhatsApp() {
-const mobile = String(storeSettings.contact_mobile || DEFAULT_MOBILE).replace(/\D/g,"");
-const phone = mobile.length === 10 ? "91" + mobile : mobile;
-
-const lines = cart.map(item =>
-item.name + " - Qty: " + item.quantity + " - " + money(item.price * item.quantity)
-);
-
-const total = cart.reduce((sum,item) =>
-sum + Number(item.price || 0) * Number(item.quantity || 0),0
-);
-
-const message = [
-"Namaste, mujhe Atul Jan Seva Kendra Online Store se ye products chahiye:",
-"",
-...lines,
-"",
-"Total: " + money(total),
-"Kripya order ki jankari dein."
-].join("\n");
-
-window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message),"_blank","noopener");
-}
-
-/* SEARCH AND NAVIGATION */
-
-function showAllProducts() {
-activeCategory = "all";
-searchTerm = "";
-$("searchInput").value = "";
-renderCategories();
-renderProducts();
-$("productsHeading").textContent = "All Products & Services";
-scrollToProducts();
-}
-
-function scrollToProducts() {
-$("trending").scrollIntoView({behavior:"smooth"});
-}
-
-$("categoryList").addEventListener("click",event => {
-const button = event.target.closest("[data-category]");
-if (!button) return;
-
-activeCategory = button.dataset.category;
-renderCategories();
-renderProducts();
-});
-
-$("productGrid").addEventListener("click",event => {
-const addButton = event.target.closest("[data-add]");
-const viewButton = event.target.closest("[data-view]");
-
-if (addButton) addToCart(addButton.dataset.add);
-if (viewButton) showProductDetails(viewButton.dataset.view);
-});
-
-$("searchForm").addEventListener("submit",event => {
-event.preventDefault();
-searchTerm = $("searchInput").value.trim();
-activeCategory = "all";
-renderCategories();
-renderProducts();
-
-$("productsHeading").textContent = searchTerm
-? "Search Results"
-: "Our Products & Services";
-
-scrollToProducts();
-});
-
-$("searchInput").addEventListener("input",event => {
-searchTerm = event.target.value.trim();
-renderProducts();
-});
-
-document.addEventListener("keydown",event => {
-if (event.key === "Escape") closeModal();
-});
-
-/* INITIAL LOAD */
-
+document.addEventListener("DOMContentLoaded", () => {
 $("year").textContent = new Date().getFullYear();
-updateCartCount();
-loadStore();
-refreshCustomerSession();
 
+$("categoryList").addEventListener("click", event => {
+const btn = event.target.closest(".category-btn");
+if (!btn) return;
+activeCategory = btn.dataset.category || "all";
+renderCategories();
+renderProducts();
+});
+
+$("productGrid").addEventListener("click", event => {
+const viewBtn = event.target.closest("[data-view]");
+if (viewBtn) {
+showProductDetails(viewBtn.dataset.view);
+return;
+}
+const addBtn = event.target.closest("[data-add]");
+if (addBtn) {
+addToCart(addBtn.dataset.add);
+}
+});
+
+$("searchForm").addEventListener("submit", event => {
+event.preventDefault();
+searchTerm = ($("searchInput").value || "").trim();
+renderProducts();
+scrollToProducts();
+});
+
+$("searchInput").addEventListener("input", event => {
+searchTerm = (event.target.value || "").trim();
+renderProducts();
+});
+
+updateCartCount();
+refreshCustomerSession();
+loadStore();
+});
 </script>
 </body>
 </html>
