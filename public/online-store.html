@@ -200,24 +200,6 @@ grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;
 border-radius:12px;padding:35px 15px;text-align:center;color:var(--muted)
 }
 
-/* LOWER PROMO BANNERS */
-.banner-grid{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
-}
-.promo-banner{
-background:linear-gradient(110deg,#174a83,#2583c7);
-color:#fff;min-height:155px;border-radius:15px;
-padding:20px;display:flex;justify-content:space-between;
-align-items:center;gap:15px;overflow:hidden
-}
-.promo-banner h3{font-size:21px;margin:0 0 8px}
-.promo-banner p{font-size:13px;margin:0;line-height:1.6;color:#e6f1ff}
-.promo-icon{font-size:60px;margin-left:10px;flex-shrink:0}
-.banner-image{
-width:44%;max-width:220px;height:140px;
-object-fit:cover;border-radius:10px;background:#edf2f7
-}
-
 .trust-grid{
 display:grid;grid-template-columns:repeat(4,1fr);
 gap:15px;margin:35px auto
@@ -361,11 +343,6 @@ background:var(--primary);color:#fff;font-weight:800
 .old-price{font-size:11px}
 .product-actions{gap:5px}
 .product-actions button{font-size:10px;padding:9px 4px}
-.banner-grid{grid-template-columns:1fr}
-.promo-banner{min-height:125px;padding:15px}
-.promo-banner h3{font-size:18px}
-.promo-icon{font-size:45px}
-.banner-image{height:110px}
 .trust-grid{grid-template-columns:repeat(2,1fr);gap:9px}
 .trust-item{padding:14px 5px}
 .footer-grid{grid-template-columns:1fr 1fr}
@@ -415,7 +392,7 @@ background:var(--primary);color:#fff;font-weight:800
 <a href="/online-store">Home</a>
 <a href="#categories">Categories</a>
 <a href="#trending">Products</a>
-<a href="#banners">Offers</a>
+<a href="#heroSlider">Offers</a>
 <a href="#footer">Contact Us</a>
 </nav>
 
@@ -443,10 +420,6 @@ background:var(--primary);color:#fff;font-weight:800
 </div>
 </section>
 
-<section class="section" id="banners">
-<div class="banner-grid" id="bannerGrid"></div>
-</section>
-
 <section class="trust-grid">
 <div class="trust-item"><div class="trust-icon">🔒</div><strong>Trusted Service</strong><small>Customer Support</small></div>
 <div class="trust-item"><div class="trust-icon">💻</div><strong>Digital Products</strong><small>Online Resources</small></div>
@@ -469,7 +442,7 @@ background:var(--primary);color:#fff;font-weight:800
 <a href="/online-store">Home</a>
 <a href="#categories">Categories</a>
 <a href="#trending">Products</a>
-<a href="#banners">Offers</a>
+<a href="#heroSlider">Offers</a>
 </div>
 </div>
 <div>
@@ -888,26 +861,6 @@ ${productImageHTML(product)}
 }).join("");
 }
 
-/* LOWER PROMO BANNERS */
-function renderBanners(){
-const grid=$("bannerGrid");
-const banners=Array.isArray(allBanners)?allBanners:[];
-
-grid.innerHTML=banners.map(banner=>{
-const title=escapeHTML(banner.title||"Special Offer");
-const image=safeImageURL(banner.image_url);
-const link=safeLinkURL(banner.link_url);
-const imagePart=image
-?'<img class="banner-image" src="'+escapeHTML(image)+'" alt="'+title+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;promo-icon&quot;>🎁</div>\'">'
-:'<div class="promo-icon">🎁</div>';
-const content='<div style="flex:1;min-width:0"><h3>'+title+'</h3><p> </p></div>'+imagePart;
-if(link){
-return '<a class="promo-banner" href="'+escapeHTML(link)+'" target="_blank" rel="noopener">'+content+'</a>';
-}
-return '<div class="promo-banner">'+content+'</div>';
-}).join("");
-}
-
 /* LOAD STORE DATA */
 async function loadStore(){
 const grid=$("productGrid");
@@ -932,7 +885,6 @@ applySettings(data.settings||{});
 renderHeroSlider();
 renderCategories();
 renderProducts();
-renderBanners();
 
 console.log("Store catalog loaded:",{
 products:allProducts.length,
