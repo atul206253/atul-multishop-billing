@@ -67,11 +67,22 @@ border-radius:9px;padding:11px 15px;font-weight:800;
 white-space:nowrap
 }
 
-/* FULL WIDTH BANNER SLIDER */
+/* NAVIGATION ABOVE BANNER */
+.nav{
+background:var(--primary);color:#fff;
+display:flex;align-items:center;gap:30px;
+padding:15px 5%;overflow-x:auto;
+white-space:nowrap;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+.nav a{font-size:14px;font-weight:800;flex-shrink:0}
+.nav a:hover{color:#ffd18a}
+.nav a:first-child{color:#ffd18a}
 
+/* FULL WIDTH IMAGE-ONLY BANNER */
 .hero-slider{
 width:100%;position:relative;overflow:hidden;
-background:#123b72;
+background:#123b72;line-height:0;
 }
 .slider-track{
 display:flex;width:100%;
@@ -86,30 +97,6 @@ overflow:hidden;background:#123b72;
 width:100%;height:100%;
 object-fit:cover;display:block;
 }
-.slide::after{
-content:"";position:absolute;inset:0;
-background:linear-gradient(90deg,rgba(4,24,55,.68),rgba(4,24,55,.08));
-pointer-events:none;
-}
-.slide-content{
-position:absolute;z-index:2;
-left:8%;top:50%;transform:translateY(-50%);
-max-width:560px;color:white;
-}
-.slide-content h1{
-font-size:38px;line-height:1.2;
-margin:0 0 13px;font-weight:900;
-text-shadow:0 2px 8px rgba(0,0,0,.2)
-}
-.slide-content p{
-font-size:16px;line-height:1.7;
-margin:0 0 22px;color:#f0f6ff
-}
-.slide-btn{
-display:inline-block;background:var(--accent);
-color:#222;padding:13px 23px;
-border-radius:8px;font-weight:900;
-}
 .slider-arrow{
 position:absolute;z-index:5;top:50%;
 transform:translateY(-50%);
@@ -117,7 +104,8 @@ width:43px;height:43px;border:0;
 border-radius:50%;background:rgba(255,255,255,.88);
 color:#123b72;font-size:25px;
 display:flex;align-items:center;justify-content:center;
-box-shadow:0 3px 12px rgba(0,0,0,.18)
+box-shadow:0 3px 12px rgba(0,0,0,.18);
+line-height:1;
 }
 .slider-arrow:hover{background:white}
 .slider-prev{left:18px}
@@ -126,6 +114,7 @@ box-shadow:0 3px 12px rgba(0,0,0,.18)
 position:absolute;z-index:6;bottom:17px;
 left:50%;transform:translateX(-50%);
 display:flex;gap:8px;align-items:center;
+line-height:normal;
 }
 .slider-dot{
 width:10px;height:10px;border:0;
@@ -135,26 +124,11 @@ transition:.25s
 }
 .slider-dot.active{width:28px;background:#ff9f1c}
 .slider-empty{
-min-height:300px;display:flex;
-align-items:center;justify-content:center;
-text-align:center;padding:30px;
-color:white;background:linear-gradient(115deg,#123b72,#2879c9)
+width:100%;height:390px;
+background:#eaf0f8;
+display:flex;align-items:center;justify-content:center;
+color:#64748b;font-size:14px;line-height:normal
 }
-.slider-empty h1{font-size:32px;margin:0 0 12px}
-.slider-empty p{margin:0;color:#e7f1ff;line-height:1.6}
-
-/* NAVIGATION - BANNER KE JUST NICHE */
-
-.nav{
-background:var(--primary);color:#fff;
-display:flex;align-items:center;gap:30px;
-padding:15px 5%;overflow-x:auto;
-white-space:nowrap;
-box-shadow:0 3px 10px rgba(0,0,0,.08);
-}
-.nav a{font-size:14px;font-weight:800;flex-shrink:0}
-.nav a:hover{color:#ffd18a}
-.nav a:first-child{color:#ffd18a}
 
 .container{width:90%;max-width:1400px;margin:auto}
 
@@ -227,7 +201,6 @@ border-radius:12px;padding:35px 15px;text-align:center;color:var(--muted)
 }
 
 /* LOWER PROMO BANNERS */
-
 .banner-grid{
 display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
 }
@@ -352,7 +325,7 @@ background:var(--primary);color:#fff;font-weight:800
 .header{flex-wrap:wrap}
 .search-wrap{order:3;max-width:none;flex-basis:100%}
 .slide{height:320px}
-.slide-content h1{font-size:32px}
+.slider-empty{height:320px}
 }
 
 @media(max-width:700px){
@@ -369,18 +342,13 @@ background:var(--primary);color:#fff;font-weight:800
 .nav{padding:12px 4%;gap:23px}
 .nav a{font-size:13px}
 .slide{height:230px}
-.slide-content{left:7%;right:12%;max-width:75%}
-.slide-content h1{font-size:24px;margin-bottom:8px}
-.slide-content p{font-size:12px;line-height:1.5;margin-bottom:13px}
-.slide-btn{padding:10px 15px;font-size:12px}
+.slider-empty{height:230px}
 .slider-arrow{width:32px;height:32px;font-size:19px}
 .slider-prev{left:8px}
 .slider-next{right:8px}
 .slider-dots{bottom:10px}
 .slider-dot{width:8px;height:8px}
 .slider-dot.active{width:22px}
-.slider-empty{min-height:220px}
-.slider-empty h1{font-size:24px}
 .container{width:92%}
 .section{margin:27px auto}
 .section-head h2{font-size:19px}
@@ -410,7 +378,7 @@ background:var(--primary);color:#fff;font-weight:800
 .product-grid{gap:8px}
 .product-image,.product-placeholder{height:125px}
 .slide{height:205px}
-.slide-content h1{font-size:21px}
+.slider-empty{height:205px}
 }
 </style>
 </head>
@@ -442,17 +410,7 @@ background:var(--primary);color:#fff;font-weight:800
 </div>
 </header>
 
-<!-- FULL WIDTH ADMIN BANNER SLIDER -->
-<section class="hero-slider" id="heroSlider">
-<div class="slider-empty">
-<div>
-<h1>Atul Jan Seva Kendra</h1>
-<p>आपकी जरूरत के डिजिटल प्रोडक्ट और ऑनलाइन सेवाएं</p>
-</div>
-</div>
-</section>
-
-<!-- NAVIGATION BANNER KE BILKUL NICHE -->
+<!-- NAVIGATION ABOVE BANNER -->
 <nav class="nav">
 <a href="/online-store">Home</a>
 <a href="#categories">Categories</a>
@@ -460,6 +418,11 @@ background:var(--primary);color:#fff;font-weight:800
 <a href="#banners">Offers</a>
 <a href="#footer">Contact Us</a>
 </nav>
+
+<!-- IMAGE ONLY FULL WIDTH BANNER -->
+<section class="hero-slider" id="heroSlider">
+<div class="slider-empty"></div>
+</section>
 
 <main class="container">
 
@@ -481,16 +444,7 @@ background:var(--primary);color:#fff;font-weight:800
 </section>
 
 <section class="section" id="banners">
-<div class="banner-grid" id="bannerGrid">
-<div class="promo-banner">
-<div><h3>Digital Products</h3><p>Useful digital resources and online services.</p></div>
-<div class="promo-icon">💻</div>
-</div>
-<div class="promo-banner">
-<div><h3>Atul Jan Seva Kendra</h3><p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p></div>
-<div class="promo-icon">🏪</div>
-</div>
-</div>
+<div class="banner-grid" id="bannerGrid"></div>
 </section>
 
 <section class="trust-grid">
@@ -601,7 +555,6 @@ showToast.timer=setTimeout(()=>toast.classList.remove("show"),2800);
 function showInfo(message){showToast(message)}
 
 /* CUSTOMER ACCOUNT */
-
 async function refreshCustomerSession(){
 const button=$("customerAccountBtn");
 try{
@@ -724,7 +677,6 @@ showToast("आप सफलतापूर्वक Logout हो गए है�
 }
 
 /* CART */
-
 function loadCart(){
 try{
 const saved=JSON.parse(localStorage.getItem("atul_store_cart")||"[]");
@@ -744,7 +696,6 @@ $("floatingCartCount").textContent=count;
 }
 
 /* SETTINGS AND LOGO */
-
 function applySettings(settings){
 storeSettings=settings&&typeof settings==="object"?settings:{};
 
@@ -785,8 +736,7 @@ logo.src="/logo.png";
 document.title=storeName+" - Online Store";
 }
 
-/* FULL WIDTH SLIDER */
-
+/* IMAGE-ONLY FULL WIDTH SLIDER */
 function renderHeroSlider(){
 const slider=$("heroSlider");
 const banners=allBanners.filter(banner=>safeImageURL(banner.image_url));
@@ -796,29 +746,16 @@ sliderTimer=null;
 sliderIndex=0;
 
 if(!banners.length){
-slider.innerHTML=`
-<div class="slider-empty">
-<div>
-<h1>Atul Jan Seva Kendra</h1>
-<p>आपकी जरूरत के डिजिटल प्रोडक्ट और ऑनलाइन सेवाएं</p>
-</div>
-</div>`;
+slider.innerHTML='<div class="slider-empty"></div>';
 return;
 }
 
 const slides=banners.map((banner,index)=>{
 const image=safeImageURL(banner.image_url);
 const title=escapeHTML(banner.title||"Atul Jan Seva Kendra");
-const link=safeLinkURL(banner.link_url);
 return `
 <div class="slide">
 <img src="${escapeHTML(image)}" alt="${title}" loading="${index===0?"eager":"lazy"}">
-${title?`
-<div class="slide-content">
-<h1>${title}</h1>
-<p>Atul Jan Seva Kendra Online Store</p>
-${link?`<a class="slide-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">Explore Now →</a>`:`<a class="slide-btn" href="#trending">Explore Products →</a>`}
-</div>`:""}
 </div>`;
 }).join("");
 
@@ -881,7 +818,6 @@ startSlider();
 }
 
 /* CATEGORIES */
-
 function renderCategories(){
 const categories=[...new Set(allProducts.map(product=>String(product.category||"Other").trim()).filter(Boolean))];
 const list=$("categoryList");
@@ -914,7 +850,6 @@ return matchesCategory&&matchesSearch;
 }
 
 /* PRODUCTS */
-
 function productImageHTML(product){
 const image=safeImageURL(product.image_url);
 if(!image)return '<div class="product-placeholder">📦</div>';
@@ -954,17 +889,9 @@ ${productImageHTML(product)}
 }
 
 /* LOWER PROMO BANNERS */
-
 function renderBanners(){
 const grid=$("bannerGrid");
 const banners=Array.isArray(allBanners)?allBanners:[];
-
-if(!banners.length){
-grid.innerHTML=`
-<div class="promo-banner"><div><h3>Digital Products</h3><p>Useful digital resources and online services.</p></div><div class="promo-icon">💻</div></div>
-<div class="promo-banner"><div><h3>Atul Jan Seva Kendra</h3><p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p></div><div class="promo-icon">🏪</div></div>`;
-return;
-}
 
 grid.innerHTML=banners.map(banner=>{
 const title=escapeHTML(banner.title||"Special Offer");
@@ -982,7 +909,6 @@ return '<div class="promo-banner">'+content+'</div>';
 }
 
 /* LOAD STORE DATA */
-
 async function loadStore(){
 const grid=$("productGrid");
 grid.innerHTML='<div class="loading">Store लोड हो रहा है...</div>';
@@ -1021,13 +947,12 @@ grid.innerHTML=`
 <div style="font-size:35px">⚠️</div>
 <h3>Store अभी लोड नहीं हो पाया</h3>
 <p>${escapeHTML(error.message)}</p>
-<button class="hero-btn" type="button" onclick="loadStore()">Retry</button>
+<button type="button" style="padding:10px 18px;background:#123b72;color:white;border:0;border-radius:8px" onclick="loadStore()">Retry</button>
 </div>`;
 }
 }
 
 /* CART FUNCTIONS */
-
 function findProduct(id){
 return allProducts.find(product=>String(product.id)===String(id));
 }
@@ -1056,7 +981,6 @@ openCart();
 }
 
 /* MODAL */
-
 function openModal(content){
 $("modalContent").innerHTML=content;
 $("modalBackdrop").classList.add("show");
@@ -1073,7 +997,6 @@ if(event.target===$("modalBackdrop"))closeModal();
 }
 
 /* PRODUCT DETAILS */
-
 function showProductDetails(id){
 const product=findProduct(id);
 if(!product)return;
@@ -1093,13 +1016,12 @@ ${imageHTML}
 }
 
 /* CART DISPLAY */
-
 function openCart(){
 if(!cart.length){
 openModal(`
 <h2>🛒 आपका Cart</h2>
 <div class="empty-state"><div style="font-size:45px">🛒</div><h3>आपका Cart खाली है</h3><p>Products देखकर Cart में जोड़ें।</p></div>
-<button class="hero-btn" style="width:100%" type="button" onclick="closeModal();scrollToProducts()">Explore Products</button>
+<button style="width:100%;padding:12px;background:#123b72;color:#fff;border:0;border-radius:8px" type="button" onclick="closeModal();scrollToProducts()">Explore Products</button>
 `);
 return;
 }
@@ -1120,7 +1042,7 @@ openModal(`
 ${lines}
 <div class="cart-total"><span>Total Amount</span><span>${money(total)}</span></div>
 <div class="notice">अभी Online Payment और Order Confirmation की सुविधा चालू नहीं है। कृपया ऑर्डर देने से पहले WhatsApp पर संपर्क करें।</div>
-<button class="hero-btn" style="width:100%;margin-top:15px" type="button" onclick="contactOnWhatsApp()">WhatsApp पर Order पूछें</button>
+<button style="width:100%;margin-top:15px;padding:13px;background:#123b72;color:#fff;border:0;border-radius:8px;font-weight:800" type="button" onclick="contactOnWhatsApp()">WhatsApp पर Order पूछें</button>
 <button type="button" style="width:100%;margin-top:9px;padding:11px;border:1px solid #ddd;border-radius:8px;background:#fff" onclick="clearCart()">Clear Cart</button>
 `);
 }
@@ -1144,7 +1066,6 @@ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank"
 }
 
 /* SEARCH */
-
 function showAllProducts(){
 activeCategory="all";
 searchTerm="";
@@ -1194,7 +1115,6 @@ if(event.key==="Escape")closeModal();
 });
 
 /* INITIAL LOAD */
-
 $("year").textContent=new Date().getFullYear();
 updateCartCount();
 loadStore();
