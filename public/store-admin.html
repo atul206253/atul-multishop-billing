@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atul Store - Admin Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f6fb;color:#172033}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;font-weight:600}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#101b35;color:white;padding:22px 14px;flex-shrink:0}
+.brand{font-size:21px;font-weight:800;padding:8px 10px 24px}
+.brand small{display:block;color:#aab8d4;font-size:12px;font-weight:400;margin-top:6px}
+.navbtn{width:100%;text-align:left;background:transparent;color:#d5def0;margin:4px 0;padding:13px}
+.navbtn.active,.navbtn:hover{background:#263b68;color:white}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:17px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf2;gap:10px}
+.topbar h2{margin:0;font-size:20px}
+.content{padding:25px;max-width:1400px;margin:auto}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.heading h2{margin:0;font-size:22px}
+.muted{color:#738097;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.stat,.panel{background:white;border:1px solid #e7ebf2;border-radius:13px;padding:19px}
+.stat small{color:#738097}.stat strong{display:block;font-size:26px;margin-top:10px}
+.panel{margin-bottom:18px}
+.panel h3{margin:0 0 16px;font-size:17px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#45516a}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dce2ec;border-radius:8px;background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#3568d4}
+.field{margin-bottom:15px}
+textarea{min-height:90px;resize:vertical}
+.primary{background:#245bd4;color:white}
+.secondary{background:#eaf0ff;color:#245bd4}
+.danger{background:#ffeded;color:#c83232}
+.success{background:#e7f8ef;color:#16824b}
+.dark{background:#26334d;color:white}
+.tablewrap{overflow:auto;border:1px solid #e7ebf2;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:720px;background:white}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #edf0f5;font-size:13px;white-space:nowrap}
+th{background:#f7f9fc;color:#56627a;position:sticky;top:0}
+td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
+.actions{display:flex;gap:6px}
+.actions button{padding:7px 10px;font-size:12px}
+.preview{width:100%;max-height:170px;object-fit:contain;background:#f4f6fa;border:1px dashed #ccd4e2;border-radius:9px;margin-top:8px}
+.notice{padding:13px;background:#fff8e7;border:1px solid #f4dfaa;color:#795a12;border-radius:9px;font-size:13px;line-height:1.6;margin-bottom:16px}
+.empty{text-align:center;padding:35px;color:#8490a5}
+.badge{padding:5px 9px;border-radius:20px;font-size:11px;background:#e7f8ef;color:#16824b}
+.badge.off{background:#fff0ed;color:#c44}
+.mobilemenu{display:none;background:#263b68;color:white}
+.footerNote{font-size:12px;color:#8a94a7;text-align:center;padding:15px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .layout{display:block}.sidebar{width:100%;padding:12px;display:none}
+ .sidebar.open{display:block}.brand{padding:8px 10px}
+ .topbar{padding:13px}.mobilemenu{display:block}
+ .content{padding:14px}.cards{grid-template-columns:1fr 1fr}
+ .grid2{grid-template-columns:1fr}.stat{padding:13px}.stat strong{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">ATUL STORE <small>Admin Control Panel</small></div>
+ <button class="navbtn active" data-page="dashboard">▦ Dashboard</button>
+ <button class="navbtn" data-page="products">▣ Products</button>
+ <button class="navbtn" data-page="addproduct">＋ Add Product</button>
+ <button class="navbtn" data-page="appearance">▧ Logo & Banner</button>
+ <button class="navbtn" data-page="orders">▤ Orders</button>
+ <button class="navbtn" data-page="settings">⚙ Store Settings</button>
+ <div style="padding:18px 10px;color:#9eacc7;font-size:12px">Atul Jan Seva Kendra<br>Etawah, Uttar Pradesh</div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+   <button class="mobilemenu" id="mobileMenu">☰</button>
+   <h2 id="pageTitle">Dashboard</h2>
+  </div>
+  <a href="/online-store" target="_blank" style="color:#245bd4;text-decoration:none;font-size:13px;font-weight:bold">View Store ↗</a>
+ </header>
+
+ <div class="content">
+
+ <!-- DASHBOARD -->
+ <section class="page active" id="dashboard">
+  <div class="heading"><div><h2>Welcome to Admin Panel</h2><div class="muted">आपकी ऑनलाइन दुकान का कंट्रोल सेंटर</div></div></div>
+  <div class="cards">
+   <div class="stat"><small>Total Products</small><strong id="totalProducts">0</strong></div>
+   <div class="stat"><small>Active Products</small><strong id="activeProducts">0</strong></div>
+   <div class="stat"><small>Total Orders</small><strong id="totalOrders">0</strong></div>
+   <div class="stat"><small>Store Status</small><strong style="font-size:18px;color:#16824b">Ready</strong></div>
+  </div>
+  <div class="panel">
+   <h3>Quick Actions</h3>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="primary" onclick="showPage('addproduct')">＋ Add New Product</button>
+    <button class="secondary" onclick="showPage('appearance')">Change Logo / Banner</button>
+    <button class="secondary" onclick="showPage('orders')">View Orders</button>
+   </div>
+  </div>
+  <div class="notice">
+   यह पहला Admin Panel Frontend चरण है। अभी इसमें बदलाव इसी Browser के Local Storage में सेव होंगे। दूसरे मोबाइल/कंप्यूटर पर डेटा अपने आप नहीं आएगा। ऑनलाइन डेटाबेस और सुरक्षित Admin Login Backend चरण में जोड़े जाएंगे।
+  </div>
+  <div class="panel"><h3>Recent Products</h3><div id="recentProducts" class="empty">अभी कोई Product नहीं जोड़ा गया है।</div></div>
+ </section>
+
+ <!-- PRODUCTS -->
+ <section class="page" id="products">
+  <div class="heading"><div><h2>All Products</h2><div class="muted">Products को Manage करें</div></div><button class="primary" onclick="showPage('addproduct')">＋ Add Product</button></div>
+  <div class="panel">
+   <div class="grid2">
+    <div class="field"><label>Search Product</label><input id="productSearch" placeholder="Product का नाम लिखें..." oninput="renderProducts()"></div>
+    <div class="field"><label>Category Filter</label><select id="categoryFilter" onchange="renderProducts()"><option value="">All Categories</option></select></div>
+   </div>
+   <div class="tablewrap"><table>
+    <thead><tr><th>Image</th><th>Product Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="productRows"></tbody>
+   </table></div>
+   <div id="noProducts" class="empty" style="display:none">कोई Product नहीं मिला।</div>
+  </div>
+ </section>
+
+ <!-- ADD / EDIT PRODUCT -->
+ <section class="page" id="addproduct">
+  <div class="heading"><div><h2 id="formTitle">Add New Product</h2><div class="muted">अपनी दुकान में नया Product जोड़ें</div></div></div>
+  <div class="panel">
+   <form id="productForm">
+    <input type="hidden" id="editId">
+    <div class="grid2">
+     <div class="field"><label>Product Name *</label><input id="pName" required placeholder="जैसे Resume Template"></div>
+     <div class="field"><label>Category *</label>
+      <select id="pCategory" required>
+       <option value="">Select Category</option>
+       <option>PDF & eBooks</option><option>Excel Templates</option>
+       <option>Design & Printables</option><option>Online Services</option>
+       <option>Software & Tools</option><option>Retailer Supplies</option>
+       <option>Education Material</option><option>Business Templates</option>
+       <option>Other</option>
+      </select>
+     </div>
+     <div class="field"><label>Selling Price (₹) *</label><input id="pPrice" type="number" min="0" step="0.01" required placeholder="199"></div>
+     <div class="field"><label>Old Price (₹)</label><input id="pOldPrice" type="number" min="0" placeholder="299"></div>
+     <div class="field"><label>Product Type</label><select id="pType"><option>Digital Product</option><option>Online Service</option><option>Physical Product</option></select></div>
+     <div class="field"><label>Product Status</label><select id="pStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+    </div>
+    <div class="field"><label>Short Description</label><textarea id="pDescription" placeholder="Product की जानकारी लिखें..."></textarea></div>
+    <div class="field"><label>Product Image URL</label><input id="pImageUrl" placeholder="https://example.com/image.jpg"><div class="muted">या नीचे से Image चुनें</div></div>
+    <div class="field"><label>Upload Product Image</label><input id="pImageFile" type="file" accept="image/*"><img id="productPreview" class="preview" style="display:none"></div>
+    <div class="field"><label>Digital File Name / Reference</label><input id="pFileName" placeholder="resume-template.pdf"></div>
+    <div class="notice">PDF / Excel / ZIP की असली सुरक्षित Upload और Customer Download सुविधा Backend में R2 Storage से जोड़ी जाएगी। अभी यहां केवल फाइल का नाम/रेफरेंस सेव होगा।</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+     <button class="primary" type="submit">Save Product</button>
+     <button class="secondary" type="button" onclick="resetProductForm()">Clear Form</button>
+    </div>
+   </form>
+  </div>
+ </section>
+
+ <!-- APPEARANCE -->
+ <section class="page" id="appearance">
+  <div class="heading"><div><h2>Logo & Banner Management</h2><div class="muted">दुकान की Branding बदलें</div></div></div>
+  <div class="panel">
+   <h3>Website Logo</h3>
+   <div class="field"><label>Logo Image URL</label><input id="logoUrl" placeholder="https://example.com/logo.png"></div>
+   <div class="field"><label>Upload Logo</label><input type="file" id="logoFile" accept="image/*"><img id="logoPreview" class="preview" style="display:none"></div>
+   <button class="primary" onclick="saveAppearance('logo')">Save Logo</button>
+  </div>
+  <div class="panel">
+   <h3>Homepage Banner</h3>
+   <div class="field"><label>Banner Image URL</label><input id="bannerUrl" placeholder="https://example.com/banner.jpg"></div>
+   <div class="field"><label>Upload Banner</label><input type="file" id="bannerFile" accept="image/*"><img id="bannerPreview" class="preview" style="display:none"></div>
+   <button class="primary" onclick="saveAppearance('banner')">Save Banner</button>
+  </div>
+  <div class="notice">यहां सेव की गई Logo और Banner जानकारी अभी इस Browser में रहेगी। इसे Live Store पर दिखाने के लिए Store Frontend और Backend API से जोड़ना बाकी है।</div>
+ </section>
+
+ <!-- ORDERS -->
+ <section class="page" id="orders">
+  <div class="heading"><div><h2>Customer Orders</h2><div class="muted">ऑर्डर और भुगतान की जानकारी</div></div></div>
+  <div class="notice">अभी Orders की Live जानकारी उपलब्ध नहीं है। Cashfree Payment और Orders API जोड़ने के बाद यहां असली ऑर्डर दिखाई देंगे।</div>
+  <div class="panel">
+   <div class="tablewrap"><table>
+    <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Amount</th><th>Payment Status</th><th>Date</th></tr></thead>
+    <tbody id="orderRows"><tr><td colspan="6" class="empty">अभी कोई Live Order उपलब्ध नहीं है।</td></tr></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- SETTINGS -->
+ <section class="page" id="settings">
+  <div class="heading"><div><h2>Store Settings</h2><div class="muted">दुकान की सामान्य जानकारी</div></div></div>
+  <div class="panel">
+   <div class="field"><label>Store Name</label><input id="storeName" value="Atul Jan Seva Kendra"></div>
+   <div class="field"><label>Support WhatsApp Number</label><input id="storePhone" value="7248855446"></div>
+   <div class="field"><label>Store Address</label><textarea id="storeAddress">Akbarpur, Basrehar, Etawah, Uttar Pradesh</textarea></div>
+   <button class="primary" onclick="saveSettings()">Save Settings</button>
+  </div>
+  <div class="panel">
+   <h3>Local Demo Data</h3>
+   <p class="muted">यह बटन इस Browser में सेव किए गए Demo Products और Branding को मिटा देगा।</p>
+   <button class="danger" onclick="clearLocalData()">Clear Local Demo Data</button>
+  </div>
+ </section>
+
+ <div class="footerNote">Atul Store Admin Panel · Phase 1 Frontend</div>
+ </div>
+</main>
+</div>
+
+<script>
+const KEY='atul_store_products_v1';
+const APPEAR='atul_store_appearance_v1';
+const SETTINGS='atul_store_settings_v1';
+let products=JSON.parse(localStorage.getItem(KEY)||'[]');
+let appearance=JSON.parse(localStorage.getItem(APPEAR)||'{}');
+
+function saveProducts(){localStorage.setItem(KEY,JSON.stringify(products));updateDashboard();renderProducts()}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const names={dashboard:'Dashboard',products:'Products',addproduct:'Add Product',appearance:'Logo & Banner',orders:'Orders',settings:'Store Settings'};
+ document.getElementById('pageTitle').textContent=names[id]||'Admin';
+ document.getElementById('sidebar').classList.remove('open');
+ if(id==='products')renderProducts();
+ if(id==='dashboard')updateDashboard();
+}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('mobileMenu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+
+function updateDashboard(){
+ document.getElementById('totalProducts').textContent=products.length;
+ document.getElementById('activeProducts').textContent=products.filter(p=>p.status==='active').length;
+ document.getElementById('totalOrders').textContent='0';
+ const recent=products.slice(-5).reverse();
+ document.getElementById('recentProducts').innerHTML=recent.length?'<div class="tablewrap"><table><thead><tr><th>Product</th><th>Price</th><th>Status</th></tr></thead><tbody>'+recent.map(p=>`<tr><td>${esc(p.name)}</td><td>₹${Number(p.price).toFixed(2)}</td><td>${statusBadge(p.status)}</td></tr>`).join('')+'</tbody></table></div>':'अभी कोई Product नहीं जोड़ा गया है।';
+}
+function statusBadge(s){return s==='active'?'<span class="badge">Active</span>':'<span class="badge off">Inactive</span>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderProducts(){
+ const q=(document.getElementById('productSearch')?.value||'').toLowerCase();
+ const cat=document.getElementById('categoryFilter')?.value||'';
+ const rows=products.filter(p=>(p.name||'').toLowerCase().includes(q)&&(!cat||p.category===cat));
+ const categories=[...new Set(products.map(p=>p.category).filter(Boolean))];
+ const select=document.getElementById('categoryFilter');
+ const old=select.value;
+ select.innerHTML='<option value="">All Categories</option>'+categories.map(c=>`<option>${esc(c)}</option>`).join('');
+ select.value=categories.includes(old)?old:'';
+ document.getElementById('productRows').innerHTML=rows.map(p=>`
+ <tr>
+ <td>${p.image?`<img src="${esc(p.image)}" alt="">`:'—'}</td>
+ <td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>₹${Number(p.price).toFixed(2)}</td>
+ <td>${statusBadge(p.status)}</td>
+ <td><div class="actions"><button class="secondary" onclick="editProduct('${p.id}')">Edit</button><button class="danger" onclick="deleteProduct('${p.id}')">Delete</button></div></td>
+ </tr>`).join('');
+ document.getElementById('noProducts').style.display=rows.length?'none':'block';
+}
+function resetProductForm(){
+ document.getElementById('productForm').reset();
+ document.getElementById('editId').value='';
+ document.getElementById('formTitle').textContent='Add New Product';
+ document.getElementById('productPreview').style.display='none';
+ document.getElementById('pImageFile').value='';
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ showPage('addproduct');
+ document.getElementById('editId').value=p.id;
+ document.getElementById('pName').value=p.name||'';
+ document.getElementById('pCategory').value=p.category||'';
+ document.getElementById('pPrice').value=p.price||'';
+ document.getElementById('pOldPrice').value=p.oldPrice||'';
+ document.getElementById('pType').value=p.type||'Digital Product';
+ document.getElementById('pStatus').value=p.status||'active';
+ document.getElementById('pDescription').value=p.description||'';
+ document.getElementById('pImageUrl').value=p.image||'';
+ document.getElementById('pFileName').value=p.fileName||'';
+ if(p.image){const im=document.getElementById('productPreview');im.src=p.image;im.style.display='block'}
+ document.getElementById('formTitle').textContent='Edit Product';
+}
+function deleteProduct(id){
+ if(!confirm('क्या आप इस Product को Delete करना चाहते हैं?'))return;
+ products=products.filter(p=>p.id!==id);saveProducts();
+}
+document.getElementById('productForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const id=document.getElementById('editId').value;
+ let image=document.getElementById('pImageUrl').value.trim();
+ const file=document.getElementById('pImageFile').files[0];
+ if(file)image=await fileToDataURL(file);
+ const item={
+  id:id||('P'+Date.now()),
+  name:document.getElementById('pName').value.trim(),
+  category:document.getElementById('pCategory').value,
+  price:Number(document.getElementById('pPrice').value),
+  oldPrice:Number(document.getElementById('pOldPrice').value||0),
+  type:document.getElementById('pType').value,
+  status:document.getElementById('pStatus').value,
+  description:document.getElementById('pDescription').value.trim(),
+  image,
+  fileName:document.getElementById('pFileName').value.trim()
+ };
+ if(id){products=products.map(p=>p.id===id?item:p)}
+ else products.push(item);
+ try{saveProducts();resetProductForm();alert('Product Browser में Save हो गया।');showPage('products')}
+ catch(err){alert('Storage भर गया है। छोटी Image या Image URL का उपयोग करें।')}
+});
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+function previewFile(input,imgId){
+ input.addEventListener('change',()=>{
+  const f=input.files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){alert('कृपया Image File चुनें।');input.value='';return}
+  const r=new FileReader();r.onload=()=>{const im=document.getElementById(imgId);im.src=r.result;im.style.display='block'};r.readAsDataURL(f);
+ });
+}
+previewFile(document.getElementById('pImageFile'),'productPreview');
+previewFile(document.getElementById('logoFile'),'logoPreview');
+previewFile(document.getElementById('bannerFile'),'bannerPreview');
+
+async function saveAppearance(type){
+ const urlInput=document.getElementById(type==='logo'?'logoUrl':'bannerUrl');
+ const fileInput=document.getElementById(type==='logo'?'logoFile':'bannerFile');
+ let value=urlInput.value.trim();
+ if(fileInput.files[0])value=await fileToDataURL(fileInput.files[0]);
+ if(!value){alert('Image URL डालें या Image Upload करें।');return}
+ appearance[type]=value;
+ try{localStorage.setItem(APPEAR,JSON.stringify(appearance));alert('Browser में Save हो गया।')}
+ catch(e){alert('Image बहुत बड़ी है। छोटी Image या URL इस्तेमाल करें।')}
+}
+function saveSettings(){
+ const data={
+  name:document.getElementById('storeName').value,
+  phone:document.getElementById('storePhone').value,
+  address:document.getElementById('storeAddress').value
+ };
+ localStorage.setItem(SETTINGS,JSON.stringify(data));
+ alert('Settings Browser में Save हो गईं।');
+}
+function clearLocalData(){
+ if(!confirm('क्या आप इस Browser का पूरा Demo Store Data मिटाना चाहते हैं?'))return;
+ localStorage.removeItem(KEY);localStorage.removeItem(APPEAR);localStorage.removeItem(SETTINGS);
+ products=[];appearance={};updateDashboard();renderProducts();alert('Local Demo Data Clear हो गया।');
+}
+updateDashboard();
+renderProducts();
+</script>
+</body>
+</html>
