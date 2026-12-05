@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Admin Setup</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:18px;color:#172033}
+.card{width:100%;max-width:430px;background:white;padding:28px;border-radius:16px;box-shadow:0 8px 35px #0001}
+h2{margin:0 0 8px}
+p{color:#64748b;font-size:14px;line-height:1.5}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 7px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
+button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:9px;background:#123c75;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+#result{margin-top:16px;padding:12px;border-radius:8px;display:none;white-space:pre-wrap;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Atul E-Store Admin Setup</h2>
+<p>यह पेज केवल पहला Store Admin Account बनाने के लिए है। Admin बनने के बाद Setup बंद हो जाएगा।</p>
+
+<form id="setupForm">
+<label>Setup Security Key</label>
+<input id="setupKey" type="password" required autocomplete="off">
+
+<label>Admin Username</label>
+<input id="username" type="text" minlength="4" maxlength="30" required placeholder="उदाहरण: storeadmin">
+
+<label>Admin Password</label>
+<input id="password" type="password" minlength="12" maxlength="128" required autocomplete="new-password">
+
+<button id="submitBtn" type="submit">Create Admin Account</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<script>
+const form = document.getElementById("setupForm");
+const result = document.getElementById("result");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+  result.style.display = "block";
+  result.style.background = "#eff6ff";
+  result.textContent = "Admin account बनाया जा रहा है...";
+
+  try {
+    const response = await fetch("/api/store/setup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        setupKey: document.getElementById("setupKey").value,
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+      })
+    });
+
+    const data = await response.json();
+
+    result.style.background = data.success ? "#dcfce7" : "#fee2e2";
+    result.textContent = data.message || "Request completed";
+
+    if (data.success) {
+      form.reset();
+      button.textContent = "Admin Created";
+    } else {
+      button.disabled = false;
+      button.textContent = "Create Admin Account";
+    }
+  } catch (error) {
+    result.style.background = "#fee2e2";
+    result.textContent = "Network error: " + error.message;
+    button.disabled = false;
+    button.textContent = "Create Admin Account";
+  }
+});
+</script>
+</body>
+</html>
