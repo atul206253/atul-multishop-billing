@@ -900,7 +900,7 @@ const link=safeLinkURL(banner.link_url);
 const imagePart=image
 ?'<img class="banner-image" src="'+escapeHTML(image)+'" alt="'+title+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;promo-icon&quot;>🎁</div>\'">'
 :'<div class="promo-icon">🎁</div>';
-const content='<div style="flex:1;min-width:0"><h3>'+title+'</h3><p>Atul Jan Seva Kendra Online Store</p></div>'+imagePart;
+const content='<div style="flex:1;min-width:0"><h3>'+title+'</h3><p>Online Store1</p></div>'+imagePart;
 if(link){
 return '<a class="promo-banner" href="'+escapeHTML(link)+'" target="_blank" rel="noopener">'+content+'</a>';
 }
