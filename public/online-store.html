@@ -18,124 +18,405 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark)}
-button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
-.topbar{background:#0d2c55;color:#fff;padding:9px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.topbar{
+background:#0d2c55;color:#fff;padding:9px 5%;
+display:flex;justify-content:space-between;gap:12px;
+flex-wrap:wrap;font-size:13px
+}
 .topbar a{color:#fff}
-.header{background:#fff;padding:15px 5%;display:flex;align-items:center;gap:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+
+.header{
+background:#fff;padding:15px 5%;display:flex;
+align-items:center;gap:20px;
+box-shadow:0 2px 12px rgba(0,0,0,.05)
+}
 .brand{display:flex;align-items:center;gap:11px;min-width:220px}
-.brand-logo{width:55px;height:55px;border-radius:13px;background:#edf4ff;object-fit:contain;padding:4px}
+.brand-logo{
+width:55px;height:55px;border-radius:13px;
+background:#edf4ff;object-fit:contain;padding:4px
+}
 .brand-name{font-size:19px;font-weight:800;color:var(--primary)}
 .brand-tag{font-size:11px;color:var(--muted);margin-top:4px}
-.search-wrap{flex:1;display:flex;max-width:650px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#f8fafc}
-.search-wrap input{width:100%;border:0;outline:0;padding:13px 15px;background:transparent}
-.search-wrap button{border:0;background:var(--primary);color:white;padding:0 20px;font-weight:bold}
+
+.search-wrap{
+flex:1;display:flex;max-width:650px;
+border:1px solid var(--border);border-radius:10px;
+overflow:hidden;background:#f8fafc
+}
+.search-wrap input{
+width:100%;border:0;outline:0;padding:13px 15px;background:transparent
+}
+.search-wrap button{
+border:0;background:var(--primary);color:white;
+padding:0 20px;font-weight:bold
+}
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
-.header-btn{border:1px solid var(--border);border-radius:9px;padding:10px 13px;background:#fff;color:var(--primary);font-weight:700;white-space:nowrap}
+.header-btn{
+border:1px solid var(--border);border-radius:9px;
+padding:10px 13px;background:#fff;color:var(--primary);
+font-weight:700;white-space:nowrap
+}
 .header-btn:hover{background:#edf4ff}
-.cart-btn{background:var(--accent);color:#222;border:0;border-radius:9px;padding:11px 15px;font-weight:800;white-space:nowrap}
-.nav{background:var(--primary);color:#fff;display:flex;align-items:center;gap:25px;padding:13px 5%;overflow-x:auto;white-space:nowrap}
-.nav a{font-size:14px;font-weight:700}.nav a:hover{color:#ffd18a}
+.cart-btn{
+background:var(--accent);color:#222;border:0;
+border-radius:9px;padding:11px 15px;font-weight:800;
+white-space:nowrap
+}
+
+/* FULL WIDTH BANNER SLIDER */
+
+.hero-slider{
+width:100%;position:relative;overflow:hidden;
+background:#123b72;
+}
+.slider-track{
+display:flex;width:100%;
+transition:transform .55s ease-in-out;
+}
+.slide{
+flex:0 0 100%;width:100%;
+height:390px;position:relative;
+overflow:hidden;background:#123b72;
+}
+.slide img{
+width:100%;height:100%;
+object-fit:cover;display:block;
+}
+.slide::after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(4,24,55,.68),rgba(4,24,55,.08));
+pointer-events:none;
+}
+.slide-content{
+position:absolute;z-index:2;
+left:8%;top:50%;transform:translateY(-50%);
+max-width:560px;color:white;
+}
+.slide-content h1{
+font-size:38px;line-height:1.2;
+margin:0 0 13px;font-weight:900;
+text-shadow:0 2px 8px rgba(0,0,0,.2)
+}
+.slide-content p{
+font-size:16px;line-height:1.7;
+margin:0 0 22px;color:#f0f6ff
+}
+.slide-btn{
+display:inline-block;background:var(--accent);
+color:#222;padding:13px 23px;
+border-radius:8px;font-weight:900;
+}
+.slider-arrow{
+position:absolute;z-index:5;top:50%;
+transform:translateY(-50%);
+width:43px;height:43px;border:0;
+border-radius:50%;background:rgba(255,255,255,.88);
+color:#123b72;font-size:25px;
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 3px 12px rgba(0,0,0,.18)
+}
+.slider-arrow:hover{background:white}
+.slider-prev{left:18px}
+.slider-next{right:18px}
+.slider-dots{
+position:absolute;z-index:6;bottom:17px;
+left:50%;transform:translateX(-50%);
+display:flex;gap:8px;align-items:center;
+}
+.slider-dot{
+width:10px;height:10px;border:0;
+border-radius:20px;padding:0;
+background:rgba(255,255,255,.65);
+transition:.25s
+}
+.slider-dot.active{width:28px;background:#ff9f1c}
+.slider-empty{
+min-height:300px;display:flex;
+align-items:center;justify-content:center;
+text-align:center;padding:30px;
+color:white;background:linear-gradient(115deg,#123b72,#2879c9)
+}
+.slider-empty h1{font-size:32px;margin:0 0 12px}
+.slider-empty p{margin:0;color:#e7f1ff;line-height:1.6}
+
+/* NAVIGATION - BANNER KE JUST NICHE */
+
+.nav{
+background:var(--primary);color:#fff;
+display:flex;align-items:center;gap:30px;
+padding:15px 5%;overflow-x:auto;
+white-space:nowrap;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+.nav a{font-size:14px;font-weight:800;flex-shrink:0}
+.nav a:hover{color:#ffd18a}
+.nav a:first-child{color:#ffd18a}
+
 .container{width:90%;max-width:1400px;margin:auto}
-.hero{margin:24px auto;min-height:270px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(115deg,#123b72,#2879c9);color:#fff;display:flex;align-items:center;padding:35px 6%;box-shadow:var(--shadow)}
-.hero-content{max-width:650px;position:relative;z-index:2}
-.hero h1{font-size:36px;line-height:1.2;margin:0 0 13px}
-.hero p{font-size:16px;line-height:1.7;margin:0 0 22px;color:#e7f1ff}
-.hero-btn{background:var(--accent);border:0;color:#222;padding:13px 23px;border-radius:9px;font-weight:800}
-.hero-art{position:absolute;right:7%;font-size:125px;opacity:.9}
+
 .section{margin:35px auto}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:center;gap:12px;margin-bottom:18px
+}
 .section-head h2{margin:0;font-size:23px;color:var(--primary)}
-.section-head button{border:0;background:none;color:var(--primary2);font-weight:800}
-.categories{display:flex;gap:10px;overflow-x:auto;padding:3px 0 12px}
-.category-btn{flex-shrink:0;border:1px solid var(--border);background:#fff;padding:10px 17px;border-radius:30px;color:#334155;font-weight:700}
-.category-btn.active,.category-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.product-card{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:.2s;display:flex;flex-direction:column;min-width:0}
+.section-head button{
+border:0;background:none;color:var(--primary2);font-weight:800
+}
+
+.categories{
+display:flex;gap:10px;overflow-x:auto;padding:3px 0 12px
+}
+.category-btn{
+flex-shrink:0;border:1px solid var(--border);
+background:#fff;padding:10px 17px;border-radius:30px;
+color:#334155;font-weight:700
+}
+.category-btn.active,.category-btn:hover{
+background:var(--primary);color:#fff;border-color:var(--primary)
+}
+
+.product-grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px
+}
+.product-card{
+background:#fff;border:1px solid var(--border);
+border-radius:13px;overflow:hidden;transition:.2s;
+display:flex;flex-direction:column;min-width:0
+}
 .product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.product-image{width:100%;height:190px;object-fit:cover;background:#edf2f7}
-.product-placeholder{height:190px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#e8f1ff,#f7faff)}
+.product-image{
+width:100%;height:190px;object-fit:cover;background:#edf2f7
+}
+.product-placeholder{
+height:190px;display:flex;align-items:center;
+justify-content:center;font-size:65px;
+background:linear-gradient(135deg,#e8f1ff,#f7faff)
+}
 .product-info{padding:14px;display:flex;flex-direction:column;flex:1}
-.product-category{color:var(--primary2);font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:7px}
-.product-name{font-size:16px;font-weight:800;line-height:1.4;margin:0 0 8px;min-height:43px}
-.product-desc{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px;flex:1}
+.product-category{
+color:var(--primary2);font-size:11px;font-weight:800;
+text-transform:uppercase;margin-bottom:7px
+}
+.product-name{
+font-size:16px;font-weight:800;line-height:1.4;
+margin:0 0 8px;min-height:43px
+}
+.product-desc{
+color:var(--muted);font-size:12px;
+line-height:1.5;margin-bottom:12px;flex:1
+}
 .price-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .price{font-size:19px;font-weight:900;color:var(--primary)}
 .old-price{font-size:13px;color:#94a3b8;text-decoration:line-through}
 .product-actions{display:flex;gap:8px}
-.product-actions button{flex:1;border-radius:8px;padding:10px 7px;font-size:12px;font-weight:800}
+.product-actions button{
+flex:1;border-radius:8px;padding:10px 7px;
+font-size:12px;font-weight:800
+}
 .view-btn{background:#edf4ff;color:var(--primary);border:1px solid #d6e6fb}
 .add-btn{background:var(--primary);color:#fff;border:1px solid var(--primary)}
 .add-btn:hover{background:var(--primary2)}
-.empty-state{grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:35px 15px;text-align:center;color:var(--muted)}
-.banner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.promo-banner{background:linear-gradient(110deg,#174a83,#2583c7);color:#fff;min-height:155px;border-radius:15px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;overflow:hidden}
+.empty-state{
+grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;
+border-radius:12px;padding:35px 15px;text-align:center;color:var(--muted)
+}
+
+/* LOWER PROMO BANNERS */
+
+.banner-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
+}
+.promo-banner{
+background:linear-gradient(110deg,#174a83,#2583c7);
+color:#fff;min-height:155px;border-radius:15px;
+padding:20px;display:flex;justify-content:space-between;
+align-items:center;gap:15px;overflow:hidden
+}
 .promo-banner h3{font-size:21px;margin:0 0 8px}
 .promo-banner p{font-size:13px;margin:0;line-height:1.6;color:#e6f1ff}
 .promo-icon{font-size:60px;margin-left:10px;flex-shrink:0}
-.banner-image{width:44%;max-width:220px;height:140px;object-fit:cover;border-radius:10px;background:#edf2f7}
-.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:35px auto}
-.trust-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 10px;text-align:center}
+.banner-image{
+width:44%;max-width:220px;height:140px;
+object-fit:cover;border-radius:10px;background:#edf2f7
+}
+
+.trust-grid{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:15px;margin:35px auto
+}
+.trust-item{
+background:#fff;border:1px solid var(--border);
+border-radius:12px;padding:18px 10px;text-align:center
+}
 .trust-icon{font-size:28px;margin-bottom:8px}
 .trust-item strong{display:block;color:var(--primary);font-size:14px}
 .trust-item small{color:var(--muted);font-size:11px}
-.footer{background:#102c50;color:#fff;padding:35px 5% 20px;margin-top:45px}
+
+.footer{
+background:#102c50;color:#fff;
+padding:35px 5% 20px;margin-top:45px
+}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
 .footer h3{margin-top:0}
 .footer p,.footer a{font-size:13px;line-height:1.8;color:#d6e2f0}
 .footer-links{display:flex;flex-direction:column;gap:5px}
-.copyright{border-top:1px solid rgba(255,255,255,.15);text-align:center;margin-top:25px;padding-top:17px;color:#cbd5e1;font-size:12px}
-.floating-cart{position:fixed;right:20px;bottom:20px;z-index:20;border:0;border-radius:50px;padding:14px 20px;background:var(--accent);color:#222;font-weight:900;box-shadow:0 5px 20px rgba(0,0,0,.2)}
-.cart-count{background:#d62828;color:white;border-radius:50px;padding:3px 7px;margin-left:5px;font-size:11px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(10,20,35,.65);z-index:50;align-items:center;justify-content:center;padding:15px}
+.copyright{
+border-top:1px solid rgba(255,255,255,.15);
+text-align:center;margin-top:25px;padding-top:17px;
+color:#cbd5e1;font-size:12px
+}
+
+.floating-cart{
+position:fixed;right:20px;bottom:20px;z-index:20;
+border:0;border-radius:50px;padding:14px 20px;
+background:var(--accent);color:#222;font-weight:900;
+box-shadow:0 5px 20px rgba(0,0,0,.2)
+}
+.cart-count{
+background:#d62828;color:white;border-radius:50px;
+padding:3px 7px;margin-left:5px;font-size:11px
+}
+
+.modal-backdrop{
+display:none;position:fixed;inset:0;
+background:rgba(10,20,35,.65);z-index:50;
+align-items:center;justify-content:center;padding:15px
+}
 .modal-backdrop.show{display:flex}
-.modal{background:#fff;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:15px;padding:22px;position:relative}
-.modal-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#edf2f7;font-size:20px}
+.modal{
+background:#fff;width:100%;max-width:520px;
+max-height:90vh;overflow:auto;border-radius:15px;
+padding:22px;position:relative
+}
+.modal-close{
+position:absolute;right:14px;top:12px;
+width:34px;height:34px;border:0;
+border-radius:50%;background:#edf2f7;font-size:20px
+}
 .modal h2{margin:0 35px 18px 0;color:var(--primary);font-size:21px}
-.modal-product-image{width:100%;max-height:240px;object-fit:contain;background:#f1f5f9;border-radius:10px;margin-bottom:15px}
-.cart-line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border)}
-.cart-line-info{flex:1}.cart-line-info strong{display:block;font-size:14px}
+.modal-product-image{
+width:100%;max-height:240px;object-fit:contain;
+background:#f1f5f9;border-radius:10px;margin-bottom:15px
+}
+.cart-line{
+display:flex;justify-content:space-between;gap:10px;
+padding:12px 0;border-bottom:1px solid var(--border)
+}
+.cart-line-info{flex:1}
+.cart-line-info strong{display:block;font-size:14px}
 .cart-line-info small{color:var(--muted)}
 .qty-controls{display:flex;align-items:center;gap:8px}
-.qty-controls button{width:27px;height:27px;border:1px solid var(--border);background:#f8fafc;border-radius:6px}
-.cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin:18px 0}
-.notice{background:#fff8e8;border:1px solid #f5d99d;border-radius:9px;padding:12px;font-size:12px;color:#80530b;line-height:1.6}
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 18px;border-radius:9px;z-index:100;display:none;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.qty-controls button{
+width:27px;height:27px;border:1px solid var(--border);
+background:#f8fafc;border-radius:6px
+}
+.cart-total{
+display:flex;justify-content:space-between;
+font-size:18px;font-weight:900;margin:18px 0
+}
+.notice{
+background:#fff8e8;border:1px solid #f5d99d;
+border-radius:9px;padding:12px;font-size:12px;
+color:#80530b;line-height:1.6
+}
+.toast{
+position:fixed;bottom:85px;left:50%;
+transform:translateX(-50%);background:#172033;
+color:#fff;padding:12px 18px;border-radius:9px;
+z-index:100;display:none;font-size:13px;
+box-shadow:var(--shadow);max-width:90%;text-align:center
+}
 .toast.show{display:block}
 .loading{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
-.auth-input{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:8px;margin-bottom:13px;outline:none;background:#fff}
+.auth-input{
+width:100%;padding:12px;border:1px solid #dce3ed;
+border-radius:8px;margin-bottom:13px;outline:none;background:#fff
+}
 .auth-input:focus{border-color:var(--primary2)}
 .auth-label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
 .auth-switch{border:0;background:none;color:var(--primary2);font-weight:800;padding:5px}
 .auth-message{font-size:13px;margin-bottom:12px;color:#d62828;line-height:1.5}
-.auth-submit{width:100%;padding:13px;border:0;border-radius:8px;background:var(--primary);color:#fff;font-weight:800}
+.auth-submit{
+width:100%;padding:13px;border:0;border-radius:8px;
+background:var(--primary);color:#fff;font-weight:800
+}
 .auth-submit:disabled{opacity:.6;cursor:wait}
-.image-error{display:flex;align-items:center;justify-content:center;background:#edf2f7;color:#64748b;border-radius:8px;min-height:90px;padding:15px;text-align:center;font-size:12px}
-@media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.header{flex-wrap:wrap}.search-wrap{order:3;max-width:none;flex-basis:100%}}
+
+@media(max-width:1000px){
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.header{flex-wrap:wrap}
+.search-wrap{order:3;max-width:none;flex-basis:100%}
+.slide{height:320px}
+.slide-content h1{font-size:32px}
+}
+
 @media(max-width:700px){
-.topbar{padding:8px 4%;font-size:11px}.header{padding:12px 4%;gap:10px}
-.brand{min-width:0}.brand-logo{width:43px;height:43px}.brand-name{font-size:15px}.brand-tag{font-size:9px}
-.header-actions{gap:6px}.header-btn{padding:8px;font-size:11px}.cart-btn{padding:9px;font-size:12px}
-.nav{padding:12px 4%;gap:19px}.container{width:92%}
-.hero{min-height:230px;padding:25px 6%;margin:17px auto}.hero h1{font-size:25px}
-.hero p{font-size:13px;max-width:75%}.hero-art{font-size:75px;right:4%}
-.section{margin:27px auto}.section-head h2{font-size:19px}
+.topbar{padding:8px 4%;font-size:11px}
+.header{padding:12px 4%;gap:10px}
+.brand{min-width:0}
+.brand-logo{width:43px;height:43px}
+.brand-name{font-size:15px}
+.brand-tag{font-size:9px}
+.header-actions{gap:6px}
+.header-btn{padding:8px;font-size:11px}
+.cart-btn{padding:9px;font-size:12px}
+.search-wrap input{padding:11px}
+.nav{padding:12px 4%;gap:23px}
+.nav a{font-size:13px}
+.slide{height:230px}
+.slide-content{left:7%;right:12%;max-width:75%}
+.slide-content h1{font-size:24px;margin-bottom:8px}
+.slide-content p{font-size:12px;line-height:1.5;margin-bottom:13px}
+.slide-btn{padding:10px 15px;font-size:12px}
+.slider-arrow{width:32px;height:32px;font-size:19px}
+.slider-prev{left:8px}
+.slider-next{right:8px}
+.slider-dots{bottom:10px}
+.slider-dot{width:8px;height:8px}
+.slider-dot.active{width:22px}
+.slider-empty{min-height:220px}
+.slider-empty h1{font-size:24px}
+.container{width:92%}
+.section{margin:27px auto}
+.section-head h2{font-size:19px}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .product-image,.product-placeholder{height:145px}
-.product-info{padding:10px}.product-name{font-size:13px;min-height:37px}
-.product-desc{font-size:11px}.price{font-size:16px}.old-price{font-size:11px}
-.product-actions{gap:5px}.product-actions button{font-size:10px;padding:9px 4px}
-.banner-grid{grid-template-columns:1fr}.promo-banner{min-height:125px;padding:15px}
-.promo-banner h3{font-size:18px}.promo-icon{font-size:45px}.banner-image{height:110px}
+.product-info{padding:10px}
+.product-name{font-size:13px;min-height:37px}
+.product-desc{font-size:11px}
+.price{font-size:16px}
+.old-price{font-size:11px}
+.product-actions{gap:5px}
+.product-actions button{font-size:10px;padding:9px 4px}
+.banner-grid{grid-template-columns:1fr}
+.promo-banner{min-height:125px;padding:15px}
+.promo-banner h3{font-size:18px}
+.promo-icon{font-size:45px}
+.banner-image{height:110px}
 .trust-grid{grid-template-columns:repeat(2,1fr);gap:9px}
-.trust-item{padding:14px 5px}.footer-grid{grid-template-columns:1fr 1fr}
+.trust-item{padding:14px 5px}
+.footer-grid{grid-template-columns:1fr 1fr}
 .footer-grid>div:first-child{grid-column:1/-1}
 .floating-cart{right:12px;bottom:12px;padding:12px 16px}
 }
-@media(max-width:380px){.header-btn{font-size:10px;padding:7px}.brand-name{font-size:13px}.product-grid{gap:8px}.product-image,.product-placeholder{height:125px}}
+@media(max-width:380px){
+.header-btn{font-size:10px;padding:7px}
+.brand-name{font-size:13px}
+.product-grid{gap:8px}
+.product-image,.product-placeholder{height:125px}
+.slide{height:205px}
+.slide-content h1{font-size:21px}
+}
 </style>
 </head>
 
 <body>
+
 <div class="topbar">
 <div>Welcome to Atul Jan Seva Kendra Online Store</div>
 <div>📞 <a id="topMobile" href="tel:7248855446">7248855446</a> &nbsp; | &nbsp; Digital Products & Online Services</div>
@@ -161,6 +442,17 @@ button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inh
 </div>
 </header>
 
+<!-- FULL WIDTH ADMIN BANNER SLIDER -->
+<section class="hero-slider" id="heroSlider">
+<div class="slider-empty">
+<div>
+<h1>Atul Jan Seva Kendra</h1>
+<p>आपकी जरूरत के डिजिटल प्रोडक्ट और ऑनलाइन सेवाएं</p>
+</div>
+</div>
+</section>
+
+<!-- NAVIGATION BANNER KE BILKUL NICHE -->
 <nav class="nav">
 <a href="/online-store">Home</a>
 <a href="#categories">Categories</a>
@@ -170,14 +462,6 @@ button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inh
 </nav>
 
 <main class="container">
-<section class="hero">
-<div class="hero-content">
-<h1 id="heroTitle">Welcome to Our Online Store</h1>
-<p id="heroText">आपकी जरूरत के डिजिटल प्रोडक्ट और ऑनलाइन सेवाएं अब एक ही जगह पर।</p>
-<button class="hero-btn" type="button" onclick="scrollToProducts()">Explore Products →</button>
-</div>
-<div class="hero-art">🛍️</div>
-</section>
 
 <section class="section" id="categories">
 <div class="section-head"><h2>Shop by Category</h2></div>
@@ -198,8 +482,14 @@ button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inh
 
 <section class="section" id="banners">
 <div class="banner-grid" id="bannerGrid">
-<div class="promo-banner"><div><h3>Digital Products</h3><p>Useful digital resources and online services.</p></div><div class="promo-icon">💻</div></div>
-<div class="promo-banner"><div><h3>Atul Jan Seva Kendra</h3><p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p></div><div class="promo-icon">🏪</div></div>
+<div class="promo-banner">
+<div><h3>Digital Products</h3><p>Useful digital resources and online services.</p></div>
+<div class="promo-icon">💻</div>
+</div>
+<div class="promo-banner">
+<div><h3>Atul Jan Seva Kendra</h3><p>सभी प्रकार की सरकारी सेवाएं एक ही जगह पर।</p></div>
+<div class="promo-icon">🏪</div>
+</div>
 </div>
 </section>
 
@@ -209,6 +499,7 @@ button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inh
 <div class="trust-item"><div class="trust-icon">📞</div><strong>Customer Help</strong><small>Contact Support</small></div>
 <div class="trust-item"><div class="trust-icon">🏪</div><strong>Our Store</strong><small>Atul Jan Seva Kendra</small></div>
 </section>
+
 </main>
 
 <footer class="footer" id="footer">
@@ -221,7 +512,10 @@ button,input{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inh
 <div>
 <h3>Quick Links</h3>
 <div class="footer-links">
-<a href="/online-store">Home</a><a href="#categories">Categories</a><a href="#trending">Products</a><a href="#banners">Offers</a>
+<a href="/online-store">Home</a>
+<a href="#categories">Categories</a>
+<a href="#trending">Products</a>
+<a href="#banners">Offers</a>
 </div>
 </div>
 <div>
@@ -258,6 +552,9 @@ let searchTerm="";
 let cart=loadCart();
 let currentCustomer=null;
 
+let sliderIndex=0;
+let sliderTimer=null;
+
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
@@ -266,8 +563,6 @@ return String(value??"").replace(/[&<>"']/g,char=>({
 })[char]);
 }
 
-/* Image URL ko safely handle karta hai.
-   Relative URL, https URL aur http URL sab support hain. */
 function safeImageURL(value){
 if(value===null||value===undefined)return "";
 let raw=String(value).trim();
@@ -278,9 +573,7 @@ try{
 const url=new URL(raw,window.location.origin);
 if(!["http:","https:"].includes(url.protocol))return "";
 return url.href;
-}catch(error){
-return "";
-}
+}catch(error){return ""}
 }
 
 function safeLinkURL(value){
@@ -492,6 +785,101 @@ logo.src="/logo.png";
 document.title=storeName+" - Online Store";
 }
 
+/* FULL WIDTH SLIDER */
+
+function renderHeroSlider(){
+const slider=$("heroSlider");
+const banners=allBanners.filter(banner=>safeImageURL(banner.image_url));
+
+clearInterval(sliderTimer);
+sliderTimer=null;
+sliderIndex=0;
+
+if(!banners.length){
+slider.innerHTML=`
+<div class="slider-empty">
+<div>
+<h1>Atul Jan Seva Kendra</h1>
+<p>आपकी जरूरत के डिजिटल प्रोडक्ट और ऑनलाइन सेवाएं</p>
+</div>
+</div>`;
+return;
+}
+
+const slides=banners.map((banner,index)=>{
+const image=safeImageURL(banner.image_url);
+const title=escapeHTML(banner.title||"Atul Jan Seva Kendra");
+const link=safeLinkURL(banner.link_url);
+return `
+<div class="slide">
+<img src="${escapeHTML(image)}" alt="${title}" loading="${index===0?"eager":"lazy"}">
+${title?`
+<div class="slide-content">
+<h1>${title}</h1>
+<p>Atul Jan Seva Kendra Online Store</p>
+${link?`<a class="slide-btn" href="${escapeHTML(link)}" target="_blank" rel="noopener">Explore Now →</a>`:`<a class="slide-btn" href="#trending">Explore Products →</a>`}
+</div>`:""}
+</div>`;
+}).join("");
+
+const dots=banners.map((banner,index)=>`
+<button type="button" class="slider-dot ${index===0?"active":""}" data-slide="${index}" aria-label="Go to banner ${index+1}"></button>
+`).join("");
+
+slider.innerHTML=`
+<div class="slider-track" id="sliderTrack">${slides}</div>
+${banners.length>1?`
+<button class="slider-arrow slider-prev" type="button" aria-label="Previous banner" onclick="changeSlide(-1)">‹</button>
+<button class="slider-arrow slider-next" type="button" aria-label="Next banner" onclick="changeSlide(1)">›</button>
+<div class="slider-dots" id="sliderDots">${dots}</div>
+`:""}
+`;
+
+if(banners.length>1){
+$("sliderDots").addEventListener("click",event=>{
+const dot=event.target.closest("[data-slide]");
+if(!dot)return;
+goToSlide(Number(dot.dataset.slide));
+});
+startSlider();
+}
+}
+
+function updateSlider(){
+const track=$("sliderTrack");
+if(!track)return;
+track.style.transform="translateX(-"+(sliderIndex*100)+"%)";
+document.querySelectorAll(".slider-dot").forEach((dot,index)=>{
+dot.classList.toggle("active",index===sliderIndex);
+});
+}
+
+function goToSlide(index){
+const count=allBanners.filter(banner=>safeImageURL(banner.image_url)).length;
+if(!count)return;
+sliderIndex=(index+count)%count;
+updateSlider();
+}
+
+function changeSlide(direction){
+goToSlide(sliderIndex+direction);
+restartSlider();
+}
+
+function startSlider(){
+clearInterval(sliderTimer);
+sliderTimer=setInterval(()=>{
+const count=allBanners.filter(banner=>safeImageURL(banner.image_url)).length;
+if(count>1)goToSlide(sliderIndex+1);
+},5000);
+}
+
+function restartSlider(){
+if(allBanners.filter(banner=>safeImageURL(banner.image_url)).length>1){
+startSlider();
+}
+}
+
 /* CATEGORIES */
 
 function renderCategories(){
@@ -565,7 +953,7 @@ ${productImageHTML(product)}
 }).join("");
 }
 
-/* BANNERS - ADMIN SE IMAGE URL */
+/* LOWER PROMO BANNERS */
 
 function renderBanners(){
 const grid=$("bannerGrid");
@@ -582,13 +970,10 @@ grid.innerHTML=banners.map(banner=>{
 const title=escapeHTML(banner.title||"Special Offer");
 const image=safeImageURL(banner.image_url);
 const link=safeLinkURL(banner.link_url);
-
 const imagePart=image
 ?'<img class="banner-image" src="'+escapeHTML(image)+'" alt="'+title+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;promo-icon&quot;>🎁</div>\'">'
 :'<div class="promo-icon">🎁</div>';
-
 const content='<div style="flex:1;min-width:0"><h3>'+title+'</h3><p>Atul Jan Seva Kendra Online Store</p></div>'+imagePart;
-
 if(link){
 return '<a class="promo-banner" href="'+escapeHTML(link)+'" target="_blank" rel="noopener">'+content+'</a>';
 }
@@ -617,15 +1002,12 @@ if(!data.success)throw new Error(data.message||"Store data load failed");
 allProducts=Array.isArray(data.products)?data.products:[];
 allBanners=Array.isArray(data.banners)?data.banners:[];
 
-/* API se aayi settings ko apply karein */
 applySettings(data.settings||{});
-
-/* Banner aur products ko render karein */
+renderHeroSlider();
 renderCategories();
 renderProducts();
 renderBanners();
 
-/* Debug ke liye browser console mein data */
 console.log("Store catalog loaded:",{
 products:allProducts.length,
 banners:allBanners.length,
