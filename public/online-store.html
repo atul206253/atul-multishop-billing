@@ -888,9 +888,25 @@ ${productImageHTML(product)}
 }).join("");
 }
 
+/* LOWER PROMO BANNERS */
+function renderBanners(){
+const grid=$("bannerGrid");
+const banners=Array.isArray(allBanners)?allBanners:[];
 
-
-
+grid.innerHTML=banners.map(banner=>{
+const title=escapeHTML(banner.title||"Special Offer");
+const image=safeImageURL(banner.image_url);
+const link=safeLinkURL(banner.link_url);
+const imagePart=image
+?'<img class="banner-image" src="'+escapeHTML(image)+'" alt="'+title+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;promo-icon&quot;>🎁</div>\'">'
+:'<div class="promo-icon">🎁</div>';
+const content='<div style="flex:1;min-width:0"><h3>'+title+'</h3><p> </p></div>'+imagePart;
+if(link){
+return '<a class="promo-banner" href="'+escapeHTML(link)+'" target="_blank" rel="noopener">'+content+'</a>';
+}
+return '<div class="promo-banner">'+content+'</div>';
+}).join("");
+}
 
 /* LOAD STORE DATA */
 async function loadStore(){
