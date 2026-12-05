@@ -27,6 +27,7 @@ button{
 }
 .logout{background:#e5484d;color:white}
 .refresh{background:#1769d2;color:white}
+.store-admin-btn{background:#168447;color:white}
 .container{max-width:1400px;margin:auto;padding:20px}
 .stats{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
@@ -97,53 +98,49 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
 .form-group textarea{min-height:85px;resize:vertical}
 .create-report-btn{background:#1769d2;color:white;margin-top:13px}
 .report-hint{font-size:12px;color:#718096;margin:10px 0 0}
-.payment-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0 16px}
-.payment-filters input,.payment-filters select{width:100%;padding:10px;border:1px solid #ccd6e4;border-radius:7px;font:inherit;background:white}
-.payment-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 16px}
-.payment-summary div{background:#f3f6fb;border:1px solid #e3eaf3;border-radius:9px;padding:12px}
+.payment-filters{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;margin:12px 0 16px
+}
+.payment-filters input,.payment-filters select{
+  width:100%;padding:10px;border:1px solid #ccd6e4;
+  border-radius:7px;font:inherit;background:white
+}
+.payment-summary{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:10px;margin:12px 0 16px
+}
+.payment-summary div{
+  background:#f3f6fb;border:1px solid #e3eaf3;
+  border-radius:9px;padding:12px
+}
 .payment-summary small{display:block;color:#66758d}
 .payment-summary b{display:block;font-size:20px;margin-top:5px;color:#1769d2}
-.status-pill{display:inline-block;padding:4px 7px;border-radius:6px;background:#edf2f8;font-size:11px;white-space:nowrap}
+.status-pill{
+  display:inline-block;padding:4px 7px;border-radius:6px;
+  background:#edf2f8;font-size:11px;white-space:nowrap
+}
 
 /* Operator Password Modal */
 .password-modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:#0009;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#0009;align-items:center;justify-content:center;padding:15px
 }
 .password-modal.show{display:flex}
 .password-box{
-  background:white;
-  width:100%;
-  max-width:400px;
-  border-radius:13px;
-  padding:22px;
-  box-shadow:0 10px 35px #0004;
+  background:white;width:100%;max-width:400px;
+  border-radius:13px;padding:22px;box-shadow:0 10px 35px #0004
 }
 .password-box h3{margin:0 0 15px}
 .password-box p{font-size:13px;color:#52637c}
 .password-box label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin:12px 0 5px;
+  display:block;font-size:13px;font-weight:bold;margin:12px 0 5px
 }
 .password-box input{
-  width:100%;
-  padding:11px;
-  border:1px solid #ccd6e4;
-  border-radius:7px;
-  font:inherit;
+  width:100%;padding:11px;border:1px solid #ccd6e4;
+  border-radius:7px;font:inherit
 }
-.password-box button{
-  margin-top:13px;
-  width:100%;
-}
+.password-box button{margin-top:13px;width:100%}
 .cancel-password{background:#e1eaf6;color:#263b59}
 .password-help{font-size:12px;color:#718096;line-height:1.5}
 
@@ -164,14 +161,18 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
     <h2>MAIN ADMIN PANEL</h2>
     <small id="adminInfo">Admin डेटा लोड हो रहा है...</small>
   </div>
+
   <div>
+    <button class="store-admin-btn" id="storeAdminButton"
+      onclick="openStoreAdmin()" hidden>
+      E-Store Management
+    </button>
     <button class="refresh" onclick="loadAdmin()">Refresh</button>
     <button class="logout" onclick="logout()">Logout</button>
   </div>
 </header>
 
 <main class="container">
-
   <div id="message" class="loading">कृपया प्रतीक्षा करें...</div>
 
   <div id="dashboard" hidden>
@@ -199,12 +200,10 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
       <h3>सभी Users और Operators</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>नाम</th><th>मोबाइल</th><th>प्रकार</th>
-              <th>Status</th><th>दुकान</th><th>Action</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>नाम</th><th>मोबाइल</th><th>प्रकार</th>
+            <th>Status</th><th>दुकान</th><th>Action</th>
+          </tr></thead>
           <tbody id="operatorsBody"></tbody>
         </table>
       </div>
@@ -214,12 +213,10 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
       <h3>सभी Shops</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>दुकान</th><th>मालिक</th><th>मोबाइल</th>
-              <th>पता</th><th>Status</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>दुकान</th><th>मालिक</th><th>मोबाइल</th>
+            <th>पता</th><th>Status</th>
+          </tr></thead>
           <tbody id="shopsBody"></tbody>
         </table>
       </div>
@@ -229,12 +226,10 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
       <h3>सभी Bills</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Bill No.</th><th>दुकान</th><th>Operator</th>
-              <th>ग्राहक</th><th>मोबाइल</th><th>कुल रकम</th><th>तारीख</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>Bill No.</th><th>दुकान</th><th>Operator</th>
+            <th>ग्राहक</th><th>मोबाइल</th><th>कुल रकम</th><th>तारीख</th>
+          </tr></thead>
           <tbody id="billsBody"></tbody>
         </table>
       </div>
@@ -244,12 +239,10 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
       <h3>सभी Customers</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>नाम</th><th>मोबाइल</th><th>पता</th>
-              <th>दुकान</th><th>तारीख</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>नाम</th><th>मोबाइल</th><th>पता</th>
+            <th>दुकान</th><th>तारीख</th>
+          </tr></thead>
           <tbody id="customersBody"></tbody>
         </table>
       </div>
@@ -257,35 +250,56 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
 
     <section class="panel" id="payments">
       <h3>सभी दुकानों का Payment Register</h3>
+
       <div class="payment-summary">
         <div><small>कुल प्राप्त रकम</small><b id="paymentReceivedTotal">₹0.00</b></div>
         <div><small>कुल भेजी गई रकम</small><b id="paymentSentTotal">₹0.00</b></div>
         <div><small>कुल रिकॉर्ड</small><b id="paymentRecordCount">0</b></div>
       </div>
+
       <div class="payment-filters">
-        <input id="paymentSearch" type="search" placeholder="दुकान, ऑपरेटर, नाम, मोबाइल, UTR खोजें..." oninput="filterPayments()">
+        <input id="paymentSearch" type="search"
+          placeholder="दुकान, ऑपरेटर, नाम, मोबाइल, UTR खोजें..."
+          oninput="filterPayments()">
+
         <select id="paymentTypeFilter" onchange="filterPayments()">
-          <option value="">सभी लेन-देन</option><option value="received">पैसा प्राप्त</option><option value="sent">पैसा भेजा</option>
+          <option value="">सभी लेन-देन</option>
+          <option value="received">पैसा प्राप्त</option>
+          <option value="sent">पैसा भेजा</option>
         </select>
+
         <select id="paymentStatusFilter" onchange="filterPayments()">
-          <option value="">सभी Transaction Status</option><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Failed">Failed</option>
+          <option value="">सभी Transaction Status</option>
+          <option value="Completed">Completed</option>
+          <option value="Pending">Pending</option>
+          <option value="Failed">Failed</option>
         </select>
+
         <select id="paymentSettlementFilter" onchange="filterPayments()">
-          <option value="">सभी Settlement Status</option><option value="Pending">Pending</option><option value="Received by Family">Received by Family</option><option value="Transferred to Shop">Transferred to Shop</option><option value="Settled">Settled</option>
+          <option value="">सभी Settlement Status</option>
+          <option value="Pending">Pending</option>
+          <option value="Received by Family">Received by Family</option>
+          <option value="Transferred to Shop">Transferred to Shop</option>
+          <option value="Settled">Settled</option>
         </select>
       </div>
+
       <div class="table-wrap">
         <table style="min-width:1500px">
           <thead><tr>
             <th>तारीख</th><th>दुकान</th><th>Operator</th><th>लेन-देन</th>
-            <th>ग्राहक / प्राप्तकर्ता</th><th>मोबाइल</th><th>रकम</th><th>CSC चार्ज</th>
-            <th>Final Amount</th><th>Payment Mode</th><th>UTR</th>
-            <th>Transaction Status</th><th>Settlement Status</th><th>विवरण</th>
+            <th>ग्राहक / प्राप्तकर्ता</th><th>मोबाइल</th><th>रकम</th>
+            <th>CSC चार्ज</th><th>Final Amount</th><th>Payment Mode</th>
+            <th>UTR</th><th>Transaction Status</th>
+            <th>Settlement Status</th><th>विवरण</th>
           </tr></thead>
           <tbody id="paymentsBody"></tbody>
         </table>
       </div>
-      <p class="note" id="paymentNotice">यहाँ सभी दुकानों के Payment Register रिकॉर्ड केवल Main Admin को दिखाई देंगे। रकम और रिकॉर्ड डेटाबेस में दर्ज जानकारी के अनुसार हैं।</p>
+
+      <p class="note" id="paymentNotice">
+        यहाँ सभी दुकानों के Payment Register रिकॉर्ड केवल Main Admin को दिखाई देंगे।
+      </p>
     </section>
 
     <section class="panel" id="reports">
@@ -295,7 +309,6 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
         <h4>नया Operator Report दर्ज करें</h4>
 
         <div class="form-grid">
-
           <div class="form-group full">
             <label for="reportTarget">Operator और दुकान चुनें *</label>
             <select id="reportTarget">
@@ -305,57 +318,40 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
 
           <div class="form-group">
             <label for="newReportReason">Report का कारण *</label>
-            <input
-              id="newReportReason"
-              type="text"
-              maxlength="200"
+            <input id="newReportReason" type="text" maxlength="200"
               placeholder="जैसे गलत बिलिंग, नियमों का उल्लंघन">
           </div>
 
           <div class="form-group">
             <label for="newReportBillNumber">Bill No. (वैकल्पिक)</label>
-            <input
-              id="newReportBillNumber"
-              type="text"
+            <input id="newReportBillNumber" type="text"
               placeholder="जैसे AJSC-1795494163032">
           </div>
 
           <div class="form-group full">
             <label for="newReportDetails">पूरी जानकारी *</label>
-            <textarea
-              id="newReportDetails"
-              maxlength="5000"
+            <textarea id="newReportDetails" maxlength="5000"
               placeholder="Operator के संबंध में Report की पूरी जानकारी लिखें..."></textarea>
           </div>
-
         </div>
 
-        <button class="create-report-btn" id="createReportButton" onclick="createAdminReport()">
-          Submit Report
-        </button>
+        <button class="create-report-btn" id="createReportButton"
+          onclick="createAdminReport()">Submit Report</button>
 
         <p class="report-hint">
-          यह Report चुने गए Operator के रिकॉर्ड में जाएगी। Report केवल Main Admin दर्ज कर सकता है।
+          यह Report चुने गए Operator के रिकॉर्ड में जाएगी।
+          Report केवल Main Admin दर्ज कर सकता है।
         </p>
       </div>
 
       <h3>दर्ज की गई सभी Reports</h3>
-
       <div class="table-wrap">
         <table style="min-width:1100px">
-          <thead>
-            <tr>
-              <th>Operator</th>
-              <th>दुकान</th>
-              <th>Bill जानकारी</th>
-              <th>कारण</th>
-              <th>विवरण</th>
-              <th>Report Status</th>
-              <th>Admin Note</th>
-              <th>तारीख</th>
-              <th>Action</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>Operator</th><th>दुकान</th><th>Bill जानकारी</th>
+            <th>कारण</th><th>विवरण</th><th>Report Status</th>
+            <th>Admin Note</th><th>तारीख</th><th>Action</th>
+          </tr></thead>
           <tbody id="reportsBody"></tbody>
         </table>
       </div>
@@ -365,12 +361,10 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
       <h3>Join Requests</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>नाम</th><th>मोबाइल</th><th>दुकान</th>
-              <th>Status</th><th>तारीख</th><th>Action</th>
-            </tr>
-          </thead>
+          <thead><tr>
+            <th>नाम</th><th>मोबाइल</th><th>दुकान</th>
+            <th>Status</th><th>तारीख</th><th>Action</th>
+          </tr></thead>
           <tbody id="requestsBody"></tbody>
         </table>
       </div>
@@ -387,7 +381,6 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
       यह पैनल Database में मौजूद डेटा दिखाता है।
       Browser में पुराने LocalStorage में सेव Bills यहाँ अपने आप नहीं दिखेंगे।
     </p>
-
   </div>
 </main>
 
@@ -398,21 +391,13 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
     <p id="passwordOperatorName"></p>
 
     <label for="newOperatorPassword">नया पासवर्ड</label>
-    <input
-      type="password"
-      id="newOperatorPassword"
-      minlength="8"
-      maxlength="128"
-      autocomplete="new-password"
+    <input type="password" id="newOperatorPassword"
+      minlength="8" maxlength="128" autocomplete="new-password"
       placeholder="कम से कम 8 अक्षर">
 
     <label for="confirmOperatorPassword">पासवर्ड दोबारा डालें</label>
-    <input
-      type="password"
-      id="confirmOperatorPassword"
-      minlength="8"
-      maxlength="128"
-      autocomplete="new-password"
+    <input type="password" id="confirmOperatorPassword"
+      minlength="8" maxlength="128" autocomplete="new-password"
       placeholder="पासवर्ड दोबारा लिखें">
 
     <p class="password-help">
@@ -420,13 +405,9 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
     </p>
 
     <button class="save-btn" id="saveOperatorPasswordButton"
-      onclick="submitOperatorPassword()">
-      पासवर्ड सेव करें
-    </button>
+      onclick="submitOperatorPassword()">पासवर्ड सेव करें</button>
 
-    <button class="cancel-password" onclick="closePasswordModal()">
-      Cancel
-    </button>
+    <button class="cancel-password" onclick="closePasswordModal()">Cancel</button>
   </div>
 </div>
 
@@ -465,8 +446,12 @@ function showTab(id, button) {
   button.classList.add("active");
 }
 
-/* OPERATOR PASSWORD CHANGE */
+/* E-STORE MANAGEMENT */
+function openStoreAdmin() {
+  location.href = "/store-admin";
+}
 
+/* OPERATOR PASSWORD CHANGE */
 function openPasswordModal(userId) {
   const operator = adminUsers.find(u => String(u.id) === String(userId));
 
@@ -518,30 +503,23 @@ async function submitOperatorPassword() {
     return;
   }
 
-  if (!confirm("क्या आप इस Operator का पासवर्ड बदलना चाहते हैं?")) {
-    return;
-  }
+  if (!confirm("क्या आप इस Operator का पासवर्ड बदलना चाहते हैं?")) return;
 
   const button = $("saveOperatorPasswordButton");
   button.disabled = true;
   button.textContent = "पासवर्ड सेव हो रहा है...";
 
   try {
-    const response = await fetch(
-      "/api/admin/operators/reset-password",
-      {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          userId: passwordTargetUserId,
-          newPassword,
-          confirmPassword
-        })
-      }
-    );
+    const response = await fetch("/api/admin/operators/reset-password", {
+      method:"POST",
+      credentials:"same-origin",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        userId:passwordTargetUserId,
+        newPassword,
+        confirmPassword
+      })
+    });
 
     let result;
     try {
@@ -633,8 +611,7 @@ function renderReportTargets() {
     .filter(u => Number(u.is_admin) !== 1 && u.status === "active")
     .forEach(user => {
       const memberships = adminMemberships.filter(m =>
-        m.user_id === user.id &&
-        m.status === "active"
+        m.user_id === user.id && m.status === "active"
       );
 
       memberships.forEach(m => {
@@ -807,7 +784,10 @@ async function deleteReport(reportId) {
 
 function money(value) {
   const n = Number(value || 0);
-  return "₹" + n.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  return "₹" + n.toLocaleString("en-IN", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
 }
 
 function paymentPerson(p) {
@@ -827,14 +807,25 @@ function filterPayments() {
   const type = $("paymentTypeFilter")?.value || "";
   const status = $("paymentStatusFilter")?.value || "";
   const settlement = $("paymentSettlementFilter")?.value || "";
+
   const filtered = adminPayments.filter(p => {
-    const haystack = [p.workspace_name,p.operator_name,paymentPerson(p),paymentMobile(p),p.utr,p.payment_mode,p.purpose,p.recipient_location,p.customer_location].join(" ").toLowerCase();
-    return (!q || haystack.includes(q)) && (!type || p.transaction_type === type) &&
-      (!status || p.transaction_status === status) && (!settlement || p.settlement_status === settlement);
+    const haystack = [
+      p.workspace_name,p.operator_name,paymentPerson(p),
+      paymentMobile(p),p.utr,p.payment_mode,p.purpose,
+      p.recipient_location,p.customer_location
+    ].join(" ").toLowerCase();
+
+    return (!q || haystack.includes(q)) &&
+      (!type || p.transaction_type === type) &&
+      (!status || p.transaction_status === status) &&
+      (!settlement || p.settlement_status === settlement);
   });
+
   rows("paymentsBody", filtered.map(p => {
     const typeLabel = p.transaction_type === "sent" ? "पैसा भेजा" : "पैसा प्राप्त";
-    const details = [p.purpose,p.settlement_note,p.transaction_note].filter(Boolean).join(" | ");
+    const details = [p.purpose,p.settlement_note,p.transaction_note]
+      .filter(Boolean).join(" | ");
+
     return `<tr>
       ${cell(p.received_at || p.created_at)}
       ${cell(p.workspace_name)}
@@ -857,14 +848,25 @@ function filterPayments() {
 function renderPayments() {
   const notice = $("paymentNotice");
   const apiError = window.adminPaymentError || "";
+
   if (notice && apiError) {
-    notice.textContent = "Payment Register डेटा नहीं आ पाया: " + apiError + " — बाकी Admin डेटा सामान्य रूप से उपलब्ध है।";
+    notice.textContent =
+      "Payment Register डेटा नहीं आ पाया: " + apiError +
+      " — बाकी Admin डेटा सामान्य रूप से उपलब्ध है।";
   }
-  const received = adminPayments.filter(p => p.transaction_type === "received").reduce((sum,p) => sum + Number(p.amount || 0),0);
-  const sent = adminPayments.filter(p => p.transaction_type === "sent").reduce((sum,p) => sum + Number(p.amount || 0),0);
+
+  const received = adminPayments
+    .filter(p => p.transaction_type === "received")
+    .reduce((sum,p) => sum + Number(p.amount || 0),0);
+
+  const sent = adminPayments
+    .filter(p => p.transaction_type === "sent")
+    .reduce((sum,p) => sum + Number(p.amount || 0),0);
+
   $("paymentReceivedTotal").textContent = money(received);
   $("paymentSentTotal").textContent = money(sent);
   $("paymentRecordCount").textContent = adminPayments.length;
+
   filterPayments();
 }
 
@@ -873,6 +875,7 @@ async function loadAdmin() {
   $("message").className = "loading";
   $("message").textContent = "Admin डेटा लोड हो रहा है...";
   $("dashboard").hidden = true;
+  $("storeAdminButton").hidden = true;
 
   try {
     const response = await fetch("/api/admin/overview", {
@@ -890,7 +893,8 @@ async function loadAdmin() {
 
     if (response.status === 403) {
       $("message").className = "error";
-      $("message").textContent = "आपको Main Admin Panel खोलने की अनुमति नहीं है।";
+      $("message").textContent =
+        "आपको Main Admin Panel खोलने की अनुमति नहीं है।";
       return;
     }
 
@@ -906,6 +910,7 @@ async function loadAdmin() {
     const customers = d.customers || [];
     const reports = d.reports || [];
     const requests = d.joinRequests || [];
+
     adminPayments = d.paymentCollections || [];
     window.adminPaymentError = d.paymentCollectionsError || "";
 
@@ -1052,7 +1057,6 @@ async function loadAdmin() {
           <td>
             <button class="action-btn save-btn"
               onclick="updateReport('${safe(r.id)}')">Save</button>
-
             <button class="action-btn delete-btn"
               onclick="deleteReport('${safe(r.id)}')">Delete</button>
           </td>
@@ -1088,6 +1092,9 @@ async function loadAdmin() {
 
     $("message").hidden = true;
     $("dashboard").hidden = false;
+
+    // Main Admin overview API की सफल जाँच के बाद बटन दिखेगा।
+    $("storeAdminButton").hidden = false;
 
   } catch (error) {
     $("message").className = "error";
