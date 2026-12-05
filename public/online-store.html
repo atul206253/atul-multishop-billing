@@ -67,7 +67,7 @@ border-radius:9px;padding:11px 15px;font-weight:800;
 white-space:nowrap
 }
 
-/* NAVIGATION ABOVE BANNER */
+/* NAVIGATION */
 .nav{
 background:var(--primary);color:#fff;
 display:flex;align-items:center;gap:30px;
@@ -79,7 +79,7 @@ box-shadow:0 3px 10px rgba(0,0,0,.08);
 .nav a:hover{color:#ffd18a}
 .nav a:first-child{color:#ffd18a}
 
-/* FULL WIDTH IMAGE-ONLY BANNER */
+/* BANNER */
 .hero-slider{
 width:100%;position:relative;overflow:hidden;
 background:#123b72;line-height:0;
@@ -89,7 +89,7 @@ display:flex;width:100%;
 transition:transform .55s ease-in-out;
 }
 .slide{
-flex:0 0 100%;width:70%;
+flex:0 0 100%;width:100%;
 height:390px;position:relative;
 overflow:hidden;background:#123b72;
 }
@@ -180,10 +180,20 @@ text-transform:uppercase;margin-bottom:7px
 font-size:16px;font-weight:800;line-height:1.4;
 margin:0 0 8px;min-height:43px
 }
+
+/* SHORT DESCRIPTION: CARD PAR 3 LINES */
 .product-desc{
-color:var(--muted);font-size:12px;
-line-height:1.5;margin-bottom:12px;flex:1
+color:var(--muted);
+font-size:12px;
+line-height:1.5;
+margin-bottom:12px;
+flex:1;
+display:-webkit-box;
+-webkit-line-clamp:3;
+-webkit-box-orient:vertical;
+overflow:hidden;
 }
+
 .price-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .price{font-size:19px;font-weight:900;color:var(--primary)}
 .old-price{font-size:13px;color:#94a3b8;text-decoration:line-through}
@@ -387,7 +397,6 @@ background:var(--primary);color:#fff;font-weight:800
 </div>
 </header>
 
-<!-- NAVIGATION ABOVE BANNER -->
 <nav class="nav">
 <a href="/online-store">Home</a>
 <a href="#categories">Categories</a>
@@ -396,7 +405,6 @@ background:var(--primary);color:#fff;font-weight:800
 <a href="#footer">Contact Us</a>
 </nav>
 
-<!-- IMAGE ONLY FULL WIDTH BANNER -->
 <section class="hero-slider" id="heroSlider">
 <div class="slider-empty"></div>
 </section>
@@ -816,7 +824,7 @@ function getFilteredProducts(){
 return allProducts.filter(product=>{
 const category=String(product.category||"Other");
 const matchesCategory=activeCategory==="all"||category===activeCategory;
-const text=[product.name,product.category,product.description,product.product_type].join(" ").toLowerCase();
+const text=[product.name,product.category,product.description,product.short_description,product.full_description,product.product_type].join(" ").toLowerCase();
 const matchesSearch=!searchTerm||text.includes(searchTerm.toLowerCase());
 return matchesCategory&&matchesSearch;
 });
@@ -836,14 +844,24 @@ if(!products.length){
 grid.innerHTML='<div class="empty-state"><div style="font-size:35px">🔎</div><h3>कोई Product नहीं मिला</h3><p>दूसरा नाम या Category Search करके देखें।</p></div>';
 return;
 }
+
 grid.innerHTML=products.map(product=>{
 const id=escapeHTML(product.id);
 const name=escapeHTML(product.name||"Product");
 const category=escapeHTML(product.category||"Other");
-const description=escapeHTML(product.description||"अधिक जानकारी के लिए View Details पर क्लिक करें।");
+
+/* CARD KE LIYE SHORT DESCRIPTION */
+const shortDescription=
+product.short_description ||
+product.shortDescription ||
+product.description ||
+"अधिक जानकारी के लिए View Details पर क्लिक करें।";
+
+const description=escapeHTML(shortDescription);
 const price=money(product.price);
 const oldPrice=Number(product.old_price||0);
 const oldPriceHTML=oldPrice>Number(product.price||0)?'<span class="old-price">'+money(oldPrice)+'</span>':"";
+
 return `
 <article class="product-card">
 ${productImageHTML(product)}
@@ -948,20 +966,29 @@ function backdropClose(event){
 if(event.target===$("modalBackdrop"))closeModal();
 }
 
-/* PRODUCT DETAILS */
+/* PRODUCT DETAILS: FULL DESCRIPTION */
 function showProductDetails(id){
 const product=findProduct(id);
 if(!product)return;
+
 const image=safeImageURL(product.image_url);
 const imageHTML=image
 ?'<img class="modal-product-image" src="'+escapeHTML(image)+'" alt="'+escapeHTML(product.name)+'" onerror="this.outerHTML=\'<div class=&quot;product-placeholder&quot;>📦</div>\'">'
 :'<div class="product-placeholder" style="border-radius:10px;margin-bottom:15px">📦</div>';
 
+/* DETAILS MODAL KE LIYE FULL DESCRIPTION */
+const fullDescription=
+product.full_description ||
+product.fullDescription ||
+product.description ||
+product.short_description ||
+"इस Product के बारे में अधिक जानकारी उपलब्ध नहीं है।";
+
 openModal(`
 <h2>${escapeHTML(product.name||"Product Details")}</h2>
 ${imageHTML}
 <p style="color:#1764b1;font-weight:800">${escapeHTML(product.category||"Other")}</p>
-<p style="line-height:1.7;color:#475569">${escapeHTML(product.description||"इस Product के बारे में अधिक जानकारी उपलब्ध नहीं है।")}</p>
+<div style="line-height:1.7;color:#475569;white-space:pre-wrap">${escapeHTML(fullDescription)}</div>
 <div style="font-size:22px;font-weight:900;color:#123b72;margin:15px 0">${money(product.price)}</div>
 <button class="add-btn" style="width:100%;padding:13px" type="button" onclick="addToCart('${escapeHTML(product.id)}');closeModal()">Add to Cart</button>
 `);
