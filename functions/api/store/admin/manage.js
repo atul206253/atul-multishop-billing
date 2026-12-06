@@ -66,6 +66,79 @@ export async function onRequestPost({ request, env }) {
     const body = await request.json();
     const action = cleanText(body.action, 50);
 
+    
+    // CUSTOMER BLOCK / UNBLOCK
+    if (action === "customer_status") {
+      const customerId = cleanText(body.customer_id, 100);
+      const status = cleanText(body.status, 20).toLowerCase();
+
+      if (!customerId) {
+        return json({
+          success: false,
+          message: "Customer ID नहीं मिली।"
+        }, 400);
+      }
+
+      if (!["active", "blocked"].includes(status)) {
+        return json({
+          success: false,
+          message: "Customer Status सही नहीं है।"
+        }, 400);
+      }
+
+      const customer = await env.DB.prepare(`
+        SELECT id, customer_name, mobile, role, status
+        FROM store_accounts
+        WHERE id = ?
+        LIMIT 1
+      `).bind(customerId).first();
+
+      if (!customer || customer.role !== "customer") {
+        return json({
+          success: false,
+          message: "Customer Account नहीं मिला।"
+        }, 404);
+      }
+
+      if (status === "blocked") {
+        // Customer के सभी पुराने Login Sessions बंद करें
+        await env.DB.batch([
+          env.DB.prepare(`
+            UPDATE store_accounts
+            SET status = 'blocked'
+            WHERE id = ? AND role = 'customer'
+          `).bind(customerId),
+
+          env.DB.prepare(`
+            DELETE FROM store_account_sessions
+            WHERE account_id = ?
+          `).bind(customerId)
+        ]);
+
+        return json({
+          success: true,
+          message: "Customer सफलतापूर्वक Block हो गया। उसके सभी पुराने Login Sessions भी बंद कर दिए गए हैं।",
+          customer_id: customerId,
+          status: "blocked"
+        });
+      }
+
+      // Customer को Unblock करें
+      await env.DB.prepare(`
+        UPDATE store_accounts
+        SET status = 'active'
+        WHERE id = ? AND role = 'customer'
+      `).bind(customerId).run();
+
+      return json({
+        success: true,
+        message: "Customer सफलतापूर्वक Unblock हो गया। अब वह Login कर सकता है।",
+        customer_id: customerId,
+        status: "active"
+      });
+    }
+
+
     // ORDER DOWNLOAD LINK SAVE
     if (action === "order_delivery_save") {
       const orderId = cleanText(body.order_id, 100);
