@@ -1494,11 +1494,49 @@ $('orderRows').addEventListener('click',async function(event){
 $('orderSearch').addEventListener('input',renderOrders);
 $('customerSearch').addEventListener('input',renderCustomers);
 
-$('customerRows').addEventListener('click',function(event){
- const button=event.target.closest('[data-view-customer]');
- if(!button)return;
+$('customerRows').addEventListener('click',async function(event){
 
- viewCustomerOrders(button.dataset.viewCustomer);
+ const viewButton=event.target.closest('[data-view-customer]');
+
+ if(viewButton){
+  viewCustomerOrders(viewButton.dataset.viewCustomer);
+  return;
+ }
+
+ const statusButton=event.target.closest('[data-customer-status]');
+
+ if(!statusButton)return;
+
+ const customerId=statusButton.dataset.customerStatus;
+ const newStatus=statusButton.dataset.newStatus;
+
+ const actionText=newStatus==='blocked'?'Block':'Unblock';
+
+ if(!confirm('क्या आप इस Customer को '+actionText+' करना चाहते हैं?')){
+  return;
+ }
+
+ statusButton.disabled=true;
+
+ try{
+  const result=await postAction({
+   action:'customer_status',
+   customer_id:customerId,
+   status:newStatus
+  });
+
+  if(!result || !result.success){
+   throw new Error(result?.message||'Customer Status अपडेट नहीं हुआ।');
+  }
+
+  alert(result.message||'Customer Status अपडेट हो गया।');
+  await loadCustomers();
+
+ }catch(error){
+  alert(error.message||'कुछ गलती हुई।');
+  statusButton.disabled=false;
+ }
+
 });
 
 /* INITIAL LOAD */
