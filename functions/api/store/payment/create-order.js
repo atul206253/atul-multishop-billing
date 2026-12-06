@@ -54,6 +54,15 @@ export async function onRequestPost({ request, env }) {
     }
 
     // CASHFREE SECRETS CHECK
+
+console.log("CASHFREE CONFIG CHECK", {
+  appId: !!env.CASHFREE_APP_ID,
+  secretKey: !!env.CASHFREE_SECRET_KEY,
+  environment: env.CASHFREE_ENV || "MISSING"
+});
+
+
+    
     if (
       !env.CASHFREE_APP_ID ||
       !env.CASHFREE_SECRET_KEY ||
