@@ -114,6 +114,8 @@ button{cursor:pointer}
 .remove-btn{color:#d33}
 .cart-total{border-top:1px solid var(--border);padding-top:14px;font-weight:bold;font-size:18px;display:flex;justify-content:space-between}
 .checkout-btn{width:100%;border:0;background:var(--green);color:#fff;padding:13px;border-radius:7px;font-weight:bold;margin-top:15px}
+.pay-now-btn{width:100%;border:0;background:var(--blue);color:#fff;padding:13px;border-radius:7px;font-weight:bold;margin-top:15px}
+.pay-now-btn:disabled{opacity:.65;cursor:not-allowed}
 .modal{display:none;position:fixed;inset:0;z-index:120;background:#0008;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modal-box{width:min(420px,100%);background:#fff;border-radius:10px;padding:22px;max-height:90vh;overflow:auto}
@@ -151,6 +153,7 @@ button{cursor:pointer}
 .header-actions .action-btn{padding:8px;font-size:12px}
 }
 </style>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 </head>
 
 <body>
@@ -275,8 +278,9 @@ button{cursor:pointer}
 <div class="drawer-body">
 <div id="cartItems"></div>
 <div class="cart-total"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+<button type="button" class="pay-now-btn" id="payNowButton">Pay Now – Online Payment</button>
 <button type="button" class="checkout-btn" id="checkoutButton">Order on WhatsApp</button>
-<p style="font-size:12px;color:#68778a;line-height:1.5">Order भेजने के बाद हमारी टीम आपसे संपर्क करेगी। Online payment और automatic order confirmation तभी उपलब्ध होंगे जब payment integration सक्रिय होगा।</p>
+<p style="font-size:12px;color:#68778a;line-height:1.5">Online Payment के लिए पहले Customer Login करें। WhatsApp से Order करने का विकल्प भी उपलब्ध है। Payment की पुष्टि Cashfree से Server पर जाँची जाएगी।</p>
 </div>
 </aside>
 
@@ -869,6 +873,101 @@ function checkoutWhatsApp() {
     );
 }
 
+/* Cashfree Online Payment */
+async function checkoutCashfree() {
+    if (!cart.length) {
+        alert("आपका Cart खाली है।");
+        return;
+    }
+
+    if (!customer) {
+        alert("Online Payment करने के लिए पहले Customer Login करें।");
+        openAccount();
+        return;
+    }
+
+    const payButton = $("payNowButton");
+    payButton.disabled = true;
+    payButton.textContent = "Payment Order बनाया जा रहा है...";
+
+    try {
+        if (typeof Cashfree !== "function") {
+            throw new Error("Cashfree Payment SDK लोड नहीं हुआ। पेज Refresh करके दोबारा कोशिश करें।");
+        }
+
+        const response = await fetch("/api/store/payment/create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            cache: "no-store",
+            body: JSON.stringify({
+                items: cart.map(item => ({
+                    id: String(item.id),
+                    qty: Number(item.qty)
+                }))
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success || !data.order?.payment_session_id) {
+            throw new Error(data.message || "Payment Order नहीं बन सका।");
+        }
+
+        const cashfree = Cashfree({ mode: "production" });
+
+        await cashfree.checkout({
+            paymentSessionId: data.order.payment_session_id,
+            redirectTarget: "_self"
+        });
+
+    } catch (error) {
+        alert(error.message || "Online Payment शुरू नहीं हो सका।");
+    } finally {
+        payButton.disabled = false;
+        payButton.textContent = "Pay Now – Online Payment";
+    }
+}
+
+async function handleCashfreeReturn() {
+    const params = new URLSearchParams(window.location.search);
+    const isPaymentReturn = params.get("payment_return") === "1";
+    const orderId = params.get("order_id");
+
+    if (!isPaymentReturn || !orderId) return;
+
+    try {
+        const response = await fetch(
+            "/api/store/payment/verify-payment?order_id=" + encodeURIComponent(orderId),
+            {
+                method: "GET",
+                credentials: "same-origin",
+                cache: "no-store"
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.ok && data.success && data.paid) {
+            cart = [];
+            saveCart();
+            renderCart();
+            alert("Payment सफल! आपका Order Number: " + (data.order?.order_number || ""));
+        } else {
+            alert(data.message || "Payment अभी Confirm नहीं हुआ है। कृपया कुछ देर बाद My Account में जाँचें।");
+        }
+    } catch (error) {
+        alert("Payment Status जाँचने में समस्या हुई। कृपया पेज Refresh करके दोबारा जाँचें।");
+    } finally {
+        params.delete("payment_return");
+        params.delete("order_id");
+        const cleanUrl = window.location.pathname +
+            (params.toString() ? "?" + params.toString() : "") +
+            window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+}
+
 /* Customer Login */
 function openAccount() {
     $("accountModal").classList.add("show");
@@ -1058,6 +1157,7 @@ $("accountButton").addEventListener("click", openAccount);
 $("closeCartButton").addEventListener("click", closeCart);
 $("closeAccountButton").addEventListener("click", closeAccount);
 $("checkoutButton").addEventListener("click", checkoutWhatsApp);
+$("payNowButton").addEventListener("click", checkoutCashfree);
 $("accountSubmit").addEventListener("click", submitAccount);
 $("accountToggle").addEventListener("click", toggleAccountMode);
 $("logoutButton").addEventListener("click", customerLogout);
@@ -1084,7 +1184,7 @@ $("currentYear").textContent = new Date().getFullYear();
 
 updateCartCount();
 loadCatalog();
-checkCustomer();
+checkCustomer().then(handleCashfreeReturn);
 </script>
 </body>
 </html>
