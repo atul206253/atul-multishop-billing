@@ -197,10 +197,102 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
  <div class="notice">Logo और Banner URL इंटरनेट पर उपलब्ध HTTPS या HTTP Image URL होना चाहिए। Save करने के बाद डेटा Database में रहेगा।</div>
 </section>
 
+
 <section class="page" id="orders">
- <div class="heading"><div><h2>Customer Orders</h2><div class="muted">ऑर्डर और भुगतान</div></div></div>
- <div class="notice">आपके मौजूदा Dashboard API में अभी Orders की सूची उपलब्ध नहीं है। Orders API जुड़ने के बाद यहां Live Orders दिखाए जा सकेंगे।</div>
+ <div class="heading">
+  <div>
+   <h2>Customer Orders & Payments</h2>
+   <div class="muted">सभी ग्राहकों के ऑर्डर और भुगतान की जानकारी</div>
+  </div>
+  <button class="secondary" onclick="loadOrders()">↻ Refresh Orders</button>
+ </div>
+
+ <div class="cards">
+  <div class="stat">
+   <small>Total Orders</small>
+   <strong id="orderTotal">0</strong>
+  </div>
+  <div class="stat">
+   <small>Paid Orders</small>
+   <strong id="orderPaid">0</strong>
+  </div>
+  <div class="stat">
+   <small>Pending Orders</small>
+   <strong id="orderPending">0</strong>
+  </div>
+  <div class="stat">
+   <small>Failed Orders</small>
+   <strong id="orderFailed">0</strong>
+  </div>
+  <div class="stat">
+   <small>Total Customers</small>
+   <strong id="orderCustomers">0</strong>
+  </div>
+  <div class="stat">
+   <small>Total Successful Sales</small>
+   <strong id="orderSales">₹0.00</strong>
+  </div>
+  <div class="stat">
+   <small>Pending Amount</small>
+   <strong id="orderPendingAmount">₹0.00</strong>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Customer Orders</h3>
+  <div class="field">
+   <label>Search Order / Customer / Mobile</label>
+   <input id="orderSearch"
+    placeholder="Order Number, Customer Name या Mobile">
+  </div>
+  <div id="ordersMessage" class="statusline">
+   Orders लोड किए जा रहे हैं...
+  </div>
+  <div class="tablewrap">
+   <table style="min-width:1100px">
+    <thead>
+     <tr>
+      <th>Order Number</th>
+      <th>Customer</th>
+      <th>Mobile</th>
+      <th>Products</th>
+      <th>Order Amount</th>
+      <th>Payment Status</th>
+      <th>Order Status</th>
+      <th>Cashfree Payment ID</th>
+      <th>Date</th>
+     </tr>
+    </thead>
+    <tbody id="orderRows">
+     <tr><td colspan="9">Orders लोड हो रहे हैं...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Order Payment Details</h3>
+  <div class="tablewrap">
+   <table style="min-width:900px">
+    <thead>
+     <tr>
+      <th>Order Number</th>
+      <th>Customer</th>
+      <th>Payment Event</th>
+      <th>Payment Status</th>
+      <th>Payment Amount</th>
+      <th>Payment ID</th>
+      <th>Date</th>
+     </tr>
+    </thead>
+    <tbody id="paymentRows">
+     <tr><td colspan="7">Payment History लोड हो रही है...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
 </section>
+
 
 <section class="page" id="settings">
  <div class="heading"><div><h2>Store Settings</h2><div class="muted">दुकान की सामान्य जानकारी</div></div></div>
