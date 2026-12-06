@@ -417,12 +417,14 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
 const API_DASHBOARD='/api/store/admin/dashboard';
 const API_MANAGE='/api/store/admin/manage';
 const API_ORDERS='/api/store/admin/orders';
+ const API_CUSTOMERS='/api/store/admin/customers';
 
 let products=[];
 let banners=[];
 let settings={};
 let orders=[];
-
+let customers=[];
+ 
 const $=id=>document.getElementById(id);
 
 function esc(value){
@@ -496,6 +498,180 @@ function orderStatusLabel(status){
  return status||'—';
 }
 
+
+
+async function loadCustomers() {
+  const message = document.getElementById('customersMessage');
+  const rows = document.getElementById('customerRows');
+
+  if (message) message.textContent = 'Customers लोड हो रहे हैं...';
+  if (rows) {
+    rows.innerHTML = '<tr><td colspan="9">Customers लोड हो रहे हैं...</td></tr>';
+  }
+
+  try {
+    const result = await api(API_CUSTOMERS);
+
+    if (!result || !result.success) {
+      throw new Error(result?.message || 'Customers लोड नहीं हुए');
+    }
+
+    customers = result.customers || [];
+
+    document.getElementById('customerTotal').textContent =
+      result.stats?.total_customers || 0;
+
+    document.getElementById('customerActive').textContent =
+      result.stats?.active_customers || 0;
+
+    document.getElementById('customerBlocked').textContent =
+      result.stats?.blocked_customers || 0;
+
+    document.getElementById('customerWithOrders').textContent =
+      result.stats?.customers_with_orders || 0;
+
+    document.getElementById('customerOrderTotal').textContent =
+      result.stats?.total_orders || 0;
+
+    document.getElementById('customerSales').textContent =
+      '₹' + Number(result.stats?.total_paid_sales || 0).toFixed(2);
+
+    renderCustomers();
+
+    if (message) {
+      message.textContent = customers.length
+        ? customers.length + ' Customers मिले।'
+        : 'अभी कोई Registered Customer नहीं है।';
+    }
+  } catch (error) {
+    console.error('Customers Error:', error);
+
+    if (message) {
+      message.textContent = 'Error: ' + error.message;
+    }
+
+    if (rows) {
+      rows.innerHTML =
+        '<tr><td colspan="9">Customers लोड नहीं हो सके। कृपया Refresh करें।</td></tr>';
+    }
+  }
+}
+
+function renderCustomers() {
+  const rows = document.getElementById('customerRows');
+  if (!rows) return;
+
+  const search = (
+    document.getElementById('customerSearch')?.value || ''
+  ).trim().toLowerCase();
+
+  const filtered = customers.filter(customer => {
+    const text = [
+      customer.customer_name,
+      customer.mobile,
+      customer.email
+    ].join(' ').toLowerCase();
+
+    return text.includes(search);
+  });
+
+  if (!filtered.length) {
+    rows.innerHTML =
+      '<tr><td colspan="9">कोई Customer नहीं मिला।</td></tr>';
+    return;
+  }
+
+  rows.innerHTML = filtered.map(customer => {
+    const stats = customer.stats || {};
+    const status = String(customer.status || '').toLowerCase();
+
+    return `
+      <tr>
+        <td>${esc(customer.customer_name || '—')}</td>
+        <td>${esc(customer.mobile || '—')}</td>
+        <td>${esc(customer.email || '—')}</td>
+        <td>${esc(customer.created_at || '—')}</td>
+        <td>${status === 'active' ? 'Active' : 'Blocked / Inactive'}</td>
+        <td>${Number(stats.total_orders || 0)}</td>
+        <td>${Number(stats.paid_orders || 0)}</td>
+        <td>₹${Number(stats.total_purchase || 0).toFixed(2)}</td>
+        <td>
+          <button class="secondary"
+            type="button"
+            data-view-customer="${esc(customer.id)}">
+            View Orders
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function viewCustomerOrders(customerId) {
+  const customer = customers.find(
+    item => String(item.id) === String(customerId)
+  );
+
+  if (!customer) {
+    alert('Customer नहीं मिला।');
+    return;
+  }
+
+  const panel = document.getElementById('customerOrderPanel');
+  const title = document.getElementById('customerOrderTitle');
+  const subtitle = document.getElementById('customerOrderSubtitle');
+  const rows = document.getElementById('customerOrderRows');
+
+  title.textContent =
+    (customer.customer_name || 'Customer') + ' - Order History';
+
+  subtitle.textContent =
+    'Mobile: ' + (customer.mobile || '—') +
+    ' | Email: ' + (customer.email || '—');
+
+  const orders = customer.orders || [];
+
+  if (!orders.length) {
+    rows.innerHTML =
+      '<tr><td colspan="7">इस Customer की कोई Order History नहीं है।</td></tr>';
+  } else {
+    rows.innerHTML = orders.map(order => {
+      const items = order.items || [];
+
+      const productNames = items.map(item => {
+        const quantity = Number(item.quantity || 1);
+        return esc(item.product_name || 'Product') +
+          ' × ' + quantity;
+      }).join('<br>');
+
+      const paymentId =
+        order.cashfree_payment_id || order.cashfree_order_id || '—';
+
+      return `
+        <tr>
+          <td>${esc(order.order_number || order.id || '—')}</td>
+          <td>${esc(order.created_at || '—')}</td>
+          <td>${productNames || '—'}</td>
+          <td>₹${Number(order.total_amount || 0).toFixed(2)}</td>
+          <td>${esc(order.payment_status || '—')}</td>
+          <td>${esc(order.order_status || '—')}</td>
+          <td>${esc(paymentId)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closeCustomerOrders() {
+  const panel = document.getElementById('customerOrderPanel');
+  if (panel) panel.style.display = 'none';
+}
+
+
+ 
 async function loadOrders(){
  setMessage('ordersMessage','Orders और Payments लोड हो रहे हैं...');
  try{
