@@ -8,50 +8,52 @@ const json = (data, status = 200) =>
     }
   });
 
-function toBase64(buffer) {
-  let binary = "";
+async function createHmacSignature(secret, message) {
+  const encoder = new TextEncoder();
 
-  for (const byte of new Uint8Array(buffer)) {
-    binary += String.fromCharCode(byte);
-  }
-
-  return btoa(binary);
-}
-
-async function verifySignature(secret, timestamp, rawBody, signature) {
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(secret),
-    {
-      name: "HMAC",
-      hash: "SHA-256"
-    },
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"]
   );
 
-  const signedData = timestamp + rawBody;
-
-  const signatureBuffer = await crypto.subtle.sign(
+  const signature = await crypto.subtle.sign(
     "HMAC",
     key,
-    new TextEncoder().encode(signedData)
+    encoder.encode(message)
   );
 
-  const expectedSignature = toBase64(signatureBuffer);
+  return btoa(
+    String.fromCharCode(...new Uint8Array(signature))
+  );
+}
 
-  if (expectedSignature.length !== signature.length) {
+function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string") {
     return false;
   }
 
-  let difference = 0;
-
-  for (let i = 0; i < expectedSignature.length; i++) {
-    difference |= expectedSignature.charCodeAt(i) ^
-      signature.charCodeAt(i);
+  if (a.length !== b.length) {
+    return false;
   }
 
-  return difference === 0;
+  let result = 0;
+
+  for (let i = 0; i < a.length; i++) {
+    result |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+
+  return result === 0;
+}
+
+function money(value) {
+  const number = Number(value);
+
+  return Number.isFinite(number)
+    ? Math.round(number * 100)
+    : NaN;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -59,54 +61,48 @@ export async function onRequestPost({ request, env }) {
     if (!env.DB) {
       return json({
         success: false,
-        message: "Database connection उपलब्ध नहीं है।"
+        message: "Database binding DB not found"
       }, 500);
     }
 
     if (!env.CASHFREE_SECRET_KEY) {
       return json({
         success: false,
-        message: "Cashfree Secret Key उपलब्ध नहीं है।"
+        message: "Cashfree secret key not configured"
       }, 500);
     }
 
-    // CASHFREE WEBHOOK HEADERS
-    const signature = request.headers.get("x-webhook-signature");
-    const timestamp = request.headers.get("x-webhook-timestamp");
-
-    if (!signature || !timestamp) {
-      return json({
-        success: false,
-        message: "Webhook Signature या Timestamp नहीं मिला।"
-      }, 400);
-    }
-
-    // READ RAW BODY BEFORE JSON PARSING
+    // Raw body जरूरी है: signature इसी से verify होगी
     const rawBody = await request.text();
 
-    if (!rawBody || rawBody.length > 1024 * 1024) {
+    const timestamp = request.headers.get(
+      "x-webhook-timestamp"
+    );
+
+    const receivedSignature = request.headers.get(
+      "x-webhook-signature"
+    );
+
+    if (!timestamp || !receivedSignature) {
       return json({
         success: false,
-        message: "Webhook Request सही नहीं है।"
+        message: "Webhook signature headers missing"
       }, 400);
     }
 
-    // VERIFY CASHFREE SIGNATURE
-    const validSignature = await verifySignature(
+    // Cashfree webhook signature verify करें
+    const expectedSignature = await createHmacSignature(
       env.CASHFREE_SECRET_KEY,
-      timestamp,
-      rawBody,
-      signature
+      timestamp + rawBody
     );
 
-    if (!validSignature) {
+    if (!safeEqual(expectedSignature, receivedSignature)) {
       return json({
         success: false,
-        message: "Invalid Cashfree Webhook Signature।"
+        message: "Invalid Cashfree webhook signature"
       }, 401);
     }
 
-    // PARSE VERIFIED WEBHOOK
     let payload;
 
     try {
@@ -114,61 +110,160 @@ export async function onRequestPost({ request, env }) {
     } catch {
       return json({
         success: false,
-        message: "Webhook JSON सही नहीं है।"
+        message: "Invalid webhook JSON"
       }, 400);
     }
 
-    const data = payload.data || {};
-    const orderData = data.order || {};
-    const paymentData = data.payment || {};
+    const orderData = payload?.data?.order || {};
+    const paymentData = payload?.data?.payment || {};
 
     const cashfreeOrderId = String(
-      orderData.order_id || data.order_id || ""
+      orderData.order_id || ""
+    ).trim();
+
+    const paymentId = String(
+      paymentData.cf_payment_id || ""
     ).trim();
 
     const paymentStatus = String(
       paymentData.payment_status || ""
     ).toUpperCase();
 
-    const paymentId = String(
-      paymentData.cf_payment_id || ""
-    ).trim();
+    const paymentAmount = Number(
+      paymentData.payment_amount
+    );
 
-    const paymentAmount = Number(paymentData.payment_amount);
-
-    const eventType = String(
-      payload.type || "payment_event"
-    ).slice(0, 100);
-
-    if (!cashfreeOrderId) {
+    if (!cashfreeOrderId || !paymentId || !paymentStatus) {
       return json({
         success: false,
-        message: "Cashfree Order ID नहीं मिली।"
+        message: "Required payment details missing"
       }, 400);
     }
 
-    // FIND LOCAL ORDER
+    // अपने डेटाबेस में ऑर्डर खोजें
     const order = await env.DB.prepare(`
       SELECT
         id,
         order_number,
         total_amount,
         payment_status,
-        cashfree_order_id
+        order_status,
+        cashfree_order_id,
+        cashfree_payment_id
       FROM store_orders
       WHERE cashfree_order_id = ?
       LIMIT 1
     `).bind(cashfreeOrderId).first();
 
     if (!order) {
+      // Cashfree retry कर सके, इसलिए unknown order को स्वीकार न करें
       return json({
         success: false,
-        message: "यह Order Database में नहीं मिला।"
+        message: "Order not found"
       }, 404);
     }
 
-    // ONLY SUCCESSFUL PAYMENT CAN MARK ORDER PAID
-    if (paymentStatus !== "SUCCESS") {
+    // सफल भुगतान की राशि का मिलान
+    if (paymentStatus === "SUCCESS") {
+      const expectedAmount = money(order.total_amount);
+      const receivedAmount = money(paymentAmount);
+
+      if (
+        !Number.isFinite(expectedAmount) ||
+        !Number.isFinite(receivedAmount) ||
+        expectedAmount !== receivedAmount
+      ) {
+        return json({
+          success: false,
+          message: "Payment amount mismatch"
+        }, 409);
+      }
+
+      // एक ही payment ID का रिकॉर्ड पहले से है या नहीं
+      const existingEvent = await env.DB.prepare(`
+        SELECT id
+        FROM store_payment_events
+        WHERE order_id = ?
+          AND provider = 'cashfree'
+          AND provider_event_id = ?
+        LIMIT 1
+      `).bind(order.id, paymentId).first();
+
+      if (existingEvent && order.payment_status === "paid") {
+        return json({
+          success: true,
+          message: "Webhook already processed"
+        });
+      }
+
+      // ऑर्डर को paid करें; पहले से paid हो तो downgrade न करें
+      await env.DB.prepare(`
+        UPDATE store_orders
+        SET
+          payment_status = 'paid',
+          order_status = CASE
+            WHEN order_status = 'pending'
+            THEN 'processing'
+            ELSE order_status
+          END,
+          cashfree_payment_id = ?,
+          updated_at = ?
+        WHERE id = ?
+          AND payment_status != 'paid'
+      `).bind(
+        paymentId,
+        new Date().toISOString(),
+        order.id
+      ).run();
+
+      // Payment event रिकॉर्ड करें
+      if (!existingEvent) {
+        await env.DB.prepare(`
+          INSERT INTO store_payment_events (
+            id,
+            order_id,
+            provider,
+            provider_event_id,
+            event_type,
+            payment_status,
+            amount,
+            event_payload
+          )
+          VALUES (?, ?, 'cashfree', ?, ?, ?, ?, ?)
+        `).bind(
+          crypto.randomUUID(),
+          order.id,
+          paymentId,
+          String(payload.type || "PAYMENT_SUCCESS_WEBHOOK"),
+          paymentStatus,
+          paymentAmount,
+          rawBody
+        ).run();
+      }
+
+      return json({
+        success: true,
+        message: "Payment successfully verified",
+        order_number: order.order_number
+      });
+    }
+
+    // अन्य payment status का event रिकॉर्ड करें
+    const existingEvent = await env.DB.prepare(`
+      SELECT id
+      FROM store_payment_events
+      WHERE order_id = ?
+        AND provider = 'cashfree'
+        AND provider_event_id = ?
+        AND event_type = ?
+      LIMIT 1
+    `).bind(
+      order.id,
+      paymentId,
+      String(payload.type || paymentStatus)
+    ).first();
+
+    if (!existingEvent) {
       await env.DB.prepare(`
         INSERT INTO store_payment_events (
           id,
@@ -184,125 +279,25 @@ export async function onRequestPost({ request, env }) {
       `).bind(
         crypto.randomUUID(),
         order.id,
-        paymentId || null,
-        eventType,
-        paymentStatus || "unknown",
-        Number.isFinite(paymentAmount) ? paymentAmount : null,
-        rawBody.slice(0, 10000)
-      ).run();
-
-      return json({
-        success: true,
-        message: "Webhook प्राप्त हुआ। Payment सफल नहीं है, इसलिए Order अपडेट नहीं किया गया।"
-      });
-    }
-
-    if (!paymentId || !Number.isFinite(paymentAmount)) {
-      return json({
-        success: false,
-        message: "Successful Payment की जानकारी अधूरी है।"
-      }, 400);
-    }
-
-    // VERIFY AMOUNT
-    const expectedAmount = Number(order.total_amount);
-
-    if (
-      Math.round(paymentAmount * 100) !==
-      Math.round(expectedAmount * 100)
-    ) {
-      await env.DB.prepare(`
-        INSERT INTO store_payment_events (
-          id,
-          order_id,
-          provider,
-          provider_event_id,
-          event_type,
-          payment_status,
-          amount,
-          event_payload
-        )
-        VALUES (?, ?, 'cashfree', ?, 'amount_mismatch',
-                'rejected', ?, ?)
-      `).bind(
-        crypto.randomUUID(),
-        order.id,
         paymentId,
-        paymentAmount,
-        rawBody.slice(0, 10000)
+        String(payload.type || paymentStatus),
+        paymentStatus,
+        Number.isFinite(paymentAmount) ? paymentAmount : null,
+        rawBody
       ).run();
-
-      return json({
-        success: true,
-        message: "Payment Amount का मिलान नहीं हुआ। Order सुरक्षित रखा गया।"
-      });
     }
-
-    // CHECK DUPLICATE PAYMENT EVENT
-    const existingEvent = await env.DB.prepare(`
-      SELECT id
-      FROM store_payment_events
-      WHERE provider = 'cashfree'
-        AND provider_event_id = ?
-        AND event_type = 'payment_success'
-      LIMIT 1
-    `).bind(paymentId).first();
-
-    if (existingEvent) {
-      return json({
-        success: true,
-        message: "यह Payment Webhook पहले ही Process हो चुका है।"
-      });
-    }
-
-    // RECORD SUCCESSFUL PAYMENT
-    await env.DB.prepare(`
-      INSERT INTO store_payment_events (
-        id,
-        order_id,
-        provider,
-        provider_event_id,
-        event_type,
-        payment_status,
-        amount,
-        event_payload
-      )
-      VALUES (?, ?, 'cashfree', ?, 'payment_success',
-              'paid', ?, ?)
-    `).bind(
-      crypto.randomUUID(),
-      order.id,
-      paymentId,
-      paymentAmount,
-      rawBody.slice(0, 10000)
-    ).run();
-
-    // UPDATE ORDER
-    await env.DB.prepare(`
-      UPDATE store_orders
-      SET payment_status = 'paid',
-          order_status = 'processing',
-          cashfree_payment_id = ?,
-          updated_at = CURRENT_TIMESTAMP
-      WHERE id = ?
-        AND payment_status != 'paid'
-    `).bind(
-      paymentId,
-      order.id
-    ).run();
 
     return json({
       success: true,
-      message: "Cashfree Payment Webhook सफलतापूर्वक Process हो गया।",
-      order_number: order.order_number,
-      payment_status: "paid"
+      message: "Webhook received",
+      payment_status: paymentStatus
     });
 
   } catch (error) {
     return json({
       success: false,
-      message: "Cashfree Webhook Process नहीं हो सका।",
-      error: String(error.message || error)
+      message: "Webhook processing failed",
+      error: error?.message || "Unknown error"
     }, 500);
   }
 }
