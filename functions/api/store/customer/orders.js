@@ -80,7 +80,7 @@ export async function onRequestGet({ request, env }) {
       }, 401);
     }
 
-    // केवल इसी Customer के Orders के आँकड़े
+    // Customer के Order Statistics
     const stats = await env.DB.prepare(`
       SELECT
         COUNT(*) AS total_orders,
@@ -146,7 +146,7 @@ export async function onRequestGet({ request, env }) {
     if (orderIds.length) {
       const placeholders = orderIds.map(() => "?").join(",");
 
-      // Order Items के साथ Download URL भी प्राप्त करें
+      // Order Items और Download URL
       const itemsResult = await env.DB.prepare(`
         SELECT
           id,
@@ -183,11 +183,49 @@ export async function onRequestGet({ request, env }) {
       payments = paymentsResult.results || [];
     }
 
-    const finalOrders = orders.map(order => ({
-      ...order,
-      items: items.filter(item => item.order_id === order.id),
-      payments: payments.filter(payment => payment.order_id === order.id)
-    }));
+    // Order के साथ Invoice Information
+    const finalOrders = orders.map(order => {
+      const orderItems = items.filter(
+        item => item.order_id === order.id
+      );
+
+      const orderPayments = payments.filter(
+        payment => payment.order_id === order.id
+      );
+
+      const isPaid =
+        String(order.payment_status || "").toLowerCase() === "paid";
+
+      return {
+        ...order,
+
+        items: orderItems,
+        payments: orderPayments,
+
+        invoice: {
+          available: isPaid,
+          invoice_number: isPaid
+            ? `INV-${order.order_number}`
+            : null,
+
+          invoice_date: order.created_at,
+
+          customer: {
+            name: order.customer_name,
+            mobile: order.customer_mobile,
+            email: order.customer_email
+          },
+
+          subtotal: Number(order.subtotal || 0),
+          total_amount: Number(order.total_amount || 0),
+
+          payment_method: order.payment_method,
+          payment_status: order.payment_status,
+
+          items: isPaid ? orderItems : []
+        }
+      };
+    });
 
     return json({
       success: true,
