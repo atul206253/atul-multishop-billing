@@ -751,13 +751,21 @@ function renderCustomers(){
     <td>${Number(stats.total_orders||0)}</td>
     <td>${Number(stats.paid_orders||0)}</td>
     <td>${orderMoney(stats.total_purchase)}</td>
-    <td>
+    
+       <td>
      <button class="secondary"
       type="button"
       data-view-customer="${esc(customer.id)}">
       View Orders
      </button>
-    </td>
+
+     <button class="${status==='blocked'?'success':'danger'}"
+      type="button"
+      data-customer-status="${esc(customer.id)}"
+      data-new-status="${status==='blocked'?'active':'blocked'}">
+      ${status==='blocked'?'Unblock':'Block'}
+     </button>
+      </td>
    </tr>
   `;
  }).join('');
