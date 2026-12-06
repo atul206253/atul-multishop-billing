@@ -929,6 +929,7 @@ async function checkoutCashfree() {
     }
 }
 
+
 async function handleCashfreeReturn() {
     const params = new URLSearchParams(window.location.search);
     const isPaymentReturn = params.get("payment_return") === "1";
@@ -938,7 +939,8 @@ async function handleCashfreeReturn() {
 
     try {
         const response = await fetch(
-            "/api/store/payment/verify-payment?order_id=" + encodeURIComponent(orderId),
+            "/api/store/payment/verify-payment?order_id=" +
+            encodeURIComponent(orderId),
             {
                 method: "GET",
                 credentials: "same-origin",
@@ -952,21 +954,41 @@ async function handleCashfreeReturn() {
             cart = [];
             saveCart();
             renderCart();
-            alert("Payment सफल! आपका Order Number: " + (data.order?.order_number || ""));
+
+            alert(
+                "Payment सफल!\n" +
+                "आपका Order Number: " +
+                (data.order_number || "उपलब्ध नहीं")
+            );
+
         } else {
-            alert(data.message || "Payment अभी Confirm नहीं हुआ है। कृपया कुछ देर बाद My Account में जाँचें।");
+            alert(
+                data.message ||
+                "Payment अभी Confirm नहीं हुआ है। कृपया कुछ देर बाद जाँचें।"
+            );
         }
+
     } catch (error) {
-        alert("Payment Status जाँचने में समस्या हुई। कृपया पेज Refresh करके दोबारा जाँचें।");
+        alert(
+            "Payment Status जाँचने में समस्या हुई। कृपया पेज Refresh करके दोबारा जाँचें।"
+        );
+
     } finally {
         params.delete("payment_return");
         params.delete("order_id");
+
         const cleanUrl = window.location.pathname +
             (params.toString() ? "?" + params.toString() : "") +
             window.location.hash;
-        window.history.replaceState({}, document.title, cleanUrl);
+
+        window.history.replaceState(
+            {},
+            document.title,
+            cleanUrl
+        );
     }
 }
+
 
 /* Customer Login */
 function openAccount() {
