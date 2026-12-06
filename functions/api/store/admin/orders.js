@@ -17,7 +17,6 @@ export async function onRequestGet({ env }) {
       }, 500);
     }
 
-    // सभी Orders के आंकड़े
     const stats = await env.DB.prepare(`
       SELECT
         COUNT(*) AS total_orders,
@@ -35,7 +34,6 @@ export async function onRequestGet({ env }) {
       FROM store_orders
     `).first();
 
-    // कुल Registered Customers
     const customerStats = await env.DB.prepare(`
       SELECT COUNT(*) AS total_customers
       FROM store_accounts
@@ -43,7 +41,6 @@ export async function onRequestGet({ env }) {
         AND status = 'active'
     `).first();
 
-    // नवीनतम 200 Orders
     const ordersResult = await env.DB.prepare(`
       SELECT
         id,
@@ -71,7 +68,6 @@ export async function onRequestGet({ env }) {
     let items = [];
     let payments = [];
 
-    // Order Items प्राप्त करें
     if (orderIds.length) {
       const placeholders = orderIds.map(() => "?").join(",");
 
@@ -84,7 +80,8 @@ export async function onRequestGet({ env }) {
           product_type,
           quantity,
           unit_price,
-          total_price
+          total_price,
+          download_url
         FROM store_order_items
         WHERE order_id IN (${placeholders})
         ORDER BY rowid ASC
@@ -92,7 +89,6 @@ export async function onRequestGet({ env }) {
 
       items = itemsResult.results || [];
 
-      // Payment History प्राप्त करें
       const paymentsResult = await env.DB.prepare(`
         SELECT
           id,
@@ -111,22 +107,14 @@ export async function onRequestGet({ env }) {
       payments = paymentsResult.results || [];
     }
 
-    // प्रत्येक Order के साथ उसके Products और Payments जोड़ें
     const finalOrders = orders.map(order => ({
       ...order,
-
-      items: items.filter(
-        item => item.order_id === order.id
-      ),
-
-      payments: payments.filter(
-        payment => payment.order_id === order.id
-      )
+      items: items.filter(item => item.order_id === order.id),
+      payments: payments.filter(payment => payment.order_id === order.id)
     }));
 
     return json({
       success: true,
-
       stats: {
         total_orders: Number(stats?.total_orders || 0),
         paid_orders: Number(stats?.paid_orders || 0),
@@ -136,9 +124,7 @@ export async function onRequestGet({ env }) {
         pending_amount: Number(stats?.pending_amount || 0),
         total_customers: Number(customerStats?.total_customers || 0)
       },
-
       orders: finalOrders,
-
       count: finalOrders.length
     });
 
