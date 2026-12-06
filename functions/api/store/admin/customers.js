@@ -1,12 +1,13 @@
 
-const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), {
+const json = (data, status = 200) => {
+  return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store"
     }
   });
+};
 
 export async function onRequestGet({ env }) {
   try {
@@ -17,7 +18,7 @@ export async function onRequestGet({ env }) {
       }, 500);
     }
 
-    // सभी Registered Customers
+    // Registered Customers
     const customersResult = await env.DB.prepare(`
       SELECT
         id,
@@ -34,9 +35,7 @@ export async function onRequestGet({ env }) {
 
     const customers = customersResult.results || [];
 
-    // सभी Customers के Orders
-    // पुराने Orders में customer_id नहीं है,
-    // इसलिए Mobile Number से Customer को जोड़ा गया है।
+    // Customer Orders: Mobile Number से मिलान
     const ordersResult = await env.DB.prepare(`
       SELECT
         o.id,
@@ -55,7 +54,7 @@ export async function onRequestGet({ env }) {
         o.updated_at
       FROM store_orders o
       INNER JOIN store_accounts a
-        ON a.mobile = o.customer_mobile
+        ON TRIM(a.mobile) = TRIM(o.customer_mobile)
       WHERE a.role = 'customer'
       ORDER BY o.created_at DESC
     `).all();
@@ -105,20 +104,28 @@ export async function onRequestGet({ env }) {
       payments = paymentsResult.results || [];
     }
 
-    // हर Customer के साथ उसकी Order History जोड़ें
+    // Customer की Order History तैयार करें
     const finalCustomers = customers.map(customer => {
+      const customerMobile = String(customer.mobile || "").trim();
+
       const customerOrders = orders
-        .filter(order => order.customer_mobile === customer.mobile)
+        .filter(order =>
+          String(order.customer_mobile || "").trim() === customerMobile
+        )
         .map(order => ({
           ...order,
-          items: items.filter(item => item.order_id === order.id),
+          items: items.filter(
+            item => item.order_id === order.id
+          ),
           payments: payments.filter(
             payment => payment.order_id === order.id
           )
         }));
 
       const paidOrders = customerOrders.filter(order =>
-        String(order.payment_status || "").toLowerCase() === "paid"
+        ["paid", "success"].includes(
+          String(order.payment_status || "").toLowerCase()
+        )
       );
 
       const pendingOrders = customerOrders.filter(order =>
@@ -166,15 +173,19 @@ export async function onRequestGet({ env }) {
 
       stats: {
         total_customers: customers.length,
+
         active_customers: customers.filter(
           customer => customer.status === "active"
         ).length,
+
         blocked_customers: customers.filter(
           customer => customer.status !== "active"
         ).length,
+
         customers_with_orders: finalCustomers.filter(
           customer => customer.stats.total_orders > 0
         ).length,
+
         total_orders: orders.length,
         total_paid_sales: totalPaidSales
       },
