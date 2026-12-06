@@ -58,6 +58,42 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
 .footerNote{font-size:12px;color:#8a94a7;text-align:center;padding:15px}
 .statusline{font-size:13px;margin:10px 0;color:#738097}
 .statusline.error{color:#c83232}.statusline.ok{color:#16824b}
+
+/* Download Link Management */
+.delivery-box{
+ display:flex;
+ gap:6px;
+ min-width:280px;
+ margin:8px 0;
+ align-items:center;
+}
+.delivery-box input{
+ min-width:150px;
+ padding:8px;
+ font-size:12px;
+}
+.delivery-box button{
+ padding:8px 10px;
+ font-size:12px;
+ white-space:nowrap;
+}
+.delivery-link{
+ display:inline-block;
+ color:#16824b;
+ font-size:12px;
+ margin-top:4px;
+ text-decoration:none;
+ font-weight:700;
+}
+.delivery-link:hover{text-decoration:underline}
+.delivery-item{
+ margin-bottom:12px;
+ padding:10px;
+ background:#f7f9fc;
+ border:1px solid #edf0f5;
+ border-radius:8px;
+ min-width:300px;
+}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
  .layout{display:block}.sidebar{width:100%;padding:12px;display:none}
@@ -65,6 +101,7 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
  .topbar{padding:13px}.mobilemenu{display:block}
  .content{padding:14px}.cards{grid-template-columns:1fr 1fr}
  .grid2{grid-template-columns:1fr}.stat{padding:13px}.stat strong{font-size:21px}
+ .delivery-box{min-width:260px}
 }
 </style>
 </head>
@@ -156,7 +193,7 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
    </div>
    <div class="field"><label>Short Description</label><textarea id="pDescription"></textarea></div>
    <div class="field"><label>Product Image URL</label><input id="pImageUrl" type="url" placeholder="https://example.com/image.jpg"></div>
-   <div class="notice">इस चरण में Image URL सेव होगा। अपने कंप्यूटर से सीधे Image Upload और PDF/ZIP की सुरक्षित Download सुविधा अलग Storage Integration से जोड़ी जाएगी।</div>
+   <div class="notice">इस चरण में Image URL सेव होगा। अपने कंप्यूटर से सीधे Image Upload और PDF/ZIP की सुरक्षित Download सुविधा अलग Storage Integration से जोड़ी जाएगी। फिलहाल खरीदे गए Digital Product के लिए Orders में Download Link जोड़ा जा सकता है।</div>
    <div class="statusline" id="productMessage"></div>
    <div style="display:flex;gap:10px;flex-wrap:wrap">
     <button class="primary" id="productSaveBtn" type="submit">Save Product</button>
@@ -197,57 +234,37 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
  <div class="notice">Logo और Banner URL इंटरनेट पर उपलब्ध HTTPS या HTTP Image URL होना चाहिए। Save करने के बाद डेटा Database में रहेगा।</div>
 </section>
 
-
 <section class="page" id="orders">
  <div class="heading">
   <div>
    <h2>Customer Orders & Payments</h2>
-   <div class="muted">सभी ग्राहकों के ऑर्डर और भुगतान की जानकारी</div>
+   <div class="muted">सभी ग्राहकों के ऑर्डर, भुगतान और Digital Download Link की जानकारी</div>
   </div>
   <button class="secondary" onclick="loadOrders()">↻ Refresh Orders</button>
  </div>
 
+ <div class="notice">
+  Paid Digital Product के सामने Download Link डालकर Save Link दबाएँ।
+  ग्राहक को अपने Account में Download/Open का विकल्प दिखाने के लिए Customer Orders API और Store Page में अगला बदलाव भी करना होगा।
+ </div>
+
  <div class="cards">
-  <div class="stat">
-   <small>Total Orders</small>
-   <strong id="orderTotal">0</strong>
-  </div>
-  <div class="stat">
-   <small>Paid Orders</small>
-   <strong id="orderPaid">0</strong>
-  </div>
-  <div class="stat">
-   <small>Pending Orders</small>
-   <strong id="orderPending">0</strong>
-  </div>
-  <div class="stat">
-   <small>Failed Orders</small>
-   <strong id="orderFailed">0</strong>
-  </div>
-  <div class="stat">
-   <small>Total Customers</small>
-   <strong id="orderCustomers">0</strong>
-  </div>
-  <div class="stat">
-   <small>Total Successful Sales</small>
-   <strong id="orderSales">₹0.00</strong>
-  </div>
-  <div class="stat">
-   <small>Pending Amount</small>
-   <strong id="orderPendingAmount">₹0.00</strong>
-  </div>
+  <div class="stat"><small>Total Orders</small><strong id="orderTotal">0</strong></div>
+  <div class="stat"><small>Paid Orders</small><strong id="orderPaid">0</strong></div>
+  <div class="stat"><small>Pending Orders</small><strong id="orderPending">0</strong></div>
+  <div class="stat"><small>Failed Orders</small><strong id="orderFailed">0</strong></div>
+  <div class="stat"><small>Total Customers</small><strong id="orderCustomers">0</strong></div>
+  <div class="stat"><small>Total Successful Sales</small><strong id="orderSales">₹0.00</strong></div>
+  <div class="stat"><small>Pending Amount</small><strong id="orderPendingAmount">₹0.00</strong></div>
  </div>
 
  <div class="panel">
   <h3>Customer Orders</h3>
   <div class="field">
    <label>Search Order / Customer / Mobile</label>
-   <input id="orderSearch"
-    placeholder="Order Number, Customer Name या Mobile">
+   <input id="orderSearch" placeholder="Order Number, Customer Name या Mobile">
   </div>
-  <div id="ordersMessage" class="statusline">
-   Orders लोड किए जा रहे हैं...
-  </div>
+  <div id="ordersMessage" class="statusline">Orders लोड किए जा रहे हैं...</div>
   <div class="tablewrap">
    <table style="min-width:1100px">
     <thead>
@@ -255,7 +272,7 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
       <th>Order Number</th>
       <th>Customer</th>
       <th>Mobile</th>
-      <th>Products</th>
+      <th>Products & Download Link</th>
       <th>Order Amount</th>
       <th>Payment Status</th>
       <th>Order Status</th>
@@ -292,7 +309,6 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
   </div>
  </div>
 </section>
-
 
 <section class="page" id="settings">
  <div class="heading"><div><h2>Store Settings</h2><div class="muted">दुकान की सामान्य जानकारी</div></div></div>
@@ -364,7 +380,6 @@ async function postAction(payload){
   body:JSON.stringify(payload)
  });
 }
-
 
 function orderMoney(value){
  return '₹'+Number(value||0).toLocaleString('en-IN',{
@@ -441,15 +456,62 @@ function renderOrders(){
  }else{
   $('orderRows').innerHTML=filteredOrders.map(order=>{
    const items=Array.isArray(order.items)?order.items:[];
+
    const productList=items.length
-    ?items.map(item=>esc(item.product_name)+' × '+Number(item.quantity||1)).join('<br>')
+    ?items.map(item=>{
+      const productName=esc(item.product_name);
+      const quantity=Number(item.quantity||1);
+      const isDigital=String(item.product_type||'').toLowerCase()==='digital';
+      const isPaid=['paid','success'].includes(
+        String(order.payment_status||'').toLowerCase()
+      );
+
+      if(!isDigital){
+       return `<div class="delivery-item">
+        <strong>${productName} × ${quantity}</strong>
+        <div class="muted">Online Service</div>
+       </div>`;
+      }
+
+      const savedUrl=esc(item.download_url||'');
+
+      return `<div class="delivery-item">
+        <strong>${productName} × ${quantity}</strong>
+        <div class="muted">Digital Product</div>
+
+        <div class="delivery-box">
+          <input
+            type="url"
+            data-download-url="${esc(item.id)}"
+            value="${savedUrl}"
+            placeholder="https:// Download Link"
+            ${isPaid?'':'disabled'}
+          >
+          <button
+            type="button"
+            class="primary"
+            data-save-delivery="1"
+            data-order-id="${esc(order.id)}"
+            data-item-id="${esc(item.id)}"
+            ${isPaid?'':'disabled'}
+          >Save Link</button>
+        </div>
+
+        ${item.download_url
+          ?`<a class="delivery-link" href="${savedUrl}" target="_blank" rel="noopener noreferrer">Saved Link खोलें ↗</a>`
+          :'<span class="muted">अभी Download Link नहीं जोड़ा गया है।</span>'
+        }
+
+        ${isPaid?'':'<div class="muted">Payment सफल होने के बाद Link जोड़ा जा सकेगा।</div>'}
+      </div>`;
+    }).join('')
     :'—';
 
    return `<tr>
     <td><strong>${esc(order.order_number||'—')}</strong></td>
     <td>${esc(order.customer_name||'—')}</td>
     <td>${esc(order.customer_mobile||'—')}</td>
-    <td style="white-space:normal;min-width:180px">${productList}</td>
+    <td style="white-space:normal;min-width:320px">${productList}</td>
     <td><strong>${orderMoney(order.total_amount)}</strong></td>
     <td>${esc(orderPaymentLabel(order.payment_status))}</td>
     <td>${esc(orderStatusLabel(order.order_status))}</td>
@@ -496,22 +558,29 @@ function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+
  const names={
-  dashboard:'Dashboard',products:'Products',addproduct:'Add Product',
-  appearance:'Logo & Banner',orders:'Orders',settings:'Store Settings'
+  dashboard:'Dashboard',
+  products:'Products',
+  addproduct:'Add Product',
+  appearance:'Logo & Banner',
+  orders:'Orders',
+  settings:'Store Settings'
  };
+
  $('pageTitle').textContent=names[id]||'Admin';
  $('sidebar').classList.remove('open');
 
  if(id==='products')renderProducts();
  if(id==='dashboard')updateDashboard();
  if(id==='appearance')renderBanners();
-  if(id==='orders')loadOrders();
+ if(id==='orders')loadOrders();
 }
 
 document.querySelectorAll('.navbtn').forEach(b=>{
  b.addEventListener('click',()=>showPage(b.dataset.page));
 });
+
 $('mobileMenu').onclick=()=>$('sidebar').classList.toggle('open');
 
 function updateDashboard(){
@@ -564,8 +633,10 @@ function renderProducts(){
  const categories=[...new Set(products.map(p=>p.category).filter(Boolean))];
  const select=$('categoryFilter');
  const old=select.value;
+
  select.innerHTML='<option value="">All Categories</option>'+
  categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
  select.value=categories.includes(old)?old:'';
 
  $('productRows').innerHTML=rows.map(p=>`
@@ -615,6 +686,7 @@ function editProduct(id){
 
 $('productForm').addEventListener('submit',async e=>{
  e.preventDefault();
+
  const button=$('productSaveBtn');
  button.disabled=true;
  button.textContent='Saving...';
@@ -622,6 +694,7 @@ $('productForm').addEventListener('submit',async e=>{
 
  try{
   const id=$('editId').value;
+
   const payload={
    action:'product_save',
    id:id||undefined,
@@ -638,10 +711,12 @@ $('productForm').addEventListener('submit',async e=>{
 
   const result=await postAction(payload);
   setMessage('productMessage',result.message||'Product सेव हो गया।','ok');
+
   await loadDashboard();
   resetProductForm();
   showPage('products');
   alert(result.message||'Product सेव हो गया।');
+
  }catch(error){
   setMessage('productMessage','Save नहीं हुआ: '+error.message,'error');
   alert('Product Save Error:\n'+error.message);
@@ -653,6 +728,7 @@ $('productForm').addEventListener('submit',async e=>{
 
 async function deleteProduct(id){
  if(!confirm('क्या आप इस Product को Database से Delete करना चाहते हैं?'))return;
+
  try{
   const result=await postAction({action:'product_delete',id});
   await loadDashboard();
@@ -675,6 +751,7 @@ function fillAppearance(){
  showImagePreview('logoUrl','logoPreview');
 
  const active=banners.find(b=>b.status==='active')||banners[0];
+
  if(active){
   $('bannerEditId').value=active.id||'';
   $('bannerTitle').value=active.title||'';
@@ -690,6 +767,7 @@ function fillAppearance(){
 function showImagePreview(inputId,imgId){
  const value=$(inputId).value.trim();
  const img=$(imgId);
+
  if(value){
   img.src=value;
   img.style.display='block';
@@ -707,19 +785,26 @@ $('bannerUrl').addEventListener('input',()=>showImagePreview('bannerUrl','banner
 async function saveLogo(){
  const button=$('logoSaveBtn');
  const url=$('logoUrl').value.trim();
- if(!url){alert('Logo Image URL डालें।');return}
+
+ if(!url){
+  alert('Logo Image URL डालें।');
+  return;
+ }
 
  button.disabled=true;
  setMessage('logoMessage','Logo Database में सेव हो रहा है...');
+
  try{
   const result=await postAction({
    action:'settings_save',
    settings:{logo_url:url}
   });
+
   settings.logo_url=url;
   setMessage('logoMessage',result.message||'Logo सेव हो गया।','ok');
   alert('Logo Database में सेव हो गया।');
   await loadDashboard();
+
  }catch(error){
   setMessage('logoMessage','Logo Save Error: '+error.message,'error');
   alert('Logo Save Error:\n'+error.message);
@@ -731,10 +816,15 @@ async function saveLogo(){
 async function saveBanner(){
  const button=$('bannerSaveBtn');
  const imageUrl=$('bannerUrl').value.trim();
- if(!imageUrl){alert('Banner Image URL जरूरी है।');return}
+
+ if(!imageUrl){
+  alert('Banner Image URL जरूरी है।');
+  return;
+ }
 
  button.disabled=true;
  setMessage('bannerMessage','Banner Database में सेव हो रहा है...');
+
  try{
   const payload={
    action:'banner_save',
@@ -748,9 +838,11 @@ async function saveBanner(){
 
   const result=await postAction(payload);
   setMessage('bannerMessage',result.message||'Banner सेव हो गया।','ok');
+
   await loadDashboard();
   resetBannerForm();
   alert(result.message||'Banner सेव हो गया।');
+
  }catch(error){
   setMessage('bannerMessage','Banner Save Error: '+error.message,'error');
   alert('Banner Save Error:\n'+error.message);
@@ -779,17 +871,20 @@ function renderBanners(){
    <button class="danger" onclick="deleteBanner('${esc(b.id)}')">Delete</button>
   </div></td>
  </tr>`).join('');
+
  $('noBanners').style.display=banners.length?'none':'block';
 }
 
 function editBanner(id){
  const b=banners.find(x=>x.id===id);
  if(!b)return;
+
  $('bannerEditId').value=b.id;
  $('bannerTitle').value=b.title||'';
  $('bannerUrl').value=b.image_url||'';
  $('bannerLink').value=b.link_url||'';
  $('bannerStatus').value=b.status||'active';
+
  showImagePreview('bannerUrl','bannerPreview');
  showPage('appearance');
  window.scrollTo({top:0,behavior:'smooth'});
@@ -797,6 +892,7 @@ function editBanner(id){
 
 async function deleteBanner(id){
  if(!confirm('क्या आप इस Banner को Database से Delete करना चाहते हैं?'))return;
+
  try{
   const result=await postAction({action:'banner_delete',id});
   await loadDashboard();
@@ -810,6 +906,7 @@ async function saveSettings(){
  const button=$('settingsSaveBtn');
  button.disabled=true;
  setMessage('settingsMessage','Settings Database में सेव हो रही हैं...');
+
  try{
   const data={
    store_name:$('storeName').value.trim(),
@@ -827,7 +924,9 @@ async function saveSettings(){
   settings={...settings,...data};
   setMessage('settingsMessage',result.message||'Settings सेव हो गईं।','ok');
   alert(result.message||'Settings Database में सेव हो गईं।');
+
   await loadDashboard();
+
  }catch(error){
   setMessage('settingsMessage','Settings Save Error: '+error.message,'error');
   alert('Settings Save Error:\n'+error.message);
@@ -835,6 +934,77 @@ async function saveSettings(){
   button.disabled=false;
  }
 }
+
+// Download Link Save
+$('orderRows').addEventListener('click',async function(event){
+ const button=event.target.closest('[data-save-delivery="1"]');
+ if(!button)return;
+
+ const orderId=button.dataset.orderId;
+ const itemId=button.dataset.itemId;
+
+ const inputs=$('orderRows').querySelectorAll('[data-download-url]');
+ let input=null;
+
+ for(const field of inputs){
+  if(field.dataset.downloadUrl===itemId){
+   input=field;
+   break;
+  }
+ }
+
+ if(!input){
+  alert('Download Link वाला बॉक्स नहीं मिला। Orders Refresh करें।');
+  return;
+ }
+
+ const downloadUrl=input.value.trim();
+
+ if(!downloadUrl){
+  alert('कृपया Download Link डालें।');
+  input.focus();
+  return;
+ }
+
+ let parsedUrl;
+
+ try{
+  parsedUrl=new URL(downloadUrl);
+
+  if(!['http:','https:'].includes(parsedUrl.protocol)){
+   throw new Error('Invalid protocol');
+  }
+ }catch(error){
+  alert('सही Download URL दर्ज करें। URL https:// या http:// से शुरू होना चाहिए।');
+  input.focus();
+  return;
+ }
+
+ if(!confirm('क्या आप इस Product का Download Link सेव करना चाहते हैं?')){
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Saving...';
+
+ try{
+  const result=await postAction({
+   action:'order_delivery_save',
+   order_id:orderId,
+   item_id:itemId,
+   download_url:parsedUrl.href
+  });
+
+  alert(result.message||'Download Link सेव हो गया।');
+  await loadOrders();
+
+ }catch(error){
+  alert('Download Link Save Error:\n'+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent='Save Link';
+ }
+});
 
 $('orderSearch').addEventListener('input',renderOrders);
 
