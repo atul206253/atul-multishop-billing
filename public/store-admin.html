@@ -826,13 +826,15 @@ function showPage(id){
   addproduct:'Add Product',
   appearance:'Logo & Banner',
   orders:'Orders',
+  customers:'Customers',
   settings:'Store Settings'
- };
+};
 
  $('pageTitle').textContent=names[id]||'Admin';
  $('sidebar').classList.remove('open');
 
  if(id==='products')renderProducts();
+ if(id==='customers')loadCustomers();
  if(id==='dashboard')updateDashboard();
  if(id==='appearance')renderBanners();
  if(id==='orders')loadOrders();
@@ -1268,6 +1270,17 @@ $('orderRows').addEventListener('click',async function(event){
 });
 
 $('orderSearch').addEventListener('input',renderOrders);
+ // Customer Search
+$('customerSearch').addEventListener('input', renderCustomers);
+
+// Customer View Orders Button
+$('customerRows').addEventListener('click', function(event) {
+  const button = event.target.closest('[data-view-customer]');
+
+  if (!button) return;
+
+  viewCustomerOrders(button.dataset.viewCustomer);
+});
 
 loadDashboard();
 </script>
