@@ -56,8 +56,119 @@ function validPrice(value, fieldName) {
 
 export async function onRequestPost({ request, env }) {
   try {
+    if (!env.DB) {
+      return json({
+        success: false,
+        message: "Database binding DB not found."
+      }, 500);
+    }
+
     const body = await request.json();
     const action = cleanText(body.action, 50);
+
+    // ORDER DOWNLOAD LINK SAVE
+    if (action === "order_delivery_save") {
+      const orderId = cleanText(body.order_id, 100);
+      const itemId = cleanText(body.item_id, 100);
+      const downloadUrl = validUrl(body.download_url);
+
+      if (!orderId || !itemId) {
+        return json({
+          success: false,
+          message: "Order ID या Product ID नहीं मिली।"
+        }, 400);
+      }
+
+      if (!downloadUrl) {
+        return json({
+          success: false,
+          message: "सही Download URL दर्ज करें।"
+        }, 400);
+      }
+
+      if (downloadUrl === false) {
+        return json({
+          success: false,
+          message: "Download URL केवल HTTP या HTTPS होना चाहिए।"
+        }, 400);
+      }
+
+      const order = await env.DB.prepare(`
+        SELECT id, payment_status
+        FROM store_orders
+        WHERE id = ?
+        LIMIT 1
+      `).bind(orderId).first();
+
+      if (!order) {
+        return json({
+          success: false,
+          message: "Order नहीं मिला।"
+        }, 404);
+      }
+
+      if (order.payment_status !== "paid") {
+        return json({
+          success: false,
+          message: "Download Link केवल सफल Payment वाले Order में जोड़ा जा सकता है।"
+        }, 400);
+      }
+
+      const item = await env.DB.prepare(`
+        SELECT id, order_id
+        FROM store_order_items
+        WHERE id = ? AND order_id = ?
+        LIMIT 1
+      `).bind(itemId, orderId).first();
+
+      if (!item) {
+        return json({
+          success: false,
+          message: "इस Order का Product नहीं मिला।"
+        }, 404);
+      }
+
+      await env.DB.prepare(`
+        UPDATE store_order_items
+        SET download_url = ?
+        WHERE id = ? AND order_id = ?
+      `).bind(downloadUrl, itemId, orderId).run();
+
+      const remaining = await env.DB.prepare(`
+        SELECT COUNT(*) AS remaining
+        FROM store_order_items
+        WHERE order_id = ?
+          AND product_type = 'digital'
+          AND (download_url IS NULL OR TRIM(download_url) = '')
+      `).bind(orderId).first();
+
+      const remainingCount = Number(remaining?.remaining || 0);
+
+      if (remainingCount === 0) {
+        await env.DB.prepare(`
+          UPDATE store_orders
+          SET order_status = 'completed',
+              updated_at = CURRENT_TIMESTAMP
+          WHERE id = ?
+        `).bind(orderId).run();
+      } else {
+        await env.DB.prepare(`
+          UPDATE store_orders
+          SET order_status = 'processing',
+              updated_at = CURRENT_TIMESTAMP
+          WHERE id = ?
+        `).bind(orderId).run();
+      }
+
+      return json({
+        success: true,
+        message: remainingCount === 0
+          ? "Download Link सेव हो गया। Order Completed कर दिया गया है।"
+          : "Download Link सेव हो गया। बाकी Digital Products के Link जोड़ने पर Order Completed होगा।",
+        order_status: remainingCount === 0 ? "completed" : "processing",
+        remaining_downloads: remainingCount
+      });
+    }
 
     // PRODUCT SAVE
     if (action === "product_save") {
@@ -315,7 +426,7 @@ export async function onRequestPost({ request, env }) {
   } catch (error) {
     return json({
       success: false,
-      message: error.message || "Server error."
+      message: error?.message || "Server error."
     }, 500);
   }
 }
