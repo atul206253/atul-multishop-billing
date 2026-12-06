@@ -9,24 +9,41 @@ const json = (data, status = 200) =>
   });
 
 function getCookie(request, name) {
-  const cookie = request.headers.get("Cookie") || "";
+  const cookieHeader = request.headers.get("Cookie") || "";
+  const prefix = `${name}=`;
 
-  const item = cookie.split(";")
-    .map(v => v.trim())
-    .find(v => v.startsWith(name + "="));
+  for (const part of cookieHeader.split(";")) {
+    const value = part.trim();
 
-  return item ? item.slice(name.length + 1) : null;
+    if (value.startsWith(prefix)) {
+      return decodeURIComponent(value.slice(prefix.length));
+    }
+  }
+
+  return "";
 }
 
-async function sha256(value) {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(value)
-  );
+async function sha256Hex(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
 
-  return Array.from(new Uint8Array(digest))
+  return [...new Uint8Array(digest)]
     .map(byte => byte.toString(16).padStart(2, "0"))
     .join("");
+}
+
+function cashfreeBase(env) {
+  return env.CASHFREE_ENV === "production"
+    ? "https://api.cashfree.com/pg"
+    : "https://sandbox.cashfree.com/pg";
+}
+
+function money(value) {
+  const number = Number(value);
+
+  return Number.isFinite(number)
+    ? Math.round(number * 100)
+    : NaN;
 }
 
 export async function onRequestGet({ request, env }) {
@@ -34,7 +51,7 @@ export async function onRequestGet({ request, env }) {
     if (!env.DB) {
       return json({
         success: false,
-        message: "Database connection उपलब्ध नहीं है।"
+        message: "Database binding DB not found"
       }, 500);
     }
 
@@ -45,79 +62,71 @@ export async function onRequestGet({ request, env }) {
     ) {
       return json({
         success: false,
-        message: "Cashfree Configuration उपलब्ध नहीं है।"
+        message: "Cashfree configuration is incomplete"
       }, 500);
     }
 
-    const environment = String(env.CASHFREE_ENV).toLowerCase();
-
-    if (!["production", "sandbox"].includes(environment)) {
+    if (!["production", "sandbox"].includes(env.CASHFREE_ENV)) {
       return json({
         success: false,
-        message: "Cashfree Environment सही नहीं है।"
+        message: "CASHFREE_ENV must be production or sandbox"
       }, 500);
     }
 
-    // CUSTOMER LOGIN CHECK
+    // ग्राहक लॉगिन जाँचें
     const token = getCookie(request, "store_customer_session");
 
-    if (!token || !/^[a-f0-9]{64}$/i.test(token)) {
+    if (!token) {
       return json({
         success: false,
-        message: "कृपया Customer Login करें।"
+        message: "कृपया पहले ग्राहक लॉगिन करें"
       }, 401);
     }
 
-    const tokenHash = await sha256(token);
+    const tokenHash = await sha256Hex(token);
 
-    const customer = await env.DB.prepare(`
+    const account = await env.DB.prepare(`
       SELECT
         a.id,
         a.customer_name,
         a.mobile,
-        a.role,
-        a.status,
-        s.expires_at
+        a.email
       FROM store_account_sessions s
       JOIN store_accounts a ON a.id = s.account_id
       WHERE s.token_hash = ?
+        AND s.expires_at > datetime('now')
+        AND a.status = 'active'
       LIMIT 1
     `).bind(tokenHash).first();
 
-    if (
-      !customer ||
-      !customer.expires_at ||
-      new Date(customer.expires_at).getTime() <= Date.now() ||
-      customer.role !== "customer" ||
-      customer.status !== "active"
-    ) {
+    if (!account) {
       return json({
         success: false,
-        message: "Customer Login समाप्त हो गया है। दोबारा Login करें।"
+        message: "लॉगिन समाप्त हो गया है। दोबारा लॉगिन करें।"
       }, 401);
     }
 
-    // CASHFREE ORDER ID
+    // Cashfree Order ID प्राप्त करें
     const url = new URL(request.url);
+
     const cashfreeOrderId = String(
       url.searchParams.get("order_id") || ""
     ).trim();
 
-    if (
-      !/^AJK_[a-f0-9]{32}$/i.test(cashfreeOrderId)
-    ) {
+    if (!cashfreeOrderId || cashfreeOrderId.length > 100) {
       return json({
         success: false,
-        message: "Order ID सही नहीं है।"
+        message: "Invalid order_id"
       }, 400);
     }
 
-    // CHECK LOCAL ORDER AND CUSTOMER OWNERSHIP
+    // जाँचें कि ऑर्डर इसी ग्राहक का है
     const order = await env.DB.prepare(`
       SELECT
         id,
         order_number,
         customer_name,
+        customer_email,
         customer_mobile,
         total_amount,
         payment_status,
@@ -128,186 +137,193 @@ export async function onRequestGet({ request, env }) {
       WHERE cashfree_order_id = ?
         AND customer_mobile = ?
       LIMIT 1
-    `).bind(cashfreeOrderId, customer.mobile).first();
+    `).bind(cashfreeOrderId, account.mobile).first();
 
     if (!order) {
       return json({
         success: false,
-        message: "यह Order आपके Account में नहीं मिला।"
+        message: "यह ऑर्डर आपके अकाउंट से नहीं मिला"
       }, 404);
     }
 
-    // ALREADY VERIFIED
+    // पहले से सफल भुगतान को दोबारा अपडेट न करें
     if (order.payment_status === "paid") {
       return json({
         success: true,
         paid: true,
-        message: "Payment पहले से सफलतापूर्वक Verify हो चुका है।",
-        order: {
-          id: order.id,
-          order_number: order.order_number,
-          amount: Number(order.total_amount),
-          payment_status: "paid",
-          order_status: order.order_status
-        }
+        message: "भुगतान पहले से सफल है",
+        order_number: order.order_number,
+        payment_status: "paid"
       });
     }
 
-    // CASHFREE PAYMENT STATUS API
-    const cashfreeBaseUrl =
-      environment === "production"
-        ? "https://api.cashfree.com/pg"
-        : "https://sandbox.cashfree.com/pg";
-
-    const cashfreeResponse = await fetch(
-      `${cashfreeBaseUrl}/orders/${encodeURIComponent(cashfreeOrderId)}/payments`,
+    // Cashfree से वास्तविक भुगतान स्थिति प्राप्त करें
+    const response = await fetch(
+      `${cashfreeBase(env)}/orders/${encodeURIComponent(cashfreeOrderId)}/payments`,
       {
         method: "GET",
         headers: {
-          "Accept": "application/json",
-          "x-api-version": "2025-01-01",
           "x-client-id": env.CASHFREE_APP_ID,
-          "x-client-secret": env.CASHFREE_SECRET_KEY
+          "x-client-secret": env.CASHFREE_SECRET_KEY,
+          "x-api-version": "2025-01-01",
+          "Accept": "application/json"
         }
       }
     );
 
+    const responseText = await response.text();
+
     let payments;
 
     try {
-      payments = await cashfreeResponse.json();
+      payments = responseText
+        ? JSON.parse(responseText)
+        : [];
     } catch {
-      payments = null;
-    }
-
-    if (!cashfreeResponse.ok || !Array.isArray(payments)) {
       return json({
         success: false,
-        paid: false,
-        message: "Cashfree से Payment Status प्राप्त नहीं हो सका।",
-        retry: true
+        message: "Cashfree से अमान्य जवाब मिला"
       }, 502);
     }
 
-    // FIND SUCCESSFUL PAYMENT
+    if (!response.ok) {
+      return json({
+        success: false,
+        message: "Cashfree payment status प्राप्त नहीं हो सका",
+        provider_status: response.status
+      }, 502);
+    }
+
+    if (!Array.isArray(payments)) {
+      payments = payments?.data || [];
+    }
+
+    // SUCCESS भुगतान खोजें
     const successfulPayment = payments.find(payment =>
       String(payment.payment_status || "").toUpperCase() === "SUCCESS"
     );
 
     if (!successfulPayment) {
-      const statuses = payments.map(payment =>
-        String(payment.payment_status || "").toUpperCase()
-      );
-
-      const hasPending = statuses.some(status =>
-        ["PENDING", "NOT_ATTEMPTED"].includes(status)
-      );
+      const latestPayment = payments[0] || null;
 
       return json({
         success: true,
         paid: false,
-        payment_status: hasPending ? "pending" : "not_success",
-        message: hasPending
-          ? "Payment अभी Pending है। कुछ देर बाद दोबारा जाँच करें।"
-          : "Payment अभी सफल नहीं हुआ है।",
-        retry: true
+        payment_status:
+          latestPayment?.payment_status || "PENDING",
+        message:
+          "भुगतान अभी सफल नहीं हुआ है। कुछ देर बाद दोबारा जाँचें।",
+        order_number: order.order_number
       });
     }
 
-    // VERIFY PAYMENT AMOUNT
-    const paidAmount = Number(successfulPayment.payment_amount);
-    const orderAmount = Number(order.total_amount);
+    // ऑर्डर और प्राप्त भुगतान की राशि मिलाएँ
+    const expectedAmount = money(order.total_amount);
+
+    const receivedAmount = money(
+      successfulPayment.payment_amount
+    );
 
     if (
-      !Number.isFinite(paidAmount) ||
-      Math.round(paidAmount * 100) !== Math.round(orderAmount * 100)
+      !Number.isFinite(expectedAmount) ||
+      !Number.isFinite(receivedAmount) ||
+      expectedAmount !== receivedAmount
     ) {
       return json({
         success: false,
-        paid: false,
-        message: "Payment Amount का मिलान नहीं हुआ। Order Verify नहीं किया गया।"
+        message:
+          "भुगतान राशि ऑर्डर की राशि से मेल नहीं खाती। सहायता से संपर्क करें।"
       }, 409);
     }
 
     const paymentId = String(
-      successfulPayment.cf_payment_id || ""
+      successfulPayment.cf_payment_id ||
+      successfulPayment.payment_id ||
+      ""
     );
 
     if (!paymentId) {
       return json({
         success: false,
-        paid: false,
-        message: "Cashfree Payment ID उपलब्ध नहीं है।"
+        message: "Cashfree payment ID नहीं मिला"
       }, 502);
     }
 
-    // IDEMPOTENCY CHECK
-    const existingEvent = await env.DB.prepare(`
-      SELECT id
-      FROM store_payment_events
-      WHERE provider = 'cashfree'
-        AND provider_event_id = ?
-        AND event_type = 'payment_verified'
-      LIMIT 1
-    `).bind(paymentId).first();
+    const now = new Date().toISOString();
 
-    if (!existingEvent) {
+    // सफल भुगतान पर ऑर्डर अपडेट करें
+    const updateResult = await env.DB.prepare(`
+      UPDATE store_orders
+      SET
+        payment_status = 'paid',
+        order_status = CASE
+          WHEN order_status = 'pending'
+          THEN 'processing'
+          ELSE order_status
+        END,
+        cashfree_payment_id = ?,
+        updated_at = ?
+      WHERE id = ?
+        AND payment_status != 'paid'
+    `).bind(
+      paymentId,
+      now,
+      order.id
+    ).run();
+
+    // भुगतान का रिकॉर्ड सेव करें
+    if ((updateResult.meta?.changes || 0) > 0) {
       await env.DB.prepare(`
-        INSERT INTO store_payment_events (
-          id,
-          order_id,
-          provider,
-          provider_event_id,
-          event_type,
-          payment_status,
-          amount,
-          event_payload
+        INSERT INTO store_payment_events
+          (
+            id,
+            order_id,
+            provider,
+            provider_event_id,
+            event_type,
+            payment_status,
+            amount,
+            event_payload
+          )
+        VALUES (
+          ?,
+          ?,
+          'cashfree',
+          ?,
+          'payment_verified',
+          'SUCCESS',
+          ?,
+          ?
         )
-        VALUES (?, ?, 'cashfree', ?, 'payment_verified',
-                'paid', ?, ?)
       `).bind(
         crypto.randomUUID(),
         order.id,
         paymentId,
-        paidAmount,
+        Number(successfulPayment.payment_amount),
         JSON.stringify({
           cf_payment_id: paymentId,
-          payment_status: "SUCCESS",
-          payment_amount: paidAmount
+          order_id: cashfreeOrderId,
+          payment_status: successfulPayment.payment_status,
+          payment_amount: successfulPayment.payment_amount,
+          payment_currency:
+            successfulPayment.payment_currency || "INR"
         })
       ).run();
     }
 
-    // UPDATE ORDER ONLY AFTER CASHFREE VERIFICATION
-    await env.DB.prepare(`
-      UPDATE store_orders
-      SET payment_status = 'paid',
-          order_status = 'processing',
-          cashfree_payment_id = ?,
-          updated_at = CURRENT_TIMESTAMP
-      WHERE id = ?
-        AND payment_status != 'paid'
-    `).bind(paymentId, order.id).run();
-
     return json({
       success: true,
       paid: true,
-      message: "Payment सफलतापूर्वक Verify हो गया।",
-      order: {
-        id: order.id,
-        order_number: order.order_number,
-        amount: paidAmount,
-        payment_id: paymentId,
-        payment_status: "paid",
-        order_status: "processing"
-      }
+      payment_status: "paid",
+      order_number: order.order_number,
+      message: "भुगतान सफल हो गया है"
     });
 
   } catch (error) {
     return json({
       success: false,
-      message: "Payment Verification में समस्या हुई।",
-      error: String(error.message || error)
+      message: "Payment verification में तकनीकी समस्या आई",
+      error: error?.message || "Unknown error"
     }, 500);
   }
 }
