@@ -315,10 +315,12 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
 <script>
 const API_DASHBOARD='/api/store/admin/dashboard';
 const API_MANAGE='/api/store/admin/manage';
+const API_ORDERS='/api/store/admin/orders';
 
 let products=[];
 let banners=[];
 let settings={};
+let orders=[];
 
 const $=id=>document.getElementById(id);
 
@@ -363,6 +365,133 @@ async function postAction(payload){
  });
 }
 
+
+function orderMoney(value){
+ return '₹'+Number(value||0).toLocaleString('en-IN',{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function orderDate(value){
+ if(!value)return '—';
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?esc(value):date.toLocaleString('en-IN');
+}
+
+function orderPaymentLabel(status){
+ const value=String(status||'').toLowerCase();
+ if(value==='paid'||value==='success')return 'Paid';
+ if(value==='failed')return 'Failed';
+ if(value==='pending')return 'Pending';
+ return status||'—';
+}
+
+function orderStatusLabel(status){
+ const value=String(status||'').toLowerCase();
+ if(value==='processing')return 'Processing';
+ if(value==='completed')return 'Completed';
+ if(value==='cancelled')return 'Cancelled';
+ if(value==='pending')return 'Pending';
+ return status||'—';
+}
+
+async function loadOrders(){
+ setMessage('ordersMessage','Orders और Payments लोड हो रहे हैं...');
+ try{
+  const data=await api(API_ORDERS);
+  orders=Array.isArray(data.orders)?data.orders:[];
+
+  const stats=data.stats||{};
+  $('orderTotal').textContent=Number(stats.total_orders||0);
+  $('orderPaid').textContent=Number(stats.paid_orders||0);
+  $('orderPending').textContent=Number(stats.pending_orders||0);
+  $('orderFailed').textContent=Number(stats.failed_orders||0);
+  $('orderCustomers').textContent=Number(stats.total_customers||0);
+  $('orderSales').textContent=orderMoney(stats.total_sales);
+  $('orderPendingAmount').textContent=orderMoney(stats.pending_amount);
+
+  renderOrders();
+  setMessage('ordersMessage','कुल '+orders.length+' Orders मिले।','ok');
+ }catch(error){
+  console.error('Orders Load Error:',error);
+  setMessage('ordersMessage','Orders लोड नहीं हुए: '+error.message,'error');
+  $('orderRows').innerHTML='<tr><td colspan="9">Orders लोड नहीं हो सके। Refresh करके दोबारा कोशिश करें।</td></tr>';
+  $('paymentRows').innerHTML='<tr><td colspan="7">Payment History लोड नहीं हो सकी।</td></tr>';
+ }
+}
+
+function renderOrders(){
+ const search=String($('orderSearch').value||'').trim().toLowerCase();
+
+ const filteredOrders=orders.filter(order=>{
+  const searchable=[
+   order.order_number,
+   order.customer_name,
+   order.customer_mobile,
+   order.customer_email,
+   order.cashfree_order_id,
+   order.cashfree_payment_id
+  ].join(' ').toLowerCase();
+  return searchable.includes(search);
+ });
+
+ if(!filteredOrders.length){
+  $('orderRows').innerHTML='<tr><td colspan="9">कोई Order नहीं मिला।</td></tr>';
+ }else{
+  $('orderRows').innerHTML=filteredOrders.map(order=>{
+   const items=Array.isArray(order.items)?order.items:[];
+   const productList=items.length
+    ?items.map(item=>esc(item.product_name)+' × '+Number(item.quantity||1)).join('<br>')
+    :'—';
+
+   return `<tr>
+    <td><strong>${esc(order.order_number||'—')}</strong></td>
+    <td>${esc(order.customer_name||'—')}</td>
+    <td>${esc(order.customer_mobile||'—')}</td>
+    <td style="white-space:normal;min-width:180px">${productList}</td>
+    <td><strong>${orderMoney(order.total_amount)}</strong></td>
+    <td>${esc(orderPaymentLabel(order.payment_status))}</td>
+    <td>${esc(orderStatusLabel(order.order_status))}</td>
+    <td>${esc(order.cashfree_payment_id||'—')}</td>
+    <td>${orderDate(order.created_at)}</td>
+   </tr>`;
+  }).join('');
+ }
+
+ const paymentList=[];
+ filteredOrders.forEach(order=>{
+  const payments=Array.isArray(order.payments)?order.payments:[];
+  payments.forEach(payment=>{
+   paymentList.push({
+    order_number:order.order_number,
+    customer_name:order.customer_name,
+    event_type:payment.event_type,
+    payment_status:payment.payment_status,
+    amount:payment.amount,
+    payment_id:payment.provider_event_id||order.cashfree_payment_id||'—',
+    created_at:payment.created_at
+   });
+  });
+ });
+
+ paymentList.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+
+ if(!paymentList.length){
+  $('paymentRows').innerHTML='<tr><td colspan="7">अभी Payment Event उपलब्ध नहीं है।</td></tr>';
+ }else{
+  $('paymentRows').innerHTML=paymentList.map(payment=>`<tr>
+   <td>${esc(payment.order_number||'—')}</td>
+   <td>${esc(payment.customer_name||'—')}</td>
+   <td>${esc(payment.event_type||'—')}</td>
+   <td>${esc(orderPaymentLabel(payment.payment_status))}</td>
+   <td>${orderMoney(payment.amount)}</td>
+   <td>${esc(payment.payment_id)}</td>
+   <td>${orderDate(payment.created_at)}</td>
+  </tr>`).join('');
+ }
+}
+
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(id).classList.add('active');
@@ -377,6 +506,7 @@ function showPage(id){
  if(id==='products')renderProducts();
  if(id==='dashboard')updateDashboard();
  if(id==='appearance')renderBanners();
+  if(id==='orders')loadOrders();
 }
 
 document.querySelectorAll('.navbtn').forEach(b=>{
@@ -705,6 +835,8 @@ async function saveSettings(){
   button.disabled=false;
  }
 }
+
+$('orderSearch').addEventListener('input',renderOrders);
 
 loadDashboard();
 </script>
