@@ -140,6 +140,30 @@ button{cursor:pointer}
 .account-item span:first-child{overflow-wrap:anywhere}
 .account-history-message{padding:22px 12px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:8px;font-size:13px;line-height:1.7}
 
+/* Digital Product Download */
+.account-download-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    background:#13834b;
+    color:#fff!important;
+    padding:10px 15px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:bold;
+    text-decoration:none!important;
+    margin-top:8px;
+}
+.account-download-btn:hover{background:#0d6d3c}
+.account-download-wait{
+    display:block;
+    margin-top:8px;
+    color:#9a6700;
+    font-size:12px;
+    line-height:1.5;
+}
+
 @media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
 .header{gap:10px}.brand{min-width:0}.brand h1{font-size:16px}.brand img{width:45px;height:45px}
@@ -386,6 +410,24 @@ function safeImage(url) {
     try {
         const parsed = new URL(value, location.origin);
         return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
+    } catch (error) {
+        return "";
+    }
+}
+
+/* Download URL validation */
+function safeDownloadUrl(url) {
+    const value = String(url || "").trim();
+    if (!value) return "";
+
+    try {
+        const parsed = new URL(value);
+
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+            return "";
+        }
+
+        return parsed.href;
     } catch (error) {
         return "";
     }
@@ -974,20 +1016,58 @@ function readableStatus(value) {
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function renderOrderItems(items) {
+/* Order Items + Digital Download Link */
+function renderOrderItems(items, paymentStatus) {
     if (!Array.isArray(items) || !items.length) {
         return '<div class="account-history-message">इस Order की Product जानकारी उपलब्ध नहीं है।</div>';
     }
 
+    const isPaid = ["paid", "success"].includes(
+        String(paymentStatus || "").toLowerCase()
+    );
+
     return items.map(item => {
         const name = item.product_name || item.name || "Product";
         const qty = Number(item.quantity || 1);
-        const amount = Number(item.total_price ?? (Number(item.unit_price || 0) * qty));
+        const amount = Number(
+            item.total_price ?? (Number(item.unit_price || 0) * qty)
+        );
+
+        const isDigital =
+            String(item.product_type || "").toLowerCase() === "digital";
+
+        const downloadUrl = safeDownloadUrl(item.download_url);
+
+        let deliveryHtml = "";
+
+        if (isDigital && isPaid && downloadUrl) {
+            deliveryHtml = `
+                <div>
+                    <a
+                        class="account-download-btn"
+                        href="${escapeHTML(downloadUrl)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >⬇ Download / Open</a>
+                </div>
+            `;
+        } else if (isDigital && isPaid && !downloadUrl) {
+            deliveryHtml = `
+                <span class="account-download-wait">
+                    Download Link अभी उपलब्ध नहीं है। कृपया बाद में Refresh Orders करें।
+                </span>
+            `;
+        }
+
         return `
-            <div class="account-item">
-                <span>${escapeHTML(name)} × ${qty}</span>
-                <strong>${money(amount)}</strong>
-            </div>`;
+            <div style="padding:8px 0;border-bottom:1px solid #edf0f5">
+                <div class="account-item">
+                    <span>${escapeHTML(name)} × ${qty}</span>
+                    <strong>${money(amount)}</strong>
+                </div>
+                ${deliveryHtml}
+            </div>
+        `;
     }).join("");
 }
 
@@ -1035,7 +1115,7 @@ function renderCustomerOrders(data) {
             </div>
 
             <div class="account-item-list">
-                ${renderOrderItems(items)}
+                ${renderOrderItems(items, paymentStatus)}
             </div>
         </div>`;
     }).join("");
