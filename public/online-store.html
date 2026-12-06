@@ -56,29 +56,9 @@ button{cursor:pointer}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .product-card{border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-width:0;transition:.2s}
 .product-card:hover{box-shadow:0 5px 18px #123b7217;transform:translateY(-2px)}
- 
-.product-image{
-    width:100%;
-    height:220px;
-    background:#fff;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-}
-
-.product-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center;
-    display:block;
-}
-
-.product-placeholder{
-    color:#8a98aa;
-    font-size:13px;
-}
+.product-image{width:100%;height:220px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.product-placeholder{color:#8a98aa;font-size:13px}
 .product-info{padding:12px;display:flex;flex-direction:column;flex:1}
 .product-category{font-size:11px;color:var(--blue);margin-bottom:6px}
 .product-info h3{font-size:14px;margin:0 0 7px;line-height:1.4}
@@ -133,6 +113,33 @@ button{cursor:pointer}
 .details-price{font-size:21px;font-weight:bold;color:var(--green);margin:12px 0}
 .details-old-price{font-size:14px;color:#929cac;text-decoration:line-through;margin-left:8px}
 .details-buy-btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:0;border-radius:7px;font-weight:bold}
+
+/* Customer My Account */
+.account-modal-box{width:min(760px,100%)}
+.account-welcome{background:#f1f6ff;border:1px solid #dce8fa;border-radius:8px;padding:13px;margin-bottom:15px}
+.account-welcome p{margin:0;color:var(--navy);font-weight:bold}
+.account-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.account-stat{background:#f7f9fc;border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}
+.account-stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.account-stat strong{display:block;color:var(--navy);font-size:19px;overflow-wrap:anywhere}
+.account-orders-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+.account-orders-heading h3{margin:0;color:var(--navy);font-size:17px}
+.account-refresh-btn{width:auto!important;padding:8px 13px!important;margin:0!important;font-size:12px}
+.account-order-card{border:1px solid var(--border);border-radius:8px;padding:13px;margin-bottom:12px;background:#fff}
+.account-order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:10px}
+.account-order-number{color:var(--navy);font-weight:bold;font-size:14px}
+.account-order-date{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.account-order-amount{font-size:17px;font-weight:bold;color:var(--green)}
+.account-status-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.account-status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold;background:#eef2f7;color:#44546a}
+.account-status.paid{background:#e7f7ee;color:#13834b}
+.account-status.pending{background:#fff5dc;color:#9a6700}
+.account-status.failed{background:#ffeded;color:#c33}
+.account-item-list{margin-top:10px;padding-top:9px;border-top:1px solid var(--border)}
+.account-item{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:12px;color:#34445a}
+.account-item span:first-child{overflow-wrap:anywhere}
+.account-history-message{padding:22px 12px;text-align:center;color:var(--muted);background:#f7f9fc;border-radius:8px;font-size:13px;line-height:1.7}
+
 @media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
 .header{gap:10px}.brand{min-width:0}.brand h1{font-size:16px}.brand img{width:45px;height:45px}
@@ -147,12 +154,18 @@ button{cursor:pointer}
 .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
 .details-product-image{height:180px}
 }
+@media(max-width:520px){
+.account-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-stat strong{font-size:16px}
+.account-order-card{padding:10px}
+}
 @media(max-width:390px){
 .product-grid{grid-template-columns:1fr 1fr}
 .product-image{height:155px}
 .header-actions .action-btn{padding:8px;font-size:12px}
 }
 </style>
+
 <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 </head>
 
@@ -169,21 +182,7 @@ button{cursor:pointer}
 </a>
 
 <div class="searchbox">
-<input
- id="storeSearchField"
- type="text"
- placeholder="Product या Service खोजें..."
- autocomplete="new-password"
- autocorrect="off"
- autocapitalize="off"
- spellcheck="false"
- inputmode="search"
- aria-label="Search Products"
- data-lpignore="true"
- data-1p-ignore="true"
- data-bwignore="true"
- readonly
->
+<input id="storeSearchField" type="text" placeholder="Product या Service खोजें..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-label="Search Products" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" readonly>
 <button type="button" id="searchButton">Search</button>
 </div>
 
@@ -285,9 +284,10 @@ button{cursor:pointer}
 </aside>
 
 <div class="modal" id="accountModal">
-<div class="modal-box">
+<div class="modal-box account-modal-box">
 <button type="button" class="close-modal" id="closeAccountButton">✕ Close</button>
 <h2 id="accountTitle">Customer Login</h2>
+
 <div id="accountForms">
 <input id="customerName" type="text" placeholder="पूरा नाम" style="display:none" autocomplete="name">
 <input id="customerMobile" type="tel" placeholder="Mobile Number" maxlength="10" autocomplete="tel">
@@ -297,8 +297,30 @@ button{cursor:pointer}
 <button type="button" id="accountSubmit">Login</button>
 <button type="button" class="secondary" id="accountToggle">नया Account बनाएं</button>
 </div>
+
 <div id="loggedInBox" style="display:none">
-<p id="loggedInName"></p>
+<div class="account-welcome"><p id="loggedInName"></p></div>
+
+<div class="account-orders-heading"><h3>My Purchase Summary</h3></div>
+
+<div class="account-stats">
+<div class="account-stat"><small>Total Orders</small><strong id="accountTotalOrders">0</strong></div>
+<div class="account-stat"><small>Paid Orders</small><strong id="accountPaidOrders">0</strong></div>
+<div class="account-stat"><small>Pending Orders</small><strong id="accountPendingOrders">0</strong></div>
+<div class="account-stat"><small>Failed Orders</small><strong id="accountFailedOrders">0</strong></div>
+<div class="account-stat"><small>Total Purchase</small><strong id="accountTotalPurchase">₹0</strong></div>
+<div class="account-stat"><small>Pending Amount</small><strong id="accountPendingAmount">₹0</strong></div>
+</div>
+
+<div class="account-orders-heading">
+<h3>My Orders / Order History</h3>
+<button type="button" class="account-refresh-btn" id="refreshOrdersButton">↻ Refresh Orders</button>
+</div>
+
+<div id="accountOrdersList">
+<div class="account-history-message">आपके Orders की जानकारी लोड होगी।</div>
+</div>
+
 <button type="button" id="logoutButton">Logout</button>
 </div>
 </div>
@@ -307,9 +329,7 @@ button{cursor:pointer}
 <div class="modal" id="detailsModal">
 <div class="modal-box details-modal-box">
 <button type="button" class="close-modal" id="closeDetailsButton">✕ Close</button>
-<div class="details-product-image" id="detailsImageBox">
-<span class="product-placeholder">Product Image</span>
-</div>
+<div class="details-product-image" id="detailsImageBox"><span class="product-placeholder">Product Image</span></div>
 <div class="details-category" id="detailsCategory"></div>
 <h2 id="detailsName"></h2>
 <div class="details-price" id="detailsPrice"></div>
@@ -329,12 +349,12 @@ let visibleProducts = [];
 let activeCategory = "all";
 let searchTerm = "";
 let cart = [];
-
 let customer = null;
 let isRegisterMode = false;
 let heroIndex = 0;
 let heroTimer = null;
 let selectedDetailsProduct = null;
+let orderRequestRunning = false;
 
 const $ = id => document.getElementById(id);
 
@@ -346,7 +366,8 @@ try {
 }
 
 function money(value) {
-    return "₹" + Number(value || 0).toLocaleString("en-IN");
+    const amount = Number(value || 0);
+    return "₹" + (Number.isFinite(amount) ? amount : 0).toLocaleString("en-IN");
 }
 
 function escapeHTML(value) {
@@ -362,7 +383,6 @@ function escapeHTML(value) {
 function safeImage(url) {
     const value = String(url || "").trim();
     if (!value) return "";
-
     try {
         const parsed = new URL(value, location.origin);
         return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
@@ -380,26 +400,19 @@ function normalizeSearch(value) {
         .trim();
 }
 
-/* Product के अंदर मौजूद सभी text fields को Search में शामिल करें */
 function collectProductText(value, output = [], depth = 0) {
     if (value === null || value === undefined || depth > 4) return output;
-
     if (typeof value === "string" || typeof value === "number") {
         output.push(String(value));
         return output;
     }
-
     if (Array.isArray(value)) {
         value.forEach(item => collectProductText(item, output, depth + 1));
         return output;
     }
-
     if (typeof value === "object") {
-        Object.values(value).forEach(item => {
-            collectProductText(item, output, depth + 1);
-        });
+        Object.values(value).forEach(item => collectProductText(item, output, depth + 1));
     }
-
     return output;
 }
 
@@ -416,52 +429,34 @@ function getCatalogArray(data, key) {
 
 async function loadCatalog() {
     $("productGrid").innerHTML = '<div class="loading">Products लोड हो रहे हैं...</div>';
-
     try {
         const response = await fetch("/api/store/catalog", {
             method: "GET",
-            headers: { "Accept": "application/json" },
+            headers: {"Accept":"application/json"},
             credentials: "same-origin",
             cache: "no-store"
         });
-
         const data = await response.json();
-
         if (!response.ok || data.success === false) {
             throw new Error(data.message || "Catalog load failed");
         }
-
-        /*
-          जरूरी:
-          यहाँ Frontend पर status के आधार पर Product नहीं हटाए जा रहे।
-          Public catalog API जो Products भेजेगी, वे सभी उपलब्ध रहेंगे।
-        */
         allProducts = getCatalogArray(data, "products");
         allBanners = getCatalogArray(data, "banners");
-
         renderCategories();
         renderHeroSlider();
         renderProducts();
-
     } catch (error) {
         console.error("Catalog error:", error);
-        $("productGrid").innerHTML =
-            '<div class="empty">Products लोड नहीं हो सके। कृपया कुछ देर बाद फिर कोशिश करें।</div>';
+        $("productGrid").innerHTML = '<div class="empty">Products लोड नहीं हो सके। कृपया कुछ देर बाद फिर कोशिश करें।</div>';
         $("productCount").textContent = "Loading Error";
-        $("heroSlider").innerHTML =
-            '<div class="hero-empty">Banner उपलब्ध नहीं है</div>';
+        $("heroSlider").innerHTML = '<div class="hero-empty">Banner उपलब्ध नहीं है</div>';
     }
 }
 
 function renderCategories() {
-    const categories = [
-        ...new Set(
-            allProducts
-                .map(product => String(product.category || "Other").trim())
-                .filter(Boolean)
-        )
-    ];
-
+    const categories = [...new Set(
+        allProducts.map(product => String(product.category || "Other").trim()).filter(Boolean)
+    )];
     const list = $("categoryList");
     list.innerHTML = "";
 
@@ -475,10 +470,8 @@ function renderCategories() {
     categories.forEach(category => {
         const button = document.createElement("button");
         button.type = "button";
-
         button.className = "category-btn" +
             (normalizeSearch(activeCategory) === normalizeSearch(category) ? " active" : "");
-
         button.textContent = category;
         button.addEventListener("click", () => selectCategory(category));
         list.appendChild(button);
@@ -489,55 +482,38 @@ function selectCategory(category) {
     activeCategory = category;
     searchTerm = "";
     $("storeSearchField").value = "";
-
     renderCategories();
-
-    $("productHeading").textContent =
-        category === "all" ? "All Products" : category;
-
+    $("productHeading").textContent = category === "all" ? "All Products" : category;
     renderProducts();
 }
 
-/* Search सभी Categories में होगा */
 function getFilteredProducts() {
     const query = normalizeSearch(searchTerm);
-
     return allProducts.filter(product => {
         if (query) {
             const searchableText = productSearchText(product);
-
-            /* पूरे वाक्य या सभी अलग-अलग शब्दों से मिलान */
             if (searchableText.includes(query)) return true;
-
             const words = query.split(" ").filter(Boolean);
-            return words.length > 0 &&
-                words.every(word => searchableText.includes(word));
+            return words.length > 0 && words.every(word => searchableText.includes(word));
         }
-
         if (activeCategory === "all") return true;
-
-        return normalizeSearch(product.category || "Other") ===
-            normalizeSearch(activeCategory);
+        return normalizeSearch(product.category || "Other") === normalizeSearch(activeCategory);
     });
 }
 
 function renderProducts() {
     visibleProducts = getFilteredProducts();
-
     const grid = $("productGrid");
     const count = visibleProducts.length;
 
-    if (searchTerm.trim()) {
-        $("productCount").textContent = count + " Products मिले";
-    } else {
-        $("productCount").textContent = count + " Products";
-    }
+    $("productCount").textContent = searchTerm.trim()
+        ? count + " Products मिले"
+        : count + " Products";
 
     if (!count) {
         const message = searchTerm.trim()
             ? `“${escapeHTML(searchTerm)}” के लिए कोई Product नहीं मिला। सभी Categories में खोजा गया है।`
             : "इस Category में अभी कोई Product उपलब्ध नहीं है।";
-
         grid.innerHTML = `<div class="empty">${message}</div>`;
         return;
     }
@@ -546,7 +522,6 @@ function renderProducts() {
         const image = safeImage(product.image_url || product.image || product.product_image);
         const price = Number(product.price || 0);
         const oldPrice = Number(product.old_price || 0);
-
         return `
         <article class="product-card">
             <div class="product-image">
@@ -554,150 +529,91 @@ function renderProducts() {
                     ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || "Product")}" loading="lazy">`
                     : '<span class="product-placeholder">No Image</span>'}
             </div>
-
             <div class="product-info">
                 <div class="product-category">${escapeHTML(product.category || "Other")}</div>
                 <h3>${escapeHTML(product.name || product.title || "Product")}</h3>
-
                 <div class="price-row">
                     <span class="price">${money(price)}</span>
                     ${oldPrice > price ? `<span class="old-price">${money(oldPrice)}</span>` : ""}
                 </div>
-
                 <div class="product-actions">
-                    <button type="button" class="details-btn" data-action="details" data-index="${index}">
-                        Show Details
-                    </button>
-                    <button type="button" class="buy-btn" data-action="buy" data-index="${index}">
-                        Buy Now
-                    </button>
+                    <button type="button" class="details-btn" data-action="details" data-index="${index}">Show Details</button>
+                    <button type="button" class="buy-btn" data-action="buy" data-index="${index}">Buy Now</button>
                 </div>
             </div>
         </article>`;
     }).join("");
 }
 
-/*
-  Product buttons का click अलग handle किया गया है।
-  Show Details दबाने पर Search या Product List दोबारा render नहीं होती।
-*/
 $("productGrid").addEventListener("click", function(event) {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
-
     event.preventDefault();
     event.stopPropagation();
 
-    const index = Number(button.dataset.index);
-    const product = visibleProducts[index];
-
+    const product = visibleProducts[Number(button.dataset.index)];
     if (!product) {
         alert("Product की जानकारी नहीं मिल सकी। कृपया पेज Refresh करें।");
         return;
     }
-
-    if (button.dataset.action === "details") {
-        showProductDetails(product);
-    }
-
-    if (button.dataset.action === "buy") {
-        buySelectedProduct(product);
-    }
+    if (button.dataset.action === "details") showProductDetails(product);
+    if (button.dataset.action === "buy") buySelectedProduct(product);
 });
 
 function applySearch(shouldScroll = false) {
     searchTerm = $("storeSearchField").value.trim();
     activeCategory = "all";
-
     renderCategories();
-
-    $("productHeading").textContent = searchTerm
-        ? "Search Results: " + searchTerm
-        : "All Products";
-
+    $("productHeading").textContent = searchTerm ? "Search Results: " + searchTerm : "All Products";
     renderProducts();
-
     if (shouldScroll) {
-        $("products").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        $("products").scrollIntoView({behavior:"smooth",block:"start"});
     }
 }
 
 function renderHeroSlider() {
     const slider = $("heroSlider");
-
     const images = allBanners
-        .map(banner => safeImage(
-            banner.image_url || banner.image || banner.banner_image
-        ))
+        .map(banner => safeImage(banner.image_url || banner.image || banner.banner_image))
         .filter(Boolean);
 
     if (!images.length) {
-        slider.innerHTML =
-            '<div class="hero-empty">Atul Jan Seva Kendra Online Store</div>';
+        slider.innerHTML = '<div class="hero-empty">Atul Jan Seva Kendra Online Store</div>';
         return;
     }
 
-    slider.innerHTML = images.map((image, index) => `
-        <img src="${escapeHTML(image)}"
-             class="${index === 0 ? "active" : ""}"
-             alt="Store Banner ${index + 1}">
-    `).join("") +
-    (images.length > 1 ? `
+    slider.innerHTML = images.map((image,index) => `
+        <img src="${escapeHTML(image)}" class="${index === 0 ? "active" : ""}" alt="Store Banner ${index + 1}">
+    `).join("") + (images.length > 1 ? `
         <div class="slider-dots">
-            ${images.map((image, index) => `
-                <button type="button"
-                        class="slider-dot ${index === 0 ? "active" : ""}"
-                        data-slide="${index}"
-                        aria-label="Banner ${index + 1}">
-                </button>
+            ${images.map((image,index) => `
+                <button type="button" class="slider-dot ${index === 0 ? "active" : ""}" data-slide="${index}" aria-label="Banner ${index + 1}"></button>
             `).join("")}
-        </div>
-    ` : "");
+        </div>` : "");
 
     slider.querySelectorAll("[data-slide]").forEach(button => {
-        button.addEventListener("click", () => {
-            showHero(Number(button.dataset.slide));
-        });
+        button.addEventListener("click", () => showHero(Number(button.dataset.slide)));
     });
 
     heroIndex = 0;
     clearInterval(heroTimer);
-
     if (images.length > 1) {
-        heroTimer = setInterval(() => {
-            showHero((heroIndex + 1) % images.length);
-        }, 4500);
+        heroTimer = setInterval(() => showHero((heroIndex + 1) % images.length), 4500);
     }
 }
 
 function showHero(index) {
     const images = $("heroSlider").querySelectorAll("img");
     const dots = $("heroSlider").querySelectorAll(".slider-dot");
-
     if (!images.length) return;
-
     heroIndex = index;
-
-    images.forEach((image, i) => {
-        image.classList.toggle("active", i === index);
-    });
-
-    dots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
-    });
+    images.forEach((image,i) => image.classList.toggle("active",i === index));
+    dots.forEach((dot,i) => dot.classList.toggle("active",i === index));
 }
 
-/* Product Details केवल Modal में दिखेंगे */
 function showProductDetails(product) {
     selectedDetailsProduct = product;
-
-    const image = safeImage(
-        product.image_url || product.image || product.product_image
-    );
-
+    const image = safeImage(product.image_url || product.image || product.product_image);
     $("detailsImageBox").innerHTML = image
         ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || product.title || "Product")}">`
         : '<span class="product-placeholder">No Image Available</span>';
@@ -707,21 +623,14 @@ function showProductDetails(product) {
 
     const price = Number(product.price || 0);
     const oldPrice = Number(product.old_price || 0);
+    $("detailsPrice").innerHTML = `${money(price)} ${
+        oldPrice > price ? `<span class="details-old-price">${money(oldPrice)}</span>` : ""
+    }`;
 
-    $("detailsPrice").innerHTML =
-        `${money(price)} ${oldPrice > price
-            ? `<span class="details-old-price">${money(oldPrice)}</span>`
-            : ""}`;
-
-    const description =
-        product.full_description ||
-        product.description ||
-        product.short_description ||
-        product.details ||
-        product.long_description ||
-        "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
-
-    $("detailsDescription").textContent = description;
+    $("detailsDescription").textContent =
+        product.full_description || product.description ||
+        product.short_description || product.details ||
+        product.long_description || "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
 
     $("detailsModal").classList.add("show");
 }
@@ -733,24 +642,20 @@ function closeDetails() {
 
 $("detailsBuyButton").addEventListener("click", function() {
     if (!selectedDetailsProduct) return;
-
     const product = selectedDetailsProduct;
     closeDetails();
     buySelectedProduct(product);
 });
-
 $("closeDetailsButton").addEventListener("click", closeDetails);
 
 function buySelectedProduct(product) {
     if (!product) return;
-
     cart = [{
         id: String(product.id ?? product.product_id ?? product.name ?? Date.now()),
         name: product.name || product.title || "Product",
         price: Number(product.price || 0),
         qty: 1
     }];
-
     saveCart();
     openCart();
 }
@@ -761,14 +666,11 @@ function saveCart() {
     } catch (error) {
         console.error(error);
     }
-
     updateCartCount();
 }
 
 function updateCartCount() {
-    $("cartCount").textContent = cart.reduce(
-        (sum, item) => sum + Number(item.qty || 0), 0
-    );
+    $("cartCount").textContent = cart.reduce((sum,item) => sum + Number(item.qty || 0),0);
 }
 
 function openCart() {
@@ -784,19 +686,17 @@ function closeCart() {
 
 function renderCart() {
     const box = $("cartItems");
-
     if (!cart.length) {
         box.innerHTML = '<div class="empty">आपका Cart खाली है।</div>';
         $("cartTotal").textContent = money(0);
         return;
     }
 
-    box.innerHTML = cart.map((item, index) => `
+    box.innerHTML = cart.map((item,index) => `
         <div class="cart-item">
             <div>
                 <h4>${escapeHTML(item.name)}</h4>
                 <small>${money(item.price)} × ${item.qty}</small>
-
                 <div class="cart-controls">
                     <button type="button" data-qty="-1" data-index="${index}">−</button>
                     <b>${item.qty}</b>
@@ -808,43 +708,27 @@ function renderCart() {
         </div>
     `).join("");
 
-    const total = cart.reduce(
-        (sum, item) => sum + Number(item.price) * Number(item.qty), 0
-    );
-
+    const total = cart.reduce((sum,item) => sum + Number(item.price) * Number(item.qty),0);
     $("cartTotal").textContent = money(total);
 
     box.querySelectorAll("[data-qty]").forEach(button => {
-        button.addEventListener("click", () => {
-            changeQty(
-                Number(button.dataset.index),
-                Number(button.dataset.qty)
-            );
-        });
+        button.addEventListener("click",() => changeQty(Number(button.dataset.index),Number(button.dataset.qty)));
     });
-
     box.querySelectorAll("[data-remove]").forEach(button => {
-        button.addEventListener("click", () => {
-            removeCartItem(Number(button.dataset.remove));
-        });
+        button.addEventListener("click",() => removeCartItem(Number(button.dataset.remove)));
     });
 }
 
-function changeQty(index, change) {
+function changeQty(index,change) {
     if (!cart[index]) return;
-
     cart[index].qty += change;
-
-    if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-    }
-
+    if (cart[index].qty <= 0) cart.splice(index,1);
     saveCart();
     renderCart();
 }
 
 function removeCartItem(index) {
-    cart.splice(index, 1);
+    cart.splice(index,1);
     saveCart();
     renderCart();
 }
@@ -856,21 +740,13 @@ function checkoutWhatsApp() {
     }
 
     let message = "नमस्ते Atul Jan Seva Kendra,\nमुझे ये Products Order करने हैं:\n\n";
-
-    cart.forEach((item, index) => {
+    cart.forEach((item,index) => {
         message += `${index + 1}. ${item.name} - ${item.qty} × ${item.price} = ${item.qty * item.price}\n`;
     });
-
-    const total = cart.reduce(
-        (sum, item) => sum + Number(item.price) * Number(item.qty), 0
-    );
-
+    const total = cart.reduce((sum,item) => sum + Number(item.price) * Number(item.qty),0);
     message += `\nTotal Amount: ${total}\n\nKripya order ki jankari dein.`;
 
-    window.open(
-        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
-        "_blank"
-    );
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),"_blank");
 }
 
 /* Cashfree Online Payment */
@@ -879,7 +755,6 @@ async function checkoutCashfree() {
         alert("आपका Cart खाली है।");
         return;
     }
-
     if (!customer) {
         alert("Online Payment करने के लिए पहले Customer Login करें।");
         openAccount();
@@ -896,31 +771,25 @@ async function checkoutCashfree() {
         }
 
         const response = await fetch("/api/store/payment/create-order", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "same-origin",
-            cache: "no-store",
-            body: JSON.stringify({
-                items: cart.map(item => ({
-                    id: String(item.id),
-                    qty: Number(item.qty)
-                }))
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            credentials:"same-origin",
+            cache:"no-store",
+            body:JSON.stringify({
+                items:cart.map(item => ({id:String(item.id),qty:Number(item.qty)}))
             })
         });
 
         const data = await response.json();
-
         if (!response.ok || !data.success || !data.order?.payment_session_id) {
             throw new Error(data.message || "Payment Order नहीं बन सका।");
         }
 
-        const cashfree = Cashfree({ mode: "production" });
-
+        const cashfree = Cashfree({mode:"production"});
         await cashfree.checkout({
-            paymentSessionId: data.order.payment_session_id,
-            redirectTarget: "_self"
+            paymentSessionId:data.order.payment_session_id,
+            redirectTarget:"_self"
         });
-
     } catch (error) {
         alert(error.message || "Online Payment शुरू नहीं हो सका।");
     } finally {
@@ -929,25 +798,17 @@ async function checkoutCashfree() {
     }
 }
 
-
 async function handleCashfreeReturn() {
     const params = new URLSearchParams(window.location.search);
     const isPaymentReturn = params.get("payment_return") === "1";
     const orderId = params.get("order_id");
-
     if (!isPaymentReturn || !orderId) return;
 
     try {
         const response = await fetch(
-            "/api/store/payment/verify-payment?order_id=" +
-            encodeURIComponent(orderId),
-            {
-                method: "GET",
-                credentials: "same-origin",
-                cache: "no-store"
-            }
+            "/api/store/payment/verify-payment?order_id=" + encodeURIComponent(orderId),
+            {method:"GET",credentials:"same-origin",cache:"no-store"}
         );
-
         const data = await response.json();
 
         if (response.ok && data.success && data.paid) {
@@ -961,39 +822,27 @@ async function handleCashfreeReturn() {
                 (data.order_number || "उपलब्ध नहीं")
             );
 
+            if (customer) loadCustomerOrders(true);
         } else {
-            alert(
-                data.message ||
-                "Payment अभी Confirm नहीं हुआ है। कृपया कुछ देर बाद जाँचें।"
-            );
+            alert(data.message || "Payment अभी Confirm नहीं हुआ है। कृपया कुछ देर बाद जाँचें।");
         }
-
     } catch (error) {
-        alert(
-            "Payment Status जाँचने में समस्या हुई। कृपया पेज Refresh करके दोबारा जाँचें।"
-        );
-
+        alert("Payment Status जाँचने में समस्या हुई। कृपया पेज Refresh करके दोबारा जाँचें।");
     } finally {
         params.delete("payment_return");
         params.delete("order_id");
-
         const cleanUrl = window.location.pathname +
             (params.toString() ? "?" + params.toString() : "") +
             window.location.hash;
-
-        window.history.replaceState(
-            {},
-            document.title,
-            cleanUrl
-        );
+        window.history.replaceState({},document.title,cleanUrl);
     }
 }
-
 
 /* Customer Login */
 function openAccount() {
     $("accountModal").classList.add("show");
     updateAccountUI();
+    if (customer) loadCustomerOrders();
 }
 
 function closeAccount() {
@@ -1002,20 +851,13 @@ function closeAccount() {
 
 function toggleAccountMode() {
     isRegisterMode = !isRegisterMode;
-
-    $("accountTitle").textContent = isRegisterMode
-        ? "Customer Registration"
-        : "Customer Login";
-
+    $("accountTitle").textContent = isRegisterMode ? "Customer Registration" : "Customer Login";
     $("customerName").style.display = isRegisterMode ? "block" : "none";
     $("customerEmail").style.display = isRegisterMode ? "block" : "none";
-
     $("accountSubmit").textContent = isRegisterMode ? "Register" : "Login";
-
     $("accountToggle").textContent = isRegisterMode
         ? "पहले से Account है? Login करें"
         : "नया Account बनाएं";
-
     $("accountMessage").textContent = "";
 }
 
@@ -1024,29 +866,24 @@ async function submitAccount() {
     const password = $("customerPassword").value;
 
     if (!/^[0-9]{10}$/.test(mobile)) {
-        $("accountMessage").textContent =
-            "कृपया सही 10 अंकों का Mobile Number डालें।";
+        $("accountMessage").textContent = "कृपया सही 10 अंकों का Mobile Number डालें।";
         return;
     }
-
     if (password.length < 6) {
-        $("accountMessage").textContent =
-            "Password कम से कम 6 अक्षर का होना चाहिए।";
+        $("accountMessage").textContent = "Password कम से कम 6 अक्षर का होना चाहिए।";
         return;
     }
 
-    const payload = { mobile, password };
+    const payload = {mobile,password};
     let endpoint = "/api/store/customer/login";
 
     if (isRegisterMode) {
         const name = $("customerName").value.trim();
         const email = $("customerEmail").value.trim();
-
         if (!name) {
             $("accountMessage").textContent = "कृपया अपना नाम डालें।";
             return;
         }
-
         payload.name = name;
         payload.email = email;
         endpoint = "/api/store/customer/register";
@@ -1056,13 +893,12 @@ async function submitAccount() {
     $("accountMessage").textContent = "कृपया प्रतीक्षा करें...";
 
     try {
-        const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "same-origin",
-            body: JSON.stringify(payload)
+        const response = await fetch(endpoint,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            credentials:"same-origin",
+            body:JSON.stringify(payload)
         });
-
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
@@ -1070,14 +906,12 @@ async function submitAccount() {
         }
 
         await checkCustomer();
-
         if (customer) {
             updateAccountUI();
+            loadCustomerOrders(true);
         } else {
-            $("accountMessage").textContent =
-                data.message || "Login Status नहीं मिल सका।";
+            $("accountMessage").textContent = data.message || "Login Status नहीं मिल सका।";
         }
-
     } catch (error) {
         $("accountMessage").textContent = error.message;
     } finally {
@@ -1087,22 +921,17 @@ async function submitAccount() {
 
 async function checkCustomer() {
     try {
-        const response = await fetch("/api/store/customer/me", {
-            method: "GET",
-            credentials: "same-origin",
-            cache: "no-store"
+        const response = await fetch("/api/store/customer/me",{
+            method:"GET",
+            credentials:"same-origin",
+            cache:"no-store"
         });
-
         const data = await response.json();
-
         customer = data.customer || data.user || null;
-
         if (data.success === false) customer = null;
-
     } catch (error) {
         customer = null;
     }
-
     updateAccountUI();
 }
 
@@ -1113,10 +942,8 @@ function updateAccountUI() {
         button.textContent = "My Account";
         $("accountForms").style.display = "none";
         $("loggedInBox").style.display = "block";
-
         $("loggedInName").textContent =
-            "स्वागत है, " +
-            (customer.name || customer.full_name || customer.mobile || "Customer");
+            "स्वागत है, " + (customer.name || customer.full_name || customer.mobile || "Customer");
     } else {
         button.textContent = "Login";
         $("accountForms").style.display = "block";
@@ -1124,11 +951,152 @@ function updateAccountUI() {
     }
 }
 
+/* Customer Order History */
+function formatOrderDate(value) {
+    if (!value) return "तारीख उपलब्ध नहीं";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("en-IN",{
+        day:"2-digit",month:"short",year:"numeric",
+        hour:"2-digit",minute:"2-digit"
+    });
+}
+
+function statusClass(value) {
+    const status = String(value || "").toLowerCase();
+    if (["paid","success","successful","completed","received","settled"].includes(status)) return "paid";
+    if (["failed","cancelled","canceled","rejected"].includes(status)) return "failed";
+    return "pending";
+}
+
+function readableStatus(value) {
+    const text = String(value || "Pending").replace(/[_-]+/g," ");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function renderOrderItems(items) {
+    if (!Array.isArray(items) || !items.length) {
+        return '<div class="account-history-message">इस Order की Product जानकारी उपलब्ध नहीं है।</div>';
+    }
+
+    return items.map(item => {
+        const name = item.product_name || item.name || "Product";
+        const qty = Number(item.quantity || 1);
+        const amount = Number(item.total_price ?? (Number(item.unit_price || 0) * qty));
+        return `
+            <div class="account-item">
+                <span>${escapeHTML(name)} × ${qty}</span>
+                <strong>${money(amount)}</strong>
+            </div>`;
+    }).join("");
+}
+
+function renderCustomerOrders(data) {
+    const stats = data.stats || {};
+    $("accountTotalOrders").textContent = Number(stats.total_orders || 0);
+    $("accountPaidOrders").textContent = Number(stats.paid_orders || 0);
+    $("accountPendingOrders").textContent = Number(stats.pending_orders || 0);
+    $("accountFailedOrders").textContent = Number(stats.failed_orders || 0);
+    $("accountTotalPurchase").textContent = money(stats.total_purchase || 0);
+    $("accountPendingAmount").textContent = money(stats.pending_amount || 0);
+
+    const orders = Array.isArray(data.orders) ? data.orders : [];
+    const box = $("accountOrdersList");
+
+    if (!orders.length) {
+        box.innerHTML = '<div class="account-history-message">अभी आपके Account में कोई Order नहीं मिला।<br>आपके द्वारा किए गए Orders यहाँ दिखाई देंगे।</div>';
+        return;
+    }
+
+    box.innerHTML = orders.map(order => {
+        const orderNumber = order.order_number || order.id || "Order";
+        const paymentStatus = order.payment_status || "pending";
+        const orderStatus = order.order_status || "pending";
+        const amount = order.total_amount ?? order.amount ?? 0;
+        const items = order.items || order.order_items || [];
+
+        return `
+        <div class="account-order-card">
+            <div class="account-order-top">
+                <div>
+                    <div class="account-order-number">Order: ${escapeHTML(orderNumber)}</div>
+                    <span class="account-order-date">${escapeHTML(formatOrderDate(order.created_at))}</span>
+                </div>
+                <div class="account-order-amount">${money(amount)}</div>
+            </div>
+
+            <div class="account-status-row">
+                <span class="account-status ${statusClass(paymentStatus)}">
+                    Payment: ${escapeHTML(readableStatus(paymentStatus))}
+                </span>
+                <span class="account-status ${statusClass(orderStatus)}">
+                    Order: ${escapeHTML(readableStatus(orderStatus))}
+                </span>
+            </div>
+
+            <div class="account-item-list">
+                ${renderOrderItems(items)}
+            </div>
+        </div>`;
+    }).join("");
+}
+
+async function loadCustomerOrders(showLoading = false) {
+    if (!customer || orderRequestRunning) return;
+
+    orderRequestRunning = true;
+    const box = $("accountOrdersList");
+
+    if (showLoading || !box.dataset.loaded) {
+        box.innerHTML = '<div class="account-history-message">आपके Orders लोड हो रहे हैं...</div>';
+    }
+
+    $("refreshOrdersButton").disabled = true;
+    $("refreshOrdersButton").textContent = "Loading...";
+
+    try {
+        const response = await fetch("/api/store/customer/orders",{
+            method:"GET",
+            credentials:"same-origin",
+            cache:"no-store",
+            headers:{"Accept":"application/json"}
+        });
+
+        const data = await response.json();
+
+        if (response.status === 401 || response.status === 403) {
+            customer = null;
+            updateAccountUI();
+            $("accountMessage").textContent = "आपका Login Session समाप्त हो गया है। कृपया दोबारा Login करें।";
+            return;
+        }
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Orders लोड नहीं हो सके।");
+        }
+
+        renderCustomerOrders(data);
+        box.dataset.loaded = "1";
+
+    } catch (error) {
+        console.error("Customer orders error:",error);
+        box.innerHTML = `
+            <div class="account-history-message">
+                ${escapeHTML(error.message || "Orders लोड नहीं हो सके।")}
+                <br>कृपया Refresh Orders दबाकर दोबारा कोशिश करें।
+            </div>`;
+    } finally {
+        orderRequestRunning = false;
+        $("refreshOrdersButton").disabled = false;
+        $("refreshOrdersButton").textContent = "↻ Refresh Orders";
+    }
+}
+
 async function customerLogout() {
     try {
-        await fetch("/api/store/customer/logout", {
-            method: "POST",
-            credentials: "same-origin"
+        await fetch("/api/store/customer/logout",{
+            method:"POST",
+            credentials:"same-origin"
         });
     } catch (error) {
         console.error(error);
@@ -1136,65 +1104,60 @@ async function customerLogout() {
 
     customer = null;
     isRegisterMode = false;
-
     $("customerName").style.display = "none";
     $("customerEmail").style.display = "none";
     $("accountTitle").textContent = "Customer Login";
     $("accountSubmit").textContent = "Login";
     $("accountToggle").textContent = "नया Account बनाएं";
+    $("customerPassword").value = "";
+    $("accountOrdersList").innerHTML = '<div class="account-history-message">Login करने के बाद आपके Orders यहाँ दिखाई देंगे।</div>';
+    $("accountOrdersList").removeAttribute("data-loaded");
 
     updateAccountUI();
     closeAccount();
 }
 
-/* Search Box: Phone Autofill रोकने की अतिरिक्त सावधानी */
+/* Search Box */
 const searchField = $("storeSearchField");
 
 function enableSearchInput() {
     searchField.removeAttribute("readonly");
 }
+searchField.addEventListener("pointerdown",enableSearchInput);
+searchField.addEventListener("keydown",enableSearchInput);
+searchField.addEventListener("focus",enableSearchInput);
 
-searchField.addEventListener("pointerdown", enableSearchInput);
-searchField.addEventListener("keydown", enableSearchInput);
-searchField.addEventListener("focus", enableSearchInput);
-
-$("searchButton").addEventListener("click", () => {
-    applySearch(true);
-});
-
-searchField.addEventListener("input", () => {
-    applySearch(false);
-});
-
-searchField.addEventListener("keydown", event => {
+$("searchButton").addEventListener("click",() => applySearch(true));
+searchField.addEventListener("input",() => applySearch(false));
+searchField.addEventListener("keydown",event => {
     if (event.key === "Enter") {
         event.preventDefault();
         applySearch(true);
     }
 });
 
-/* बाकी Buttons */
-$("cartButton").addEventListener("click", openCart);
-$("accountButton").addEventListener("click", openAccount);
-$("closeCartButton").addEventListener("click", closeCart);
-$("closeAccountButton").addEventListener("click", closeAccount);
-$("checkoutButton").addEventListener("click", checkoutWhatsApp);
-$("payNowButton").addEventListener("click", checkoutCashfree);
-$("accountSubmit").addEventListener("click", submitAccount);
-$("accountToggle").addEventListener("click", toggleAccountMode);
-$("logoutButton").addEventListener("click", customerLogout);
+/* Buttons */
+$("cartButton").addEventListener("click",openCart);
+$("accountButton").addEventListener("click",openAccount);
+$("closeCartButton").addEventListener("click",closeCart);
+$("closeAccountButton").addEventListener("click",closeAccount);
+$("checkoutButton").addEventListener("click",checkoutWhatsApp);
+$("payNowButton").addEventListener("click",checkoutCashfree);
+$("accountSubmit").addEventListener("click",submitAccount);
+$("accountToggle").addEventListener("click",toggleAccountMode);
+$("logoutButton").addEventListener("click",customerLogout);
+$("refreshOrdersButton").addEventListener("click",() => loadCustomerOrders(true));
 
-$("overlay").addEventListener("click", closeCart);
+$("overlay").addEventListener("click",closeCart);
 
-$("detailsModal").addEventListener("click", event => {
+$("detailsModal").addEventListener("click",event => {
     if (event.target === $("detailsModal")) closeDetails();
 });
-
-$("accountModal").addEventListener("click", event => {
+$("accountModal").addEventListener("click",event => {
     if (event.target === $("accountModal")) closeAccount();
 });
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown",event => {
     if (event.key === "Escape") {
         closeDetails();
         closeAccount();
