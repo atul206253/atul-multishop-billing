@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -55,8 +56,8 @@ button{cursor:pointer}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .product-card{border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-width:0;transition:.2s}
 .product-card:hover{box-shadow:0 5px 18px #123b7217;transform:translateY(-2px)}
-.product-image{width:100%;aspect-ratio:1/1;background:#f4f6fa;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.product-image img{width:100%;height:100%;object-fit:cover;display:block}
+.product-image{height:165px;background:#f4f6fa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:contain}
 .product-placeholder{color:#8a98aa;font-size:13px}
 .product-info{padding:12px;display:flex;flex-direction:column;flex:1}
 .product-category{font-size:11px;color:var(--blue);margin-bottom:6px}
@@ -119,12 +120,12 @@ button{cursor:pointer}
 .category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .category-btn{padding:9px 7px;font-size:12px}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.product-image{aspect-ratio:1/1}.product-info{padding:9px}.product-info h3{font-size:13px}
+.product-image{height:135px}.product-info{padding:9px}.product-info h3{font-size:13px}
 .product-actions button{font-size:11px}.welcome h2{font-size:18px}
 .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
 .details-product-image{height:180px}
 }
-@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.header-actions .action-btn{padding:8px;font-size:12px}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.product-image{height:115px}.header-actions .action-btn{padding:8px;font-size:12px}}
 </style>
 </head>
 
@@ -402,6 +403,11 @@ async function loadCatalog() {
             throw new Error(data.message || "Catalog load failed");
         }
 
+        /*
+          जरूरी:
+          यहाँ Frontend पर status के आधार पर Product नहीं हटाए जा रहे।
+          Public catalog API जो Products भेजेगी, वे सभी उपलब्ध रहेंगे।
+        */
         allProducts = getCatalogArray(data, "products");
         allBanners = getCatalogArray(data, "banners");
 
@@ -867,6 +873,194 @@ function toggleAccountMode() {
 
     $("accountMessage").textContent = "";
 }
+
+async function submitAccount() {
+    const mobile = $("customerMobile").value.trim();
+    const password = $("customerPassword").value;
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        $("accountMessage").textContent =
+            "कृपया सही 10 अंकों का Mobile Number डालें।";
+        return;
+    }
+
+    if (password.length < 6) {
+        $("accountMessage").textContent =
+            "Password कम से कम 6 अक्षर का होना चाहिए।";
+        return;
+    }
+
+    const payload = { mobile, password };
+    let endpoint = "/api/store/customer/login";
+
+    if (isRegisterMode) {
+        const name = $("customerName").value.trim();
+        const email = $("customerEmail").value.trim();
+
+        if (!name) {
+            $("accountMessage").textContent = "कृपया अपना नाम डालें।";
+            return;
+        }
+
+        payload.name = name;
+        payload.email = email;
+        endpoint = "/api/store/customer/register";
+    }
+
+    $("accountSubmit").disabled = true;
+    $("accountMessage").textContent = "कृपया प्रतीक्षा करें...";
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Request पूरी नहीं हुई।");
+        }
+
+        await checkCustomer();
+
+        if (customer) {
+            updateAccountUI();
+        } else {
+            $("accountMessage").textContent =
+                data.message || "Login Status नहीं मिल सका।";
+        }
+
+    } catch (error) {
+        $("accountMessage").textContent = error.message;
+    } finally {
+        $("accountSubmit").disabled = false;
+    }
+}
+
+async function checkCustomer() {
+    try {
+        const response = await fetch("/api/store/customer/me", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        customer = data.customer || data.user || null;
+
+        if (data.success === false) customer = null;
+
+    } catch (error) {
+        customer = null;
+    }
+
+    updateAccountUI();
+}
+
+function updateAccountUI() {
+    const button = $("accountButton");
+
+    if (customer) {
+        button.textContent = "My Account";
+        $("accountForms").style.display = "none";
+        $("loggedInBox").style.display = "block";
+
+        $("loggedInName").textContent =
+            "स्वागत है, " +
+            (customer.name || customer.full_name || customer.mobile || "Customer");
+    } else {
+        button.textContent = "Login";
+        $("accountForms").style.display = "block";
+        $("loggedInBox").style.display = "none";
+    }
+}
+
+async function customerLogout() {
+    try {
+        await fetch("/api/store/customer/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } catch (error) {
+        console.error(error);
+    }
+
+    customer = null;
+    isRegisterMode = false;
+
+    $("customerName").style.display = "none";
+    $("customerEmail").style.display = "none";
+    $("accountTitle").textContent = "Customer Login";
+    $("accountSubmit").textContent = "Login";
+    $("accountToggle").textContent = "नया Account बनाएं";
+
+    updateAccountUI();
+    closeAccount();
+}
+
+/* Search Box: Phone Autofill रोकने की अतिरिक्त सावधानी */
+const searchField = $("storeSearchField");
+
+function enableSearchInput() {
+    searchField.removeAttribute("readonly");
+}
+
+searchField.addEventListener("pointerdown", enableSearchInput);
+searchField.addEventListener("keydown", enableSearchInput);
+searchField.addEventListener("focus", enableSearchInput);
+
+$("searchButton").addEventListener("click", () => {
+    applySearch(true);
+});
+
+searchField.addEventListener("input", () => {
+    applySearch(false);
+});
+
+searchField.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        applySearch(true);
+    }
+});
+
+/* बाकी Buttons */
+$("cartButton").addEventListener("click", openCart);
+$("accountButton").addEventListener("click", openAccount);
+$("closeCartButton").addEventListener("click", closeCart);
+$("closeAccountButton").addEventListener("click", closeAccount);
+$("checkoutButton").addEventListener("click", checkoutWhatsApp);
+$("accountSubmit").addEventListener("click", submitAccount);
+$("accountToggle").addEventListener("click", toggleAccountMode);
+$("logoutButton").addEventListener("click", customerLogout);
+
+$("overlay").addEventListener("click", closeCart);
+
+$("detailsModal").addEventListener("click", event => {
+    if (event.target === $("detailsModal")) closeDetails();
+});
+
+$("accountModal").addEventListener("click", event => {
+    if (event.target === $("accountModal")) closeAccount();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeDetails();
+        closeAccount();
+        closeCart();
+    }
+});
+
+$("currentYear").textContent = new Date().getFullYear();
+
+updateCartCount();
+loadCatalog();
+checkCustomer();
 </script>
 </body>
 </html>
