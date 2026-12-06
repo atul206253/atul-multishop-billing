@@ -146,6 +146,7 @@ export async function onRequestGet({ request, env }) {
     if (orderIds.length) {
       const placeholders = orderIds.map(() => "?").join(",");
 
+      // Order Items के साथ Download URL भी प्राप्त करें
       const itemsResult = await env.DB.prepare(`
         SELECT
           id,
@@ -154,7 +155,8 @@ export async function onRequestGet({ request, env }) {
           product_type,
           quantity,
           unit_price,
-          total_price
+          total_price,
+          download_url
         FROM store_order_items
         WHERE order_id IN (${placeholders})
         ORDER BY rowid ASC
@@ -162,6 +164,7 @@ export async function onRequestGet({ request, env }) {
 
       items = itemsResult.results || [];
 
+      // Payment History
       const paymentsResult = await env.DB.prepare(`
         SELECT
           id,
