@@ -302,12 +302,6 @@ button{cursor:pointer}
  margin:0 0 7px;
  line-height:1.4;
 }
-.product-desc{
- color:var(--muted);
- font-size:12px;
- line-height:1.5;
- margin:0 0 10px;
-}
 .price-row{
  display:flex;
  gap:8px;
@@ -338,8 +332,14 @@ button{cursor:pointer}
  font-size:12px;
  font-weight:bold;
 }
-.add-btn{background:#eaf2ff;color:var(--blue)}
-.buy-btn{background:var(--blue);color:#fff}
+.details-btn{
+ background:#eaf2ff;
+ color:var(--blue);
+}
+.buy-btn{
+ background:var(--blue);
+ color:#fff;
+}
 .empty{
  padding:35px 12px;
  text-align:center;
@@ -527,8 +527,59 @@ button{cursor:pointer}
  color:var(--green);
  margin-right:5px;
 }
-.mobile-category{
- display:none;
+
+/* Product Details Modal */
+.details-modal-box{
+ width:min(650px,100%);
+}
+.details-product-image{
+ width:100%;
+ height:230px;
+ background:#f4f6fa;
+ border-radius:8px;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:16px;
+}
+.details-product-image img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+.details-category{
+ color:var(--blue);
+ font-size:12px;
+ margin-bottom:7px;
+}
+.details-description{
+ color:#526174;
+ font-size:14px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.details-price{
+ font-size:21px;
+ font-weight:bold;
+ color:var(--green);
+ margin:12px 0;
+}
+.details-old-price{
+ font-size:14px;
+ color:#929cac;
+ text-decoration:line-through;
+ margin-left:8px;
+}
+.details-buy-btn{
+ width:100%;
+ padding:13px;
+ background:var(--blue);
+ color:#fff;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
 }
 @media(max-width:1050px){
  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -561,6 +612,7 @@ button{cursor:pointer}
  .product-actions button{font-size:11px}
  .welcome h2{font-size:18px}
  .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .details-product-image{height:180px}
 }
 @media(max-width:390px){
  .product-grid{grid-template-columns:1fr 1fr}
@@ -605,7 +657,6 @@ button{cursor:pointer}
  <a href="/help">Help</a>
 </nav>
 
-<!-- Main image-only banner slider -->
 <section class="hero">
  <div class="hero-slider" id="heroSlider">
   <div class="hero-empty">Loading banners...</div>
@@ -684,7 +735,6 @@ button{cursor:pointer}
  </div>
 </footer>
 
-<!-- Cart drawer -->
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 
 <aside class="drawer" id="cartDrawer">
@@ -705,7 +755,7 @@ button{cursor:pointer}
  </div>
 </aside>
 
-<!-- Customer account modal -->
+<!-- Customer Account Modal -->
 <div class="modal" id="accountModal">
  <div class="modal-box">
   <button class="close-modal" onclick="closeAccount()">✕ Close</button>
@@ -728,6 +778,24 @@ button{cursor:pointer}
  </div>
 </div>
 
+<!-- Product Details Modal -->
+<div class="modal" id="detailsModal">
+ <div class="modal-box details-modal-box">
+  <button class="close-modal" onclick="closeDetails()">✕ Close</button>
+
+  <div class="details-product-image" id="detailsImageBox">
+   <span class="product-placeholder">Product Image</span>
+  </div>
+
+  <div class="details-category" id="detailsCategory"></div>
+  <h2 id="detailsName"></h2>
+  <div class="details-price" id="detailsPrice"></div>
+  <div class="details-description" id="detailsDescription"></div>
+
+  <button class="details-buy-btn" id="detailsBuyButton">Buy Now</button>
+ </div>
+</div>
+
 <script>
 const API_BASE = "";
 const WHATSAPP_NUMBER = "917248855446";
@@ -741,6 +809,7 @@ let customer = null;
 let isRegisterMode = false;
 let heroIndex = 0;
 let heroTimer = null;
+let selectedDetailsProduct = null;
 
 const $ = id => document.getElementById(id);
 
@@ -913,7 +982,6 @@ function renderProducts(){
     <div class="product-info">
      <div class="product-category">${escapeHTML(product.category || "Other")}</div>
      <h3>${escapeHTML(product.name || "Product")}</h3>
-     <p class="product-desc">${escapeHTML(product.description || "")}</p>
 
      <div class="price-row">
       <span class="price">${money(price)}</span>
@@ -921,7 +989,7 @@ function renderProducts(){
      </div>
 
      <div class="product-actions">
-      <button class="add-btn" onclick="addToCart(${index})">Add to Cart</button>
+      <button class="details-btn" onclick="showProductDetails(${index})">Show Details</button>
       <button class="buy-btn" onclick="buyNow(${index})">Buy Now</button>
      </div>
     </div>
@@ -986,41 +1054,46 @@ function showHero(index){
  );
 }
 
-function saveCart(){
- localStorage.setItem("atul_store_cart",JSON.stringify(cart));
- updateCartCount();
-}
-
-function updateCartCount(){
- $("cartCount").textContent =
-  cart.reduce((sum,item)=>sum+Number(item.qty || 0),0);
-}
-
-function addToCart(index){
+/* Show full product details in a separate popup */
+function showProductDetails(index){
  const product = getFilteredProducts()[index];
  if(!product) return;
 
- const id = String(product.id ?? product.product_id ?? product.name);
+ selectedDetailsProduct = product;
 
- const existing = cart.find(item=>item.id===id);
+ const image = safeImage(product.image_url);
 
- if(existing){
-  existing.qty += 1;
- }else{
-  cart.push({
-   id,
-   name:product.name || "Product",
-   price:Number(product.price || 0),
-   qty:1
-  });
- }
+ $("detailsImageBox").innerHTML = image
+  ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || "Product")}">`
+  : '<span class="product-placeholder">No Image Available</span>';
 
- saveCart();
- alert("Product Cart में जोड़ दिया गया है।");
+ $("detailsCategory").textContent = product.category || "Other";
+ $("detailsName").textContent = product.name || "Product";
+
+ const price = Number(product.price || 0);
+ const oldPrice = Number(product.old_price || 0);
+
+ $("detailsPrice").innerHTML =
+  `${money(price)} ${oldPrice>price ? `<span class="details-old-price">${money(oldPrice)}</span>` : ""}`;
+
+ $("detailsDescription").textContent =
+  product.description || "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
+
+ $("detailsBuyButton").onclick = function(){
+  closeDetails();
+  buySelectedProduct(product);
+ };
+
+ $("detailsModal").classList.add("show");
 }
 
-function buyNow(index){
- const product = getFilteredProducts()[index];
+function closeDetails(){
+ $("detailsModal").classList.remove("show");
+ selectedDetailsProduct = null;
+}
+
+/* Buy Now: add only this product to cart and open cart */
+function buySelectedProduct(product){
  if(!product) return;
 
  const id = String(product.id ?? product.product_id ?? product.name);
@@ -1034,6 +1107,21 @@ function buyNow(index){
 
  saveCart();
  openCart();
+}
+
+function saveCart(){
+ localStorage.setItem("atul_store_cart",JSON.stringify(cart));
+ updateCartCount();
+}
+
+function updateCartCount(){
+ $("cartCount").textContent =
+  cart.reduce((sum,item)=>sum+Number(item.qty || 0),0);
+}
+
+function buyNow(index){
+ const product = getFilteredProducts()[index];
+ buySelectedProduct(product);
 }
 
 function openCart(){
