@@ -22,7 +22,8 @@ button{cursor:pointer}
 .brand h1{margin:0;font-size:19px;color:var(--navy)}
 .brand small{display:block;margin-top:4px;color:var(--muted);font-size:11px}
 .searchbox{flex:1;min-width:220px;max-width:600px;display:flex}
-.searchbox input{width:100%;border:1px solid var(--border);border-radius:7px 0 0 7px;padding:12px;outline:none;background:#fff}
+.searchbox input{width:100%;min-width:0;border:1px solid var(--border);border-radius:7px 0 0 7px;padding:12px;outline:none;background:#fff}
+.searchbox input:focus{border-color:var(--blue)}
 .searchbox button{border:0;background:var(--blue);color:white;padding:0 20px;border-radius:0 7px 7px 0}
 .header-actions{display:flex;gap:9px;align-items:center}
 .action-btn{border:1px solid var(--border);background:#fff;border-radius:7px;padding:10px 13px;color:var(--navy);font-weight:bold}
@@ -68,7 +69,7 @@ button{cursor:pointer}
 .product-actions button{flex:1;border:0;border-radius:6px;padding:9px 5px;font-size:12px;font-weight:bold}
 .details-btn{background:#eaf2ff;color:var(--blue)}
 .buy-btn{background:var(--blue);color:#fff}
-.empty{padding:35px 12px;text-align:center;color:var(--muted);grid-column:1/-1}
+.empty{padding:35px 12px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.7}
 .loading{padding:30px;text-align:center;color:var(--muted)}
 .footer{background:#102d53;color:#fff;margin-top:35px;padding:35px 4% 15px}
 .footer-grid{max-width:1450px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
@@ -127,8 +128,8 @@ button{cursor:pointer}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.product-image{height:115px}.header-actions .action-btn{padding:8px;font-size:12px}}
 </style>
 </head>
-<body>
 
+<body>
 <div class="topbar">
 <span>Atul Jan Seva Kendra Online Store</span>
 <span>सभी प्रकार की डिजिटल सेवाएं और उपयोगी प्रोडक्ट</span>
@@ -141,63 +142,123 @@ button{cursor:pointer}
 </a>
 
 <div class="searchbox">
-<input id="storeSearchField" type="search" name="catalog_search_text" placeholder="Product या Service खोजें..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other">
+<input
+ id="storeSearchField"
+ type="text"
+ placeholder="Product या Service खोजें..."
+ autocomplete="new-password"
+ autocorrect="off"
+ autocapitalize="off"
+ spellcheck="false"
+ inputmode="search"
+ aria-label="Search Products"
+ data-lpignore="true"
+ data-1p-ignore="true"
+ data-bwignore="true"
+ readonly
+>
 <button type="button" id="searchButton">Search</button>
 </div>
 
 <div class="header-actions">
-<button type="button" class="action-btn" onclick="openCart()">🛒 Cart <span id="cartCount">0</span></button>
-<button type="button" class="action-btn" id="accountButton" onclick="openAccount()">Login</button>
+<button type="button" class="action-btn" id="cartButton">🛒 Cart <span id="cartCount">0</span></button>
+<button type="button" class="action-btn" id="accountButton">Login</button>
 </div>
 </header>
 
 <nav class="mainnav">
-<a href="/online-store">Home</a><a href="#products">All Products</a><a href="/about">About Us</a><a href="/contact">Contact</a><a href="/help">Help</a>
+<a href="/online-store">Home</a>
+<a href="#products">All Products</a>
+<a href="/about">About Us</a>
+<a href="/contact">Contact</a>
+<a href="/help">Help</a>
 </nav>
 
-<section class="hero"><div class="hero-slider" id="heroSlider"><div class="hero-empty">Loading banners...</div></div></section>
+<section class="hero">
+<div class="hero-slider" id="heroSlider">
+<div class="hero-empty">Loading banners...</div>
+</div>
+</section>
 
 <div class="page-wrap">
 <aside class="sidebar">
 <h3>📂 All Categories</h3>
-<div class="category-list" id="categoryList"><button type="button" class="category-btn active">सभी Categories</button></div>
+<div class="category-list" id="categoryList">
+<button type="button" class="category-btn active">सभी Categories</button>
+</div>
 </aside>
+
 <main class="content">
 <section class="welcome">
 <h2>Welcome to Atul Jan Seva Kendra Online Store</h2>
 <p>यहाँ आपको Digital Products, Online Services, Templates, Educational Material और अन्य उपयोगी डिजिटल सुविधाएँ मिलेंगी। अपना पसंदीदा Product चुनें और Order करें।</p>
 </section>
+
 <section class="section" id="products">
-<div class="section-head"><h2 id="productHeading">All Products</h2><small id="productCount">Products लोड हो रहे हैं...</small></div>
-<div class="product-grid" id="productGrid"><div class="loading">Products लोड हो रहे हैं...</div></div>
+<div class="section-head">
+<h2 id="productHeading">All Products</h2>
+<small id="productCount">Products लोड हो रहे हैं...</small>
+</div>
+<div class="product-grid" id="productGrid">
+<div class="loading">Products लोड हो रहे हैं...</div>
+</div>
 </section>
 </main>
 </div>
 
 <footer class="footer">
 <div class="footer-grid">
-<div><h3>Atul Jan Seva Kendra</h3><p>Atul Jan Seva Kendra Online Store पर आपका स्वागत है। हमारा उद्देश्य डिजिटल प्रोडक्ट और ऑनलाइन सेवाओं को सरल तरीके से उपलब्ध कराना है।</p><p><b>Address:</b> Akbarpur, Basrehar, Etawah, Uttar Pradesh, India</p><p><b>Mobile:</b> 7248855446</p></div>
-<div><h3>Quick Links</h3><a href="/online-store">Home</a><a href="/about">About Us</a><a href="/contact">Contact Us</a><a href="/faq">FAQ</a><a href="/help">Help & Support</a></div>
-<div><h3>Information & Policies</h3><a href="/terms">Terms & Conditions</a><a href="/privacy-policy">Privacy Policy</a><a href="/refund-policy">Refund Policy</a><a href="/shipping-policy">Shipping Policy</a><a href="/disclaimer">Disclaimer</a></div>
-<div><h3>Customer Support</h3><a href="https://wa.me/917248855446" target="_blank" rel="noopener">WhatsApp Support</a><a href="tel:7248855446">Call Us</a><a href="/contact">Contact Form</a><p>Digital Delivery Only</p></div>
+<div>
+<h3>Atul Jan Seva Kendra</h3>
+<p>Atul Jan Seva Kendra Online Store पर आपका स्वागत है। हमारा उद्देश्य डिजिटल प्रोडक्ट और ऑनलाइन सेवाओं को सरल तरीके से उपलब्ध कराना है।</p>
+<p><b>Address:</b> Akbarpur, Basrehar, Etawah, Uttar Pradesh, India</p>
+<p><b>Mobile:</b> 7248855446</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<a href="/online-store">Home</a>
+<a href="/about">About Us</a>
+<a href="/contact">Contact Us</a>
+<a href="/faq">FAQ</a>
+<a href="/help">Help & Support</a>
+</div>
+<div>
+<h3>Information & Policies</h3>
+<a href="/terms">Terms & Conditions</a>
+<a href="/privacy-policy">Privacy Policy</a>
+<a href="/refund-policy">Refund Policy</a>
+<a href="/shipping-policy">Shipping Policy</a>
+<a href="/disclaimer">Disclaimer</a>
+</div>
+<div>
+<h3>Customer Support</h3>
+<a href="https://wa.me/917248855446" target="_blank" rel="noopener">WhatsApp Support</a>
+<a href="tel:7248855446">Call Us</a>
+<a href="/contact">Contact Form</a>
+<p>Digital Delivery Only</p>
+</div>
 </div>
 <div class="footer-bottom">© <span id="currentYear"></span> Atul Jan Seva Kendra. All Rights Reserved.</div>
 </footer>
 
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="overlay" id="overlay"></div>
+
 <aside class="drawer" id="cartDrawer">
-<div class="drawer-head"><h3>🛒 Your Shopping Cart</h3><button type="button" class="close-btn" onclick="closeCart()">×</button></div>
+<div class="drawer-head">
+<h3>🛒 Your Shopping Cart</h3>
+<button type="button" class="close-btn" id="closeCartButton">×</button>
+</div>
 <div class="drawer-body">
 <div id="cartItems"></div>
 <div class="cart-total"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
-<button type="button" class="checkout-btn" onclick="checkoutWhatsApp()">Order on WhatsApp</button>
+<button type="button" class="checkout-btn" id="checkoutButton">Order on WhatsApp</button>
 <p style="font-size:12px;color:#68778a;line-height:1.5">Order भेजने के बाद हमारी टीम आपसे संपर्क करेगी। Online payment और automatic order confirmation तभी उपलब्ध होंगे जब payment integration सक्रिय होगा।</p>
 </div>
 </aside>
 
 <div class="modal" id="accountModal">
 <div class="modal-box">
-<button type="button" class="close-modal" onclick="closeAccount()">✕ Close</button>
+<button type="button" class="close-modal" id="closeAccountButton">✕ Close</button>
 <h2 id="accountTitle">Customer Login</h2>
 <div id="accountForms">
 <input id="customerName" type="text" placeholder="पूरा नाम" style="display:none" autocomplete="name">
@@ -205,17 +266,22 @@ button{cursor:pointer}
 <input id="customerEmail" type="email" placeholder="Email (Optional)" style="display:none" autocomplete="email">
 <input id="customerPassword" type="password" placeholder="Password" autocomplete="current-password">
 <div class="modal-message" id="accountMessage"></div>
-<button type="button" onclick="submitAccount()" id="accountSubmit">Login</button>
-<button type="button" class="secondary" onclick="toggleAccountMode()" id="accountToggle">नया Account बनाएं</button>
+<button type="button" id="accountSubmit">Login</button>
+<button type="button" class="secondary" id="accountToggle">नया Account बनाएं</button>
 </div>
-<div id="loggedInBox" style="display:none"><p id="loggedInName"></p><button type="button" onclick="customerLogout()">Logout</button></div>
+<div id="loggedInBox" style="display:none">
+<p id="loggedInName"></p>
+<button type="button" id="logoutButton">Logout</button>
+</div>
 </div>
 </div>
 
 <div class="modal" id="detailsModal">
 <div class="modal-box details-modal-box">
-<button type="button" class="close-modal" onclick="closeDetails()">✕ Close</button>
-<div class="details-product-image" id="detailsImageBox"><span class="product-placeholder">Product Image</span></div>
+<button type="button" class="close-modal" id="closeDetailsButton">✕ Close</button>
+<div class="details-product-image" id="detailsImageBox">
+<span class="product-placeholder">Product Image</span>
+</div>
 <div class="details-category" id="detailsCategory"></div>
 <h2 id="detailsName"></h2>
 <div class="details-price" id="detailsPrice"></div>
@@ -225,252 +291,773 @@ button{cursor:pointer}
 </div>
 
 <script>
-const WHATSAPP_NUMBER="917248855446";
-let allProducts=[],allBanners=[],visibleProducts=[];
-let activeCategory="all",searchTerm="",cart=[];
-try{const saved=JSON.parse(localStorage.getItem("atul_store_cart")||"[]");cart=Array.isArray(saved)?saved:[]}catch(e){cart=[]}
-let customer=null,isRegisterMode=false,heroIndex=0,heroTimer=null;
-const $=id=>document.getElementById(id);
+"use strict";
 
-function money(value){return "₹"+Number(value||0).toLocaleString("en-IN")}
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function safeImage(url){
-const value=String(url||"").trim();if(!value)return "";
-try{const u=new URL(value,location.origin);return ["https:","http:"].includes(u.protocol)?u.href:""}catch(e){return ""}
+const WHATSAPP_NUMBER = "917248855446";
+
+let allProducts = [];
+let allBanners = [];
+let visibleProducts = [];
+let activeCategory = "all";
+let searchTerm = "";
+let cart = [];
+
+let customer = null;
+let isRegisterMode = false;
+let heroIndex = 0;
+let heroTimer = null;
+let selectedDetailsProduct = null;
+
+const $ = id => document.getElementById(id);
+
+try {
+    const saved = JSON.parse(localStorage.getItem("atul_store_cart") || "[]");
+    cart = Array.isArray(saved) ? saved : [];
+} catch (error) {
+    cart = [];
 }
 
-/* Search normalization: case, spaces and Hindi/English text */
-function normalizeSearch(value){
-return String(value??"").normalize("NFKC").toLocaleLowerCase("en-IN").replace(/\s+/g," ").trim();
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN");
 }
 
-function productSearchText(product){
-return normalizeSearch([
-product.name,product.category,product.description,
-product.product_type,product.short_description,
-product.full_description,product.title,product.tags
-].filter(Boolean).join(" "));
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
 }
 
-async function loadCatalog(){
-try{
-const response=await fetch("/api/store/catalog",{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
-const data=await response.json();
-if(!response.ok||data.success===false)throw new Error(data.message||"Catalog load failed");
+function safeImage(url) {
+    const value = String(url || "").trim();
+    if (!value) return "";
 
-allProducts=Array.isArray(data.products)?data.products:[];
-allBanners=Array.isArray(data.banners)?data.banners:[];
+    try {
+        const parsed = new URL(value, location.origin);
+        return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : "";
+    } catch (error) {
+        return "";
+    }
+}
 
-allProducts=allProducts.filter(p=>{
-const status=normalizeSearch(p.status||"active");
-return !status||status==="active"||status==="published";
+function normalizeSearch(value) {
+    return String(value ?? "")
+        .normalize("NFKC")
+        .toLocaleLowerCase("en-IN")
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+/* Product के अंदर मौजूद सभी text fields को Search में शामिल करें */
+function collectProductText(value, output = [], depth = 0) {
+    if (value === null || value === undefined || depth > 4) return output;
+
+    if (typeof value === "string" || typeof value === "number") {
+        output.push(String(value));
+        return output;
+    }
+
+    if (Array.isArray(value)) {
+        value.forEach(item => collectProductText(item, output, depth + 1));
+        return output;
+    }
+
+    if (typeof value === "object") {
+        Object.values(value).forEach(item => {
+            collectProductText(item, output, depth + 1);
+        });
+    }
+
+    return output;
+}
+
+function productSearchText(product) {
+    return normalizeSearch(collectProductText(product).join(" "));
+}
+
+function getCatalogArray(data, key) {
+    if (Array.isArray(data?.[key])) return data[key];
+    if (Array.isArray(data?.data?.[key])) return data.data[key];
+    if (Array.isArray(data?.catalog?.[key])) return data.catalog[key];
+    return [];
+}
+
+async function loadCatalog() {
+    $("productGrid").innerHTML = '<div class="loading">Products लोड हो रहे हैं...</div>';
+
+    try {
+        const response = await fetch("/api/store/catalog", {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Catalog load failed");
+        }
+
+        /*
+          जरूरी:
+          यहाँ Frontend पर status के आधार पर Product नहीं हटाए जा रहे।
+          Public catalog API जो Products भेजेगी, वे सभी उपलब्ध रहेंगे।
+        */
+        allProducts = getCatalogArray(data, "products");
+        allBanners = getCatalogArray(data, "banners");
+
+        renderCategories();
+        renderHeroSlider();
+        renderProducts();
+
+    } catch (error) {
+        console.error("Catalog error:", error);
+        $("productGrid").innerHTML =
+            '<div class="empty">Products लोड नहीं हो सके। कृपया कुछ देर बाद फिर कोशिश करें।</div>';
+        $("productCount").textContent = "Loading Error";
+        $("heroSlider").innerHTML =
+            '<div class="hero-empty">Banner उपलब्ध नहीं है</div>';
+    }
+}
+
+function renderCategories() {
+    const categories = [
+        ...new Set(
+            allProducts
+                .map(product => String(product.category || "Other").trim())
+                .filter(Boolean)
+        )
+    ];
+
+    const list = $("categoryList");
+    list.innerHTML = "";
+
+    const allButton = document.createElement("button");
+    allButton.type = "button";
+    allButton.className = "category-btn" + (activeCategory === "all" ? " active" : "");
+    allButton.textContent = "सभी Categories";
+    allButton.addEventListener("click", () => selectCategory("all"));
+    list.appendChild(allButton);
+
+    categories.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+
+        button.className = "category-btn" +
+            (normalizeSearch(activeCategory) === normalizeSearch(category) ? " active" : "");
+
+        button.textContent = category;
+        button.addEventListener("click", () => selectCategory(category));
+        list.appendChild(button);
+    });
+}
+
+function selectCategory(category) {
+    activeCategory = category;
+    searchTerm = "";
+    $("storeSearchField").value = "";
+
+    renderCategories();
+
+    $("productHeading").textContent =
+        category === "all" ? "All Products" : category;
+
+    renderProducts();
+}
+
+/* Search सभी Categories में होगा */
+function getFilteredProducts() {
+    const query = normalizeSearch(searchTerm);
+
+    return allProducts.filter(product => {
+        if (query) {
+            const searchableText = productSearchText(product);
+
+            /* पूरे वाक्य या सभी अलग-अलग शब्दों से मिलान */
+            if (searchableText.includes(query)) return true;
+
+            const words = query.split(" ").filter(Boolean);
+            return words.length > 0 &&
+                words.every(word => searchableText.includes(word));
+        }
+
+        if (activeCategory === "all") return true;
+
+        return normalizeSearch(product.category || "Other") ===
+            normalizeSearch(activeCategory);
+    });
+}
+
+function renderProducts() {
+    visibleProducts = getFilteredProducts();
+
+    const grid = $("productGrid");
+    const count = visibleProducts.length;
+
+    if (searchTerm.trim()) {
+        $("productCount").textContent = count + " Products मिले";
+    } else {
+        $("productCount").textContent = count + " Products";
+    }
+
+    if (!count) {
+        const message = searchTerm.trim()
+            ? `“${escapeHTML(searchTerm)}” के लिए कोई Product नहीं मिला। सभी Categories में खोजा गया है।`
+            : "इस Category में अभी कोई Product उपलब्ध नहीं है।";
+
+        grid.innerHTML = `<div class="empty">${message}</div>`;
+        return;
+    }
+
+    grid.innerHTML = visibleProducts.map((product, index) => {
+        const image = safeImage(product.image_url || product.image || product.product_image);
+        const price = Number(product.price || 0);
+        const oldPrice = Number(product.old_price || 0);
+
+        return `
+        <article class="product-card">
+            <div class="product-image">
+                ${image
+                    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || "Product")}" loading="lazy">`
+                    : '<span class="product-placeholder">No Image</span>'}
+            </div>
+
+            <div class="product-info">
+                <div class="product-category">${escapeHTML(product.category || "Other")}</div>
+                <h3>${escapeHTML(product.name || product.title || "Product")}</h3>
+
+                <div class="price-row">
+                    <span class="price">${money(price)}</span>
+                    ${oldPrice > price ? `<span class="old-price">${money(oldPrice)}</span>` : ""}
+                </div>
+
+                <div class="product-actions">
+                    <button type="button" class="details-btn" data-action="details" data-index="${index}">
+                        Show Details
+                    </button>
+                    <button type="button" class="buy-btn" data-action="buy" data-index="${index}">
+                        Buy Now
+                    </button>
+                </div>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+/*
+  Product buttons का click अलग handle किया गया है।
+  Show Details दबाने पर Search या Product List दोबारा render नहीं होती।
+*/
+$("productGrid").addEventListener("click", function(event) {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    const index = Number(button.dataset.index);
+    const product = visibleProducts[index];
+
+    if (!product) {
+        alert("Product की जानकारी नहीं मिल सकी। कृपया पेज Refresh करें।");
+        return;
+    }
+
+    if (button.dataset.action === "details") {
+        showProductDetails(product);
+    }
+
+    if (button.dataset.action === "buy") {
+        buySelectedProduct(product);
+    }
 });
-allBanners=allBanners.filter(b=>{
-const status=normalizeSearch(b.status||"active");
-return !status||status==="active"||status==="published";
+
+function applySearch(shouldScroll = false) {
+    searchTerm = $("storeSearchField").value.trim();
+    activeCategory = "all";
+
+    renderCategories();
+
+    $("productHeading").textContent = searchTerm
+        ? "Search Results: " + searchTerm
+        : "All Products";
+
+    renderProducts();
+
+    if (shouldScroll) {
+        $("products").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+}
+
+function renderHeroSlider() {
+    const slider = $("heroSlider");
+
+    const images = allBanners
+        .map(banner => safeImage(
+            banner.image_url || banner.image || banner.banner_image
+        ))
+        .filter(Boolean);
+
+    if (!images.length) {
+        slider.innerHTML =
+            '<div class="hero-empty">Atul Jan Seva Kendra Online Store</div>';
+        return;
+    }
+
+    slider.innerHTML = images.map((image, index) => `
+        <img src="${escapeHTML(image)}"
+             class="${index === 0 ? "active" : ""}"
+             alt="Store Banner ${index + 1}">
+    `).join("") +
+    (images.length > 1 ? `
+        <div class="slider-dots">
+            ${images.map((image, index) => `
+                <button type="button"
+                        class="slider-dot ${index === 0 ? "active" : ""}"
+                        data-slide="${index}"
+                        aria-label="Banner ${index + 1}">
+                </button>
+            `).join("")}
+        </div>
+    ` : "");
+
+    slider.querySelectorAll("[data-slide]").forEach(button => {
+        button.addEventListener("click", () => {
+            showHero(Number(button.dataset.slide));
+        });
+    });
+
+    heroIndex = 0;
+    clearInterval(heroTimer);
+
+    if (images.length > 1) {
+        heroTimer = setInterval(() => {
+            showHero((heroIndex + 1) % images.length);
+        }, 4500);
+    }
+}
+
+function showHero(index) {
+    const images = $("heroSlider").querySelectorAll("img");
+    const dots = $("heroSlider").querySelectorAll(".slider-dot");
+
+    if (!images.length) return;
+
+    heroIndex = index;
+
+    images.forEach((image, i) => {
+        image.classList.toggle("active", i === index);
+    });
+
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === index);
+    });
+}
+
+/* Product Details केवल Modal में दिखेंगे */
+function showProductDetails(product) {
+    selectedDetailsProduct = product;
+
+    const image = safeImage(
+        product.image_url || product.image || product.product_image
+    );
+
+    $("detailsImageBox").innerHTML = image
+        ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || product.title || "Product")}">`
+        : '<span class="product-placeholder">No Image Available</span>';
+
+    $("detailsCategory").textContent = product.category || "Other";
+    $("detailsName").textContent = product.name || product.title || "Product";
+
+    const price = Number(product.price || 0);
+    const oldPrice = Number(product.old_price || 0);
+
+    $("detailsPrice").innerHTML =
+        `${money(price)} ${oldPrice > price
+            ? `<span class="details-old-price">${money(oldPrice)}</span>`
+            : ""}`;
+
+    const description =
+        product.full_description ||
+        product.description ||
+        product.short_description ||
+        product.details ||
+        product.long_description ||
+        "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
+
+    $("detailsDescription").textContent = description;
+
+    $("detailsModal").classList.add("show");
+}
+
+function closeDetails() {
+    $("detailsModal").classList.remove("show");
+    selectedDetailsProduct = null;
+}
+
+$("detailsBuyButton").addEventListener("click", function() {
+    if (!selectedDetailsProduct) return;
+
+    const product = selectedDetailsProduct;
+    closeDetails();
+    buySelectedProduct(product);
 });
 
-renderCategories();renderHeroSlider();renderProducts();
-}catch(error){
-console.error("Catalog error:",error);
-$("productGrid").innerHTML='<div class="empty">Products लोड नहीं हो सके। कृपया कुछ देर बाद फिर कोशिश करें।</div>';
-$("productCount").textContent="Loading Error";
-$("heroSlider").innerHTML='<div class="hero-empty">Banner उपलब्ध नहीं है</div>';
-}
+$("closeDetailsButton").addEventListener("click", closeDetails);
+
+function buySelectedProduct(product) {
+    if (!product) return;
+
+    cart = [{
+        id: String(product.id ?? product.product_id ?? product.name ?? Date.now()),
+        name: product.name || product.title || "Product",
+        price: Number(product.price || 0),
+        qty: 1
+    }];
+
+    saveCart();
+    openCart();
 }
 
-function renderCategories(){
-const categories=[...new Set(allProducts.map(p=>String(p.category||"Other").trim()).filter(Boolean))];
-const list=$("categoryList");list.innerHTML="";
-const allButton=document.createElement("button");
-allButton.type="button";allButton.className="category-btn"+(activeCategory==="all"?" active":"");
-allButton.textContent="सभी Categories";allButton.addEventListener("click",()=>selectCategory("all"));list.appendChild(allButton);
-categories.forEach(category=>{
-const button=document.createElement("button");button.type="button";
-button.className="category-btn"+(activeCategory===category?" active":"");
-button.textContent=category;button.addEventListener("click",()=>selectCategory(category));list.appendChild(button);
+function saveCart() {
+    try {
+        localStorage.setItem("atul_store_cart", JSON.stringify(cart));
+    } catch (error) {
+        console.error(error);
+    }
+
+    updateCartCount();
+}
+
+function updateCartCount() {
+    $("cartCount").textContent = cart.reduce(
+        (sum, item) => sum + Number(item.qty || 0), 0
+    );
+}
+
+function openCart() {
+    $("overlay").classList.add("show");
+    $("cartDrawer").classList.add("show");
+    renderCart();
+}
+
+function closeCart() {
+    $("overlay").classList.remove("show");
+    $("cartDrawer").classList.remove("show");
+}
+
+function renderCart() {
+    const box = $("cartItems");
+
+    if (!cart.length) {
+        box.innerHTML = '<div class="empty">आपका Cart खाली है।</div>';
+        $("cartTotal").textContent = money(0);
+        return;
+    }
+
+    box.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+            <div>
+                <h4>${escapeHTML(item.name)}</h4>
+                <small>${money(item.price)} × ${item.qty}</small>
+
+                <div class="cart-controls">
+                    <button type="button" data-qty="-1" data-index="${index}">−</button>
+                    <b>${item.qty}</b>
+                    <button type="button" data-qty="1" data-index="${index}">+</button>
+                    <button type="button" class="remove-btn" data-remove="${index}">Remove</button>
+                </div>
+            </div>
+            <b>${money(item.price * item.qty)}</b>
+        </div>
+    `).join("");
+
+    const total = cart.reduce(
+        (sum, item) => sum + Number(item.price) * Number(item.qty), 0
+    );
+
+    $("cartTotal").textContent = money(total);
+
+    box.querySelectorAll("[data-qty]").forEach(button => {
+        button.addEventListener("click", () => {
+            changeQty(
+                Number(button.dataset.index),
+                Number(button.dataset.qty)
+            );
+        });
+    });
+
+    box.querySelectorAll("[data-remove]").forEach(button => {
+        button.addEventListener("click", () => {
+            removeCartItem(Number(button.dataset.remove));
+        });
+    });
+}
+
+function changeQty(index, change) {
+    if (!cart[index]) return;
+
+    cart[index].qty += change;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    renderCart();
+}
+
+function removeCartItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+    renderCart();
+}
+
+function checkoutWhatsApp() {
+    if (!cart.length) {
+        alert("आपका Cart खाली है।");
+        return;
+    }
+
+    let message = "नमस्ते Atul Jan Seva Kendra,\nमुझे ये Products Order करने हैं:\n\n";
+
+    cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.name} - ${item.qty} × ${item.price} = ${item.qty * item.price}\n`;
+    });
+
+    const total = cart.reduce(
+        (sum, item) => sum + Number(item.price) * Number(item.qty), 0
+    );
+
+    message += `\nTotal Amount: ${total}\n\nKripya order ki jankari dein.`;
+
+    window.open(
+        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+}
+
+/* Customer Login */
+function openAccount() {
+    $("accountModal").classList.add("show");
+    updateAccountUI();
+}
+
+function closeAccount() {
+    $("accountModal").classList.remove("show");
+}
+
+function toggleAccountMode() {
+    isRegisterMode = !isRegisterMode;
+
+    $("accountTitle").textContent = isRegisterMode
+        ? "Customer Registration"
+        : "Customer Login";
+
+    $("customerName").style.display = isRegisterMode ? "block" : "none";
+    $("customerEmail").style.display = isRegisterMode ? "block" : "none";
+
+    $("accountSubmit").textContent = isRegisterMode ? "Register" : "Login";
+
+    $("accountToggle").textContent = isRegisterMode
+        ? "पहले से Account है? Login करें"
+        : "नया Account बनाएं";
+
+    $("accountMessage").textContent = "";
+}
+
+async function submitAccount() {
+    const mobile = $("customerMobile").value.trim();
+    const password = $("customerPassword").value;
+
+    if (!/^[0-9]{10}$/.test(mobile)) {
+        $("accountMessage").textContent =
+            "कृपया सही 10 अंकों का Mobile Number डालें।";
+        return;
+    }
+
+    if (password.length < 6) {
+        $("accountMessage").textContent =
+            "Password कम से कम 6 अक्षर का होना चाहिए।";
+        return;
+    }
+
+    const payload = { mobile, password };
+    let endpoint = "/api/store/customer/login";
+
+    if (isRegisterMode) {
+        const name = $("customerName").value.trim();
+        const email = $("customerEmail").value.trim();
+
+        if (!name) {
+            $("accountMessage").textContent = "कृपया अपना नाम डालें।";
+            return;
+        }
+
+        payload.name = name;
+        payload.email = email;
+        endpoint = "/api/store/customer/register";
+    }
+
+    $("accountSubmit").disabled = true;
+    $("accountMessage").textContent = "कृपया प्रतीक्षा करें...";
+
+    try {
+        const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Request पूरी नहीं हुई।");
+        }
+
+        await checkCustomer();
+
+        if (customer) {
+            updateAccountUI();
+        } else {
+            $("accountMessage").textContent =
+                data.message || "Login Status नहीं मिल सका।";
+        }
+
+    } catch (error) {
+        $("accountMessage").textContent = error.message;
+    } finally {
+        $("accountSubmit").disabled = false;
+    }
+}
+
+async function checkCustomer() {
+    try {
+        const response = await fetch("/api/store/customer/me", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        customer = data.customer || data.user || null;
+
+        if (data.success === false) customer = null;
+
+    } catch (error) {
+        customer = null;
+    }
+
+    updateAccountUI();
+}
+
+function updateAccountUI() {
+    const button = $("accountButton");
+
+    if (customer) {
+        button.textContent = "My Account";
+        $("accountForms").style.display = "none";
+        $("loggedInBox").style.display = "block";
+
+        $("loggedInName").textContent =
+            "स्वागत है, " +
+            (customer.name || customer.full_name || customer.mobile || "Customer");
+    } else {
+        button.textContent = "Login";
+        $("accountForms").style.display = "block";
+        $("loggedInBox").style.display = "none";
+    }
+}
+
+async function customerLogout() {
+    try {
+        await fetch("/api/store/customer/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } catch (error) {
+        console.error(error);
+    }
+
+    customer = null;
+    isRegisterMode = false;
+
+    $("customerName").style.display = "none";
+    $("customerEmail").style.display = "none";
+    $("accountTitle").textContent = "Customer Login";
+    $("accountSubmit").textContent = "Login";
+    $("accountToggle").textContent = "नया Account बनाएं";
+
+    updateAccountUI();
+    closeAccount();
+}
+
+/* Search Box: Phone Autofill रोकने की अतिरिक्त सावधानी */
+const searchField = $("storeSearchField");
+
+function enableSearchInput() {
+    searchField.removeAttribute("readonly");
+}
+
+searchField.addEventListener("pointerdown", enableSearchInput);
+searchField.addEventListener("keydown", enableSearchInput);
+searchField.addEventListener("focus", enableSearchInput);
+
+$("searchButton").addEventListener("click", () => {
+    applySearch(true);
 });
-}
 
-function selectCategory(category){
-activeCategory=category;
-document.querySelectorAll(".category-btn").forEach(button=>{
-const isAll=category==="all"&&button.textContent==="सभी Categories";
-button.classList.toggle("active",isAll||button.textContent===category);
+searchField.addEventListener("input", () => {
+    applySearch(false);
 });
-if(searchTerm){searchTerm="";$("storeSearchField").value=""}
-$("productHeading").textContent=category==="all"?"All Products":category;
-renderProducts();
-}
 
-/* Important fix: search across ALL categories, not only selected category */
-function getFilteredProducts(){
-const query=normalizeSearch(searchTerm);
-return allProducts.filter(product=>{
-if(query)return productSearchText(product).includes(query);
-return activeCategory==="all"||String(product.category||"Other").trim()===activeCategory;
+searchField.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        applySearch(true);
+    }
 });
-}
 
-function renderProducts(){
-visibleProducts=getFilteredProducts();
-const grid=$("productGrid");
-$("productCount").textContent=visibleProducts.length+" Products";
+/* बाकी Buttons */
+$("cartButton").addEventListener("click", openCart);
+$("accountButton").addEventListener("click", openAccount);
+$("closeCartButton").addEventListener("click", closeCart);
+$("closeAccountButton").addEventListener("click", closeAccount);
+$("checkoutButton").addEventListener("click", checkoutWhatsApp);
+$("accountSubmit").addEventListener("click", submitAccount);
+$("accountToggle").addEventListener("click", toggleAccountMode);
+$("logoutButton").addEventListener("click", customerLogout);
 
-if(!visibleProducts.length){
-grid.innerHTML=`<div class="empty">${searchTerm?"इस नाम से कोई Product नहीं मिला। Search का शब्द बदलकर देखें।":"इस Category में अभी कोई Product उपलब्ध नहीं है।"}</div>`;
-return;
-}
+$("overlay").addEventListener("click", closeCart);
 
-grid.innerHTML=visibleProducts.map((product,index)=>{
-const image=safeImage(product.image_url||product.image);
-const price=Number(product.price||0),oldPrice=Number(product.old_price||0);
-return `<article class="product-card">
-<div class="product-image">${image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}" loading="lazy">`:'<span class="product-placeholder">No Image</span>'}</div>
-<div class="product-info">
-<div class="product-category">${escapeHTML(product.category||"Other")}</div>
-<h3>${escapeHTML(product.name||"Product")}</h3>
-<div class="price-row"><span class="price">${money(price)}</span>${oldPrice>price?`<span class="old-price">${money(oldPrice)}</span>`:""}</div>
-<div class="product-actions">
-<button type="button" class="details-btn" data-action="details" data-index="${index}">Show Details</button>
-<button type="button" class="buy-btn" data-action="buy" data-index="${index}">Buy Now</button>
-</div></div></article>`;
-}).join("");
-
-grid.querySelectorAll("button[data-action]").forEach(button=>{
-button.addEventListener("click",()=>{
-const product=visibleProducts[Number(button.dataset.index)];
-if(!product){alert("Product की जानकारी नहीं मिल सकी।");return}
-if(button.dataset.action==="details")showProductDetails(product);
-if(button.dataset.action==="buy")buySelectedProduct(product);
+$("detailsModal").addEventListener("click", event => {
+    if (event.target === $("detailsModal")) closeDetails();
 });
+
+$("accountModal").addEventListener("click", event => {
+    if (event.target === $("accountModal")) closeAccount();
 });
-}
 
-function applySearch(){
-searchTerm=$("storeSearchField").value;
-activeCategory="all";
-document.querySelectorAll(".category-btn").forEach(button=>button.classList.toggle("active",button.textContent==="सभी Categories"));
-$("productHeading").textContent=searchTerm.trim()?"Search Results":"All Products";
-renderProducts();
-$("products").scrollIntoView({behavior:"smooth",block:"start"});
-}
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeDetails();
+        closeAccount();
+        closeCart();
+    }
+});
 
-function renderHeroSlider(){
-const slider=$("heroSlider");
-const images=allBanners.map(b=>safeImage(b.image_url||b.image||b.banner_image)).filter(Boolean);
-if(!images.length){slider.innerHTML='<div class="hero-empty">Atul Jan Seva Kendra Online Store</div>';return}
-slider.innerHTML=images.map((image,index)=>`<img src="${escapeHTML(image)}" class="${index===0?"active":""}" alt="Store Banner ${index+1}">`).join("")+
-(images.length>1?`<div class="slider-dots">${images.map((image,index)=>`<button type="button" class="slider-dot ${index===0?"active":""}" data-slide="${index}" aria-label="Banner ${index+1}"></button>`).join("")}</div>`:"");
-slider.querySelectorAll("[data-slide]").forEach(b=>b.addEventListener("click",()=>showHero(Number(b.dataset.slide))));
-heroIndex=0;clearInterval(heroTimer);
-if(images.length>1)heroTimer=setInterval(()=>showHero((heroIndex+1)%images.length),4500);
-}
-function showHero(index){
-const images=$("heroSlider").querySelectorAll("img"),dots=$("heroSlider").querySelectorAll(".slider-dot");
-if(!images.length)return;heroIndex=index;
-images.forEach((img,i)=>img.classList.toggle("active",i===index));
-dots.forEach((dot,i)=>dot.classList.toggle("active",i===index));
-}
+$("currentYear").textContent = new Date().getFullYear();
 
-function showProductDetails(product){
-const image=safeImage(product.image_url||product.image);
-$("detailsImageBox").innerHTML=image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name||"Product")}">`:'<span class="product-placeholder">No Image Available</span>';
-$("detailsCategory").textContent=product.category||"Other";
-$("detailsName").textContent=product.name||"Product";
-const price=Number(product.price||0),oldPrice=Number(product.old_price||0);
-$("detailsPrice").innerHTML=`${money(price)} ${oldPrice>price?`<span class="details-old-price">${money(oldPrice)}</span>`:""}`;
-$("detailsDescription").textContent=product.description||product.full_description||product.short_description||"इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
-$("detailsBuyButton").onclick=()=>{closeDetails();buySelectedProduct(product)};
-$("detailsModal").classList.add("show");
-}
-function closeDetails(){$("detailsModal").classList.remove("show")}
-
-function buySelectedProduct(product){
-if(!product)return;
-cart=[{id:String(product.id??product.product_id??product.name),name:product.name||"Product",price:Number(product.price||0),qty:1}];
-saveCart();openCart();
-}
-function saveCart(){try{localStorage.setItem("atul_store_cart",JSON.stringify(cart))}catch(e){console.error(e)}updateCartCount()}
-function updateCartCount(){$("cartCount").textContent=cart.reduce((s,i)=>s+Number(i.qty||0),0)}
-function openCart(){$("overlay").classList.add("show");$("cartDrawer").classList.add("show");renderCart()}
-function closeCart(){$("overlay").classList.remove("show");$("cartDrawer").classList.remove("show")}
-function renderCart(){
-const box=$("cartItems");
-if(!cart.length){box.innerHTML='<div class="empty">आपका Cart खाली है।</div>';$("cartTotal").textContent=money(0);return}
-box.innerHTML=cart.map((item,index)=>`<div class="cart-item"><div><h4>${escapeHTML(item.name)}</h4><small>${money(item.price)} × ${item.qty}</small><div class="cart-controls"><button type="button" data-qty="-1" data-index="${index}">−</button><b>${item.qty}</b><button type="button" data-qty="1" data-index="${index}">+</button><button type="button" class="remove-btn" data-remove="${index}">Remove</button></div></div><b>${money(item.price*item.qty)}</b></div>`).join("");
-const total=cart.reduce((s,i)=>s+Number(i.price)*Number(i.qty),0);$("cartTotal").textContent=money(total);
-box.querySelectorAll("[data-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(Number(b.dataset.index),Number(b.dataset.qty))));
-box.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>removeCartItem(Number(b.dataset.remove))));
-}
-function changeQty(index,change){if(!cart[index])return;cart[index].qty+=change;if(cart[index].qty<=0)cart.splice(index,1);saveCart();renderCart()}
-function removeCartItem(index){cart.splice(index,1);saveCart();renderCart()}
-function checkoutWhatsApp(){
-if(!cart.length){alert("आपका Cart खाली है।");return}
-let message="नमस्ते Atul Jan Seva Kendra,%0Aमुझे ये Products Order करने हैं:%0A%0A";
-cart.forEach((item,index)=>{message+=`${index+1}. ${encodeURIComponent(item.name)} - ${item.qty} × ${item.price} = ${item.qty*item.price}%0A`});
-const total=cart.reduce((s,i)=>s+Number(i.price)*Number(i.qty),0);
-message+=`%0ATotal Amount: ${total}%0A%0AKripya order ki jankari dein.`;
-window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank","noopener");
-}
-
-function openAccount(){$("accountModal").classList.add("show");updateAccountUI()}
-function closeAccount(){$("accountModal").classList.remove("show")}
-function toggleAccountMode(){
-isRegisterMode=!isRegisterMode;
-$("accountTitle").textContent=isRegisterMode?"Customer Registration":"Customer Login";
-$("customerName").style.display=isRegisterMode?"block":"none";
-$("customerEmail").style.display=isRegisterMode?"block":"none";
-$("accountSubmit").textContent=isRegisterMode?"Register":"Login";
-$("accountToggle").textContent=isRegisterMode?"पहले से Account है? Login करें":"नया Account बनाएं";
-$("accountMessage").textContent="";
-}
-async function submitAccount(){
-const mobile=$("customerMobile").value.trim(),password=$("customerPassword").value;
-if(!/^[0-9]{10}$/.test(mobile)){$("accountMessage").textContent="कृपया सही 10 अंकों का Mobile Number डालें।";return}
-if(password.length<6){$("accountMessage").textContent="Password कम से कम 6 अक्षर का होना चाहिए।";return}
-const payload={mobile,password};let endpoint="/api/store/customer/login";
-if(isRegisterMode){
-const name=$("customerName").value.trim(),email=$("customerEmail").value.trim();
-if(!name){$("accountMessage").textContent="कृपया अपना नाम डालें।";return}
-payload.name=name;payload.email=email;endpoint="/api/store/customer/register";
-}
-$("accountSubmit").disabled=true;$("accountMessage").textContent="कृपया प्रतीक्षा करें...";
-try{
-const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});
-const data=await response.json();
-if(!response.ok||data.success===false)throw new Error(data.message||"Request पूरी नहीं हुई।");
-await checkCustomer();
-if(customer)updateAccountUI();else $("accountMessage").textContent=data.message||"Login Status नहीं मिल सका।";
-}catch(error){$("accountMessage").textContent=error.message}
-finally{$("accountSubmit").disabled=false}
-}
-async function checkCustomer(){
-try{const response=await fetch("/api/store/customer/me",{method:"GET",credentials:"same-origin",cache:"no-store"});const data=await response.json();customer=data.customer||data.user||null;if(data.success===false)customer=null}catch(e){customer=null}
-updateAccountUI();
-}
-function updateAccountUI(){
-const button=$("accountButton");
-if(customer){button.textContent="My Account";$("accountForms").style.display="none";$("loggedInBox").style.display="block";$("loggedInName").textContent="स्वागत है, "+(customer.name||customer.full_name||customer.mobile||"Customer")}
-else{button.textContent="Login";$("accountForms").style.display="block";$("loggedInBox").style.display="none"}
-}
-async function customerLogout(){
-try{await fetch("/api/store/customer/logout",{method:"POST",credentials:"same-origin"})}catch(e){console.error(e)}
-customer=null;isRegisterMode=false;$("customerName").style.display="none";$("customerEmail").style.display="none";$("accountTitle").textContent="Customer Login";$("accountSubmit").textContent="Login";$("accountToggle").textContent="नया Account बनाएं";updateAccountUI();closeAccount();
-}
-
-/* Search button, typing and Enter */
-$("searchButton").addEventListener("click",applySearch);
-$("storeSearchField").addEventListener("input",function(){searchTerm=this.value;applySearchWithoutScroll()});
-$("storeSearchField").addEventListener("keydown",function(event){if(event.key==="Enter"){event.preventDefault();applySearch()}});
-function applySearchWithoutScroll(){
-searchTerm=$("storeSearchField").value;
-activeCategory="all";
-document.querySelectorAll(".category-btn").forEach(button=>button.classList.toggle("active",button.textContent==="सभी Categories"));
-$("productHeading").textContent=searchTerm.trim()?"Search Results":"All Products";
-renderProducts();
-}
-$("currentYear").textContent=new Date().getFullYear();
 updateCartCount();
 loadCatalog();
 checkCustomer();
