@@ -311,6 +311,90 @@ td img{width:48px;height:42px;object-fit:cover;border-radius:6px}
  </div>
 </section>
 
+
+
+
+<section class="page" id="customers">
+ <div class="heading">
+  <div>
+   <h2>Registered Customers</h2>
+   <div class="muted">सभी Registered Customers और उनकी Order History</div>
+  </div>
+  <button class="secondary" onclick="loadCustomers()">↻ Refresh Customers</button>
+ </div>
+
+ <div class="cards">
+  <div class="stat"><small>Total Customers</small><strong id="customerTotal">0</strong></div>
+  <div class="stat"><small>Active Customers</small><strong id="customerActive">0</strong></div>
+  <div class="stat"><small>Blocked Customers</small><strong id="customerBlocked">0</strong></div>
+  <div class="stat"><small>Customers with Orders</small><strong id="customerWithOrders">0</strong></div>
+  <div class="stat"><small>Total Orders</small><strong id="customerOrderTotal">0</strong></div>
+  <div class="stat"><small>Total Successful Sales</small><strong id="customerSales">₹0.00</strong></div>
+ </div>
+
+ <div class="panel">
+  <h3>Customer List</h3>
+  <div class="field">
+   <label>Search Customer</label>
+   <input id="customerSearch" placeholder="नाम, मोबाइल या Email से खोजें">
+  </div>
+  <div class="statusline" id="customersMessage">Customers लोड किए जा रहे हैं...</div>
+  <div class="tablewrap">
+   <table style="min-width:1100px">
+    <thead>
+     <tr>
+      <th>Customer Name</th>
+      <th>Mobile</th>
+      <th>Email</th>
+      <th>Registration Date</th>
+      <th>Account Status</th>
+      <th>Total Orders</th>
+      <th>Paid Orders</th>
+      <th>Total Purchase</th>
+      <th>Actions</th>
+     </tr>
+    </thead>
+    <tbody id="customerRows">
+     <tr><td colspan="9">Customers लोड हो रहे हैं...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="panel" id="customerOrderPanel" style="display:none">
+  <div class="heading">
+   <div>
+    <h3 id="customerOrderTitle">Customer Order History</h3>
+    <div class="muted" id="customerOrderSubtitle"></div>
+   </div>
+   <button class="secondary" onclick="closeCustomerOrders()">Close</button>
+  </div>
+  <div class="tablewrap">
+   <table style="min-width:950px">
+    <thead>
+     <tr>
+      <th>Order Number</th>
+      <th>Date</th>
+      <th>Products</th>
+      <th>Amount</th>
+      <th>Payment Status</th>
+      <th>Order Status</th>
+      <th>Payment ID</th>
+     </tr>
+    </thead>
+    <tbody id="customerOrderRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+
+
+
+
+
+
+ 
 <section class="page" id="settings">
  <div class="heading"><div><h2>Store Settings</h2><div class="muted">दुकान की सामान्य जानकारी</div></div></div>
  <div class="panel">
