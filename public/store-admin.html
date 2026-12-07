@@ -759,6 +759,15 @@ function renderCustomers(){
       View Orders
      </button>
 
+<button
+  type="button"
+  class="primary"
+  onclick="resetCustomerPassword('${esc(customer.id)}')">
+  Change Password
+</button>
+
+
+
      <button class="${status==='blocked'?'success':'danger'}"
       type="button"
       data-customer-status="${esc(customer.id)}"
@@ -770,7 +779,55 @@ function renderCustomers(){
   `;
  }).join('');
 }
+async function resetCustomerPassword(customerId) {
+  const customer = customers.find(
+    item => String(item.id) === String(customerId)
+  );
 
+  if (!customer) {
+    alert("Customer नहीं मिला।");
+    return;
+  }
+
+  const newPassword = prompt(
+    "Customer: " + customer.customer_name +
+    "\nMobile: " + customer.mobile +
+    "\n\nनया Password डालें (कम से कम 8 अक्षर):"
+  );
+
+  if (newPassword === null) return;
+
+  if (newPassword.length < 8 || newPassword.length > 128) {
+    alert("Password कम से कम 8 और अधिकतम 128 अक्षरों का होना चाहिए।");
+    return;
+  }
+
+  const confirmPassword = prompt("नया Password दोबारा डालें:");
+
+  if (confirmPassword === null) return;
+
+  if (newPassword !== confirmPassword) {
+    alert("दोनों Password एक जैसे नहीं हैं।");
+    return;
+  }
+
+  if (!confirm(
+    customer.customer_name + " का Password बदलना चाहते हैं?"
+  )) return;
+
+  try {
+    const result = await postAction({
+      action: "customer_password_reset",
+      customer_id: customerId,
+      new_password: newPassword
+    });
+
+    alert(result.message || "Password सफलतापूर्वक बदल गया।");
+
+  } catch (error) {
+    alert("Password बदलने में समस्या: " + error.message);
+  }
+}
 function viewCustomerOrders(customerId){
  const customer=customers.find(
   item=>String(item.id)===String(customerId)
