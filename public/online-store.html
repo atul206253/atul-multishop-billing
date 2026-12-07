@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -113,6 +112,40 @@ button{cursor:pointer}
 .details-price{font-size:21px;font-weight:bold;color:var(--green);margin:12px 0}
 .details-old-price{font-size:14px;color:#929cac;text-decoration:line-through;margin-left:8px}
 .details-buy-btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:0;border-radius:7px;font-weight:bold}
+
+/* Registration Terms & Forgot Password */
+.terms-row{
+    display:none;
+    align-items:flex-start;
+    gap:9px;
+    margin:5px 0 12px;
+    font-size:13px;
+    line-height:1.6;
+    color:#34445a;
+}
+.terms-row input{
+    width:17px!important;
+    height:17px;
+    margin:2px 0 0!important;
+    padding:0!important;
+    flex-shrink:0;
+}
+.forgot-password-link{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:11px;
+    margin-top:9px;
+    border-radius:6px;
+    background:#e7f2ff;
+    color:#0860d7;
+    font-size:13px;
+    font-weight:bold;
+    text-decoration:none;
+}
+.forgot-password-link:hover{
+    background:#d8eaff;
+}
 
 /* Customer My Account */
 .account-modal-box{width:min(760px,100%)}
@@ -306,8 +339,31 @@ button{cursor:pointer}
 <input id="customerMobile" type="tel" placeholder="Mobile Number" maxlength="10" autocomplete="tel">
 <input id="customerEmail" type="email" placeholder="Email (Optional)" style="display:none" autocomplete="email">
 <input id="customerPassword" type="password" placeholder="Password" autocomplete="current-password">
+
+<label class="terms-row" id="termsRow">
+    <input type="checkbox" id="termsAccepted">
+    <span>
+        I want to agree
+        <a href="/terms" target="_blank" rel="noopener" style="color:#0860d7;font-weight:bold;text-decoration:underline;">
+            Terms and Conditions
+        </a>
+    </span>
+</label>
+
 <div class="modal-message" id="accountMessage"></div>
+
 <button type="button" id="accountSubmit">Login</button>
+
+<a
+    href="https://wa.me/917248855446?text=Namaste%2C%20main%20Atul%20Jan%20Seva%20Kendra%20Online%20Store%20ka%20password%20reset%20karwana%20chahta%2Fchahti%20hoon.%20Mera%20registered%20mobile%20number%3A%20"
+    target="_blank"
+    rel="noopener"
+    class="forgot-password-link"
+    id="forgotPasswordLink"
+>
+    Forgot Password? WhatsApp पर संपर्क करें
+</a>
+
 <button type="button" class="secondary" id="accountToggle">नया Account बनाएं</button>
 </div>
 
@@ -879,18 +935,32 @@ function closeAccount() {
     $("accountModal").classList.remove("show");
 }
 
+/* Login और Registration Mode */
 function toggleAccountMode() {
     isRegisterMode = !isRegisterMode;
-    $("accountTitle").textContent = isRegisterMode ? "Customer Registration" : "Customer Login";
+
+    $("accountTitle").textContent = isRegisterMode
+        ? "Customer Registration"
+        : "Customer Login";
+
     $("customerName").style.display = isRegisterMode ? "block" : "none";
     $("customerEmail").style.display = isRegisterMode ? "block" : "none";
+
+    $("termsRow").style.display = isRegisterMode ? "flex" : "none";
+    $("forgotPasswordLink").style.display = isRegisterMode ? "none" : "block";
+
+    $("termsAccepted").checked = false;
+
     $("accountSubmit").textContent = isRegisterMode ? "Register" : "Login";
+
     $("accountToggle").textContent = isRegisterMode
         ? "पहले से Account है? Login करें"
         : "नया Account बनाएं";
+
     $("accountMessage").textContent = "";
 }
 
+/* Customer Login / Registration Submit */
 async function submitAccount() {
     const mobile = $("customerMobile").value.trim();
     const password = $("customerPassword").value;
@@ -899,6 +969,7 @@ async function submitAccount() {
         $("accountMessage").textContent = "कृपया सही 10 अंकों का Mobile Number डालें।";
         return;
     }
+
     if (password.length < 6) {
         $("accountMessage").textContent = "Password कम से कम 6 अक्षर का होना चाहिए।";
         return;
@@ -910,12 +981,21 @@ async function submitAccount() {
     if (isRegisterMode) {
         const name = $("customerName").value.trim();
         const email = $("customerEmail").value.trim();
+
         if (!name) {
             $("accountMessage").textContent = "कृपया अपना नाम डालें।";
             return;
         }
+
+        if (!$("termsAccepted").checked) {
+            $("accountMessage").textContent = "Registration के लिए Terms and Conditions स्वीकार करना जरूरी है।";
+            return;
+        }
+
         payload.name = name;
         payload.email = email;
+        payload.terms_accepted = true;
+
         endpoint = "/api/store/customer/register";
     }
 
@@ -929,6 +1009,7 @@ async function submitAccount() {
             credentials:"same-origin",
             body:JSON.stringify(payload)
         });
+
         const data = await response.json();
 
         if (!response.ok || data.success === false) {
@@ -936,14 +1017,18 @@ async function submitAccount() {
         }
 
         await checkCustomer();
+
         if (customer) {
             updateAccountUI();
             loadCustomerOrders(true);
         } else {
-            $("accountMessage").textContent = data.message || "Login Status नहीं मिल सका।";
+            $("accountMessage").textContent =
+                data.message || "Login Status नहीं मिल सका।";
         }
+
     } catch (error) {
         $("accountMessage").textContent = error.message;
+
     } finally {
         $("accountSubmit").disabled = false;
     }
@@ -1155,7 +1240,7 @@ function printCustomerInvoice(orderIndex) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>>Atul Jan Seva Kendra - Online - Invoice ${safeInvoiceNumber}</title>
+<title>Atul Jan Seva Kendra - Online - Invoice ${safeInvoiceNumber}</title>
 
 <style>
 *{box-sizing:border-box}
@@ -1443,12 +1528,19 @@ async function customerLogout() {
     customer = null;
     customerOrdersForInvoice = [];
     isRegisterMode = false;
+
     $("customerName").style.display = "none";
     $("customerEmail").style.display = "none";
+    $("termsRow").style.display = "none";
+    $("forgotPasswordLink").style.display = "block";
+    $("termsAccepted").checked = false;
+
     $("accountTitle").textContent = "Customer Login";
     $("accountSubmit").textContent = "Login";
     $("accountToggle").textContent = "नया Account बनाएं";
     $("customerPassword").value = "";
+    $("accountMessage").textContent = "";
+
     $("accountOrdersList").innerHTML = '<div class="account-history-message">Login करने के बाद आपके Orders यहाँ दिखाई देंगे।</div>';
     $("accountOrdersList").removeAttribute("data-loaded");
 
