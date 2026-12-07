@@ -44,6 +44,44 @@ function cleanText(value, maxLength = 5000) {
   return String(value ?? "").trim().slice(0, maxLength);
 }
 
+
+
+function bytesToHex(bytes) {
+  return Array.from(new Uint8Array(bytes))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function hashPassword(password, salt) {
+  const encoder = new TextEncoder();
+
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+
+  const hash = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt,
+      iterations: 100000,
+      hash: "SHA-256"
+    },
+    key,
+    256
+  );
+
+  return bytesToHex(hash);
+}
+
+
+
+
+
+
 function validPrice(value, fieldName) {
   const number = Number(value ?? 0);
 
