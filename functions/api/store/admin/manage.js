@@ -104,7 +104,62 @@ export async function onRequestPost({ request, env }) {
     const body = await request.json();
     const action = cleanText(body.action, 50);
 
-    
+    // CUSTOMER PASSWORD RESET
+if (action === "customer_password_reset") {
+  const customerId = cleanText(body.customer_id, 100);
+  const newPassword = String(body.new_password || "");
+
+  if (!customerId) {
+    return json({
+      success: false,
+      message: "Customer ID नहीं मिली।"
+    }, 400);
+  }
+
+  if (newPassword.length < 8 || newPassword.length > 128) {
+    return json({
+      success: false,
+      message: "Password कम से कम 8 और अधिकतम 128 अक्षरों का होना चाहिए।"
+    }, 400);
+  }
+
+  const customer = await env.DB.prepare(`
+    SELECT id, customer_name, mobile
+    FROM store_accounts
+    WHERE id = ? AND role = 'customer'
+    LIMIT 1
+  `).bind(customerId).first();
+
+  if (!customer) {
+    return json({
+      success: false,
+      message: "Customer Account नहीं मिला।"
+    }, 404);
+  }
+
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const passwordSalt = bytesToHex(salt);
+  const passwordHash = await hashPassword(newPassword, salt);
+
+  await env.DB.batch([
+    env.DB.prepare(`
+      UPDATE store_accounts
+      SET password_hash = ?, password_salt = ?
+      WHERE id = ? AND role = 'customer'
+    `).bind(passwordHash, passwordSalt, customerId),
+
+    env.DB.prepare(`
+      DELETE FROM store_account_sessions
+      WHERE account_id = ?
+    `).bind(customerId)
+  ]);
+
+  return json({
+    success: true,
+    message: "Customer का Password सफलतापूर्वक बदल दिया गया है। पुराने Login Sessions बंद कर दिए गए हैं।",
+    customer_id: customerId
+  });
+}
     // CUSTOMER BLOCK / UNBLOCK
     if (action === "customer_status") {
       const customerId = cleanText(body.customer_id, 100);
