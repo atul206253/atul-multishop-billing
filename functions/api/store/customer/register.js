@@ -1,4 +1,3 @@
-
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
@@ -73,6 +72,14 @@ export async function onRequestPost({ request, env }) {
     const mobile = normalizeMobile(body.mobile);
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
+
+    // TERMS AND CONDITIONS CHECK
+    if (body.terms_accepted !== true) {
+      return json({
+        success: false,
+        message: "Registration के लिए Terms and Conditions स्वीकार करना जरूरी है।"
+      }, 400);
+    }
 
     if (name.length < 2 || name.length > 100) {
       return json({
