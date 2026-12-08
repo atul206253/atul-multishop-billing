@@ -218,9 +218,15 @@ button{cursor:pointer}
 .page-view-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .page-view-head h2{margin:0;color:var(--navy);font-size:22px}
 .page-back-btn{border:1px solid var(--border);background:#f5f8fd;color:var(--navy);padding:9px 13px;border-radius:7px;font-weight:bold}
-.product-detail-layout{display:grid;grid-template-columns:minmax(240px, .9fr) minmax(0,1.1fr);gap:25px}
-.product-detail-page-image{width:100%;min-height:300px;background:#f4f6fa;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.product-detail-page-image img{width:100%;height:100%;max-height:440px;object-fit:contain}
+.product-detail-actions{display:flex;gap:12px;align-items:center;margin:0 0 20px}
+.product-detail-actions button{flex:1;min-height:44px;border:0;border-radius:8px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.product-detail-home-btn{background:#eef3fa;color:var(--navy);border:1px solid var(--border)!important}
+.product-detail-buy-btn{background:var(--blue);color:#fff}
+.product-detail-layout{display:flex;flex-direction:column;gap:18px}
+.product-detail-page-image{width:100%;min-height:300px;max-height:520px;background:#f4f6fa;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-detail-page-image img{width:100%;height:100%;max-height:520px;object-fit:contain}
+.product-detail-page-info{width:100%;padding:2px 4px}
+.product-detail-page-description{font-size:15px}
 .product-detail-page-category{color:var(--blue);font-size:13px;margin-bottom:8px}
 .product-detail-page-name{font-size:25px;color:var(--navy);margin:0 0 12px}
 .product-detail-page-price{font-size:24px;font-weight:bold;color:var(--green);margin:12px 0}
@@ -238,8 +244,10 @@ button{cursor:pointer}
 #accountPageContent .account-modal-box{width:100%}
 @media(max-width:760px){
  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .product-detail-layout{grid-template-columns:1fr}
- .product-detail-page-image{min-height:220px}
+ .product-detail-layout{display:flex;flex-direction:column}
+ .product-detail-page-image{min-height:220px;max-height:380px}
+ .product-detail-actions{gap:8px}
+ .product-detail-actions button{padding:10px 8px;font-size:13px}
  .page-view{width:94%;margin:14px auto}
  .page-view-card{padding:13px}
  .product-detail-page-name{font-size:20px}
@@ -322,10 +330,6 @@ button{cursor:pointer}
 
 <section class="page-view" id="productDetailPage">
 <div class="page-view-card">
-<div class="page-view-head">
-<h2>Product Details</h2>
-<button type="button" class="page-back-btn" id="backFromProduct">← Back to Store</button>
-</div>
 <div id="productDetailPageContent"></div>
 </div>
 </section>
@@ -801,9 +805,12 @@ function showProductDetails(product) {
 function renderProductDetailsPage(product) {
     if (!product) {
         $("productDetailPageContent").innerHTML =
-            '<div class="account-history-message">यह Product उपलब्ध नहीं है। कृपया Store पर वापस जाएँ।</div>';
+            '<div class="account-history-message">यह Product उपलब्ध नहीं है। कृपया Store पर वापस जाएँ।</div>' +
+            '<button type="button" class="page-back-btn" id="backFromProduct">← Back to Home</button>';
+        $("backFromProduct").addEventListener("click", openStorePage);
         return;
     }
+
     selectedDetailsProduct = product;
     const image = safeImage(product.image_url || product.image || product.product_image);
     const price = Number(product.price || 0);
@@ -813,22 +820,26 @@ function renderProductDetailsPage(product) {
         "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
 
     $("productDetailPageContent").innerHTML = `
+        <div class="product-detail-actions">
+            <button type="button" class="product-detail-home-btn" id="backFromProduct">← Back to Home</button>
+            <button type="button" class="product-detail-buy-btn" id="productPageBuyButton">Buy Now</button>
+        </div>
         <div class="product-detail-layout">
             <div class="product-detail-page-image">
                 ${image
                     ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || product.title || "Product")}">`
                     : '<span class="product-placeholder">No Image Available</span>'}
             </div>
-            <div>
+            <div class="product-detail-page-info">
                 <div class="product-detail-page-category">${escapeHTML(product.category || "Other")}</div>
                 <h1 class="product-detail-page-name">${escapeHTML(product.name || product.title || "Product")}</h1>
                 <div class="product-detail-page-price">${money(price)}
                     ${oldPrice > price ? `<span class="details-old-price">${money(oldPrice)}</span>` : ""}
                 </div>
                 <div class="product-detail-page-description">${escapeHTML(description)}</div>
-                <button type="button" class="details-buy-btn" id="productPageBuyButton">Buy Now</button>
             </div>
         </div>`;
+    $("backFromProduct").addEventListener("click", openStorePage);
     $("productPageBuyButton").addEventListener("click", () => buySelectedProduct(product));
 }
 
