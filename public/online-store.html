@@ -52,7 +52,7 @@ button{cursor:pointer}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
 .section-head h2{margin:0;color:var(--navy);font-size:19px}
 .section-head small{color:var(--muted)}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .product-card{border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-width:0;transition:.2s}
 .product-card:hover{box-shadow:0 5px 18px #123b7217;transform:translateY(-2px)}
 .product-image{width:100%;height:220px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -184,7 +184,7 @@ button{cursor:pointer}
 .account-invoice-btn.secondary{background:#198754}
 .account-invoice-btn:hover{opacity:.9}
 
-@media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1150px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
 .header{gap:10px}.brand{min-width:0}.brand h1{font-size:16px}.brand img{width:45px;height:45px}
 .searchbox{order:3;max-width:none;flex-basis:100%}.header-actions{margin-left:auto}
@@ -210,6 +210,42 @@ button{cursor:pointer}
 .product-image{height:155px}
 .header-actions .action-btn{padding:8px;font-size:12px}
 }
+
+/* Separate Product Details and My Account pages */
+.page-view{width:92%;max-width:1200px;margin:22px auto;display:none}
+.page-view.active{display:block}
+.page-view-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px}
+.page-view-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.page-view-head h2{margin:0;color:var(--navy);font-size:22px}
+.page-back-btn{border:1px solid var(--border);background:#f5f8fd;color:var(--navy);padding:9px 13px;border-radius:7px;font-weight:bold}
+.product-detail-layout{display:grid;grid-template-columns:minmax(240px, .9fr) minmax(0,1.1fr);gap:25px}
+.product-detail-page-image{width:100%;min-height:300px;background:#f4f6fa;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-detail-page-image img{width:100%;height:100%;max-height:440px;object-fit:contain}
+.product-detail-page-category{color:var(--blue);font-size:13px;margin-bottom:8px}
+.product-detail-page-name{font-size:25px;color:var(--navy);margin:0 0 12px}
+.product-detail-page-price{font-size:24px;font-weight:bold;color:var(--green);margin:12px 0}
+.product-detail-page-description{white-space:pre-wrap;line-height:1.8;color:#526174;overflow-wrap:anywhere;margin:15px 0}
+.account-page-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.account-page-top h2{margin:0;color:var(--navy)}
+.account-page-logout{width:auto!important;margin:0!important;background:#c62828!important;padding:10px 16px!important}
+.account-profile{background:#f1f6ff;border:1px solid #dce8fa;border-radius:8px;padding:15px;margin-bottom:16px;line-height:1.8}
+.account-profile h3{margin:0 0 8px;color:var(--navy)}
+.account-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.account-profile-grid div{font-size:13px;overflow-wrap:anywhere}
+.account-profile-grid strong{color:var(--navy)}
+#accountPageContent .account-welcome{display:none}
+#accountPageContent #logoutButton{display:none}
+#accountPageContent .account-modal-box{width:100%}
+@media(max-width:760px){
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-detail-layout{grid-template-columns:1fr}
+ .product-detail-page-image{min-height:220px}
+ .page-view{width:94%;margin:14px auto}
+ .page-view-card{padding:13px}
+ .product-detail-page-name{font-size:20px}
+ .account-profile-grid{grid-template-columns:1fr}
+}
+
 </style>
 
 <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
@@ -266,6 +302,16 @@ button{cursor:pointer}
 <p>यहाँ आपको Digital Products, Online Services, Templates, Educational Material और अन्य उपयोगी डिजिटल सुविधाएँ मिलेंगी। अपना पसंदीदा Product चुनें और Order करें।</p>
 </section>
 
+<section class="section" id="featuredSection">
+<div class="section-head">
+<h2>Featured Products</h2>
+<small>Top 5 Products</small>
+</div>
+<div class="product-grid" id="featuredProductGrid">
+<div class="loading">Products लोड हो रहे हैं...</div>
+</div>
+</section>
+
 <section class="section" id="products">
 <div class="section-head">
 <h2 id="productHeading">All Products</h2>
@@ -277,6 +323,30 @@ button{cursor:pointer}
 </section>
 </main>
 </div>
+
+<section class="page-view" id="productDetailPage">
+<div class="page-view-card">
+<div class="page-view-head">
+<h2>Product Details</h2>
+<button type="button" class="page-back-btn" id="backFromProduct">← Back to Store</button>
+</div>
+<div id="productDetailPageContent"></div>
+</div>
+</section>
+
+<section class="page-view" id="accountPage">
+<div class="page-view-card">
+<div class="account-page-top">
+<h2>My Account</h2>
+<button type="button" class="account-page-logout" id="accountPageLogout">Logout</button>
+</div>
+<div class="account-profile" id="accountCustomerDetails">
+<h3>Customer Details</h3>
+<div class="account-profile-grid" id="accountCustomerDetailsGrid"></div>
+</div>
+<div id="accountPageContent"></div>
+</div>
+</section>
 
 <footer class="footer">
 <div class="footer-grid">
@@ -587,24 +657,12 @@ function getFilteredProducts() {
     });
 }
 
-function renderProducts() {
-    visibleProducts = getFilteredProducts();
-    const grid = $("productGrid");
-    const count = visibleProducts.length;
+function productKey(product) {
+    return String(product.id ?? product.product_id ?? product.sku ?? product.name ?? product.title ?? "");
+}
 
-    $("productCount").textContent = searchTerm.trim()
-        ? count + " Products मिले"
-        : count + " Products";
-
-    if (!count) {
-        const message = searchTerm.trim()
-            ? `“${escapeHTML(searchTerm)}” के लिए कोई Product नहीं मिला। सभी Categories में खोजा गया है।`
-            : "इस Category में अभी कोई Product उपलब्ध नहीं है।";
-        grid.innerHTML = `<div class="empty">${message}</div>`;
-        return;
-    }
-
-    grid.innerHTML = visibleProducts.map((product, index) => {
+function renderProductCards(products) {
+    return products.map((product, index) => {
         const image = safeImage(product.image_url || product.image || product.product_image);
         const price = Number(product.price || 0);
         const oldPrice = Number(product.old_price || 0);
@@ -623,28 +681,62 @@ function renderProducts() {
                     ${oldPrice > price ? `<span class="old-price">${money(oldPrice)}</span>` : ""}
                 </div>
                 <div class="product-actions">
-                    <button type="button" class="details-btn" data-action="details" data-index="${index}">Show Details</button>
-                    <button type="button" class="buy-btn" data-action="buy" data-index="${index}">Buy Now</button>
+                    <button type="button" class="details-btn" data-action="details" data-product-id="${escapeHTML(productKey(product))}">Show Details</button>
+                    <button type="button" class="buy-btn" data-action="buy" data-product-id="${escapeHTML(productKey(product))}">Buy Now</button>
                 </div>
             </div>
         </article>`;
     }).join("");
 }
 
-$("productGrid").addEventListener("click", function(event) {
+function renderProducts() {
+    visibleProducts = getFilteredProducts();
+    const grid = $("productGrid");
+    const featuredGrid = $("featuredProductGrid");
+    const count = visibleProducts.length;
+
+    $("productCount").textContent = searchTerm.trim()
+        ? count + " Products मिले"
+        : count + " Products";
+
+    const isDefaultCatalog = !searchTerm.trim() && activeCategory === "all";
+    $("featuredSection").style.display = isDefaultCatalog ? "" : "none";
+    if (isDefaultCatalog) {
+        const featured = allProducts.slice(0, 5);
+        featuredGrid.innerHTML = featured.length
+            ? renderProductCards(featured)
+            : '<div class="empty">अभी कोई Product उपलब्ध नहीं है।</div>';
+    }
+
+    if (!count) {
+        const message = searchTerm.trim()
+            ? `“${escapeHTML(searchTerm)}” के लिए कोई Product नहीं मिला। सभी Categories में खोजा गया है।`
+            : "इस Category में अभी कोई Product उपलब्ध नहीं है।";
+        grid.innerHTML = `<div class="empty">${message}</div>`;
+        return;
+    }
+
+    grid.innerHTML = renderProductCards(visibleProducts);
+}
+
+function handleProductGridClick(event) {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
     event.preventDefault();
     event.stopPropagation();
 
-    const product = visibleProducts[Number(button.dataset.index)];
+    const productId = button.dataset.productId;
+    const pool = button.closest("#featuredProductGrid") ? allProducts.slice(0,5) : visibleProducts;
+    const product = pool.find(item => productKey(item) === productId);
     if (!product) {
         alert("Product की जानकारी नहीं मिल सकी। कृपया पेज Refresh करें।");
         return;
     }
     if (button.dataset.action === "details") showProductDetails(product);
     if (button.dataset.action === "buy") buySelectedProduct(product);
-});
+}
+$("productGrid").addEventListener("click", handleProductGridClick);
+$("featuredProductGrid").addEventListener("click", handleProductGridClick);
 
 function applySearch(shouldScroll = false) {
     searchTerm = $("storeSearchField").value.trim();
@@ -698,42 +790,107 @@ function showHero(index) {
 }
 
 function showProductDetails(product) {
+    if (!product) return;
+    const productId = productKey(product);
+    if (!productId) {
+        alert("इस Product की जानकारी उपलब्ध नहीं है।");
+        return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", "product");
+    url.searchParams.set("id", productId);
+    window.location.href = url.pathname + url.search + url.hash;
+}
+
+function renderProductDetailsPage(product) {
+    if (!product) {
+        $("productDetailPageContent").innerHTML =
+            '<div class="account-history-message">यह Product उपलब्ध नहीं है। कृपया Store पर वापस जाएँ।</div>';
+        return;
+    }
     selectedDetailsProduct = product;
     const image = safeImage(product.image_url || product.image || product.product_image);
-    $("detailsImageBox").innerHTML = image
-        ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || product.title || "Product")}">`
-        : '<span class="product-placeholder">No Image Available</span>';
-
-    $("detailsCategory").textContent = product.category || "Other";
-    $("detailsName").textContent = product.name || product.title || "Product";
-
     const price = Number(product.price || 0);
     const oldPrice = Number(product.old_price || 0);
-    $("detailsPrice").innerHTML = `${money(price)} ${
-        oldPrice > price ? `<span class="details-old-price">${money(oldPrice)}</span>` : ""
-    }`;
+    const description = product.full_description || product.description ||
+        product.short_description || product.details || product.long_description ||
+        "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
 
-    $("detailsDescription").textContent =
-        product.full_description || product.description ||
-        product.short_description || product.details ||
-        product.long_description || "इस Product की अतिरिक्त जानकारी उपलब्ध नहीं है।";
-
-    $("detailsModal").classList.add("show");
+    $("productDetailPageContent").innerHTML = `
+        <div class="product-detail-layout">
+            <div class="product-detail-page-image">
+                ${image
+                    ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name || product.title || "Product")}">`
+                    : '<span class="product-placeholder">No Image Available</span>'}
+            </div>
+            <div>
+                <div class="product-detail-page-category">${escapeHTML(product.category || "Other")}</div>
+                <h1 class="product-detail-page-name">${escapeHTML(product.name || product.title || "Product")}</h1>
+                <div class="product-detail-page-price">${money(price)}
+                    ${oldPrice > price ? `<span class="details-old-price">${money(oldPrice)}</span>` : ""}
+                </div>
+                <div class="product-detail-page-description">${escapeHTML(description)}</div>
+                <button type="button" class="details-buy-btn" id="productPageBuyButton">Buy Now</button>
+            </div>
+        </div>`;
+    $("productPageBuyButton").addEventListener("click", () => buySelectedProduct(product));
 }
 
-function closeDetails() {
-    $("detailsModal").classList.remove("show");
-    selectedDetailsProduct = null;
+function openStorePage() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("page");
+    url.searchParams.delete("id");
+    window.location.href = url.pathname + url.search + url.hash;
 }
 
-$("detailsBuyButton").addEventListener("click", function() {
-    if (!selectedDetailsProduct) return;
-    const product = selectedDetailsProduct;
-    closeDetails();
-    buySelectedProduct(product);
-});
-$("closeDetailsButton").addEventListener("click", closeDetails);
+function showAccountPage() {
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", "account");
+    url.searchParams.delete("id");
+    window.location.href = url.pathname + url.search + url.hash;
+}
 
+function renderCurrentPage() {
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get("page") || "home";
+    document.body.dataset.page = page;
+
+    $("heroSlider").style.display = page === "home" ? "" : "none";
+    document.querySelector(".page-wrap").style.display = page === "home" ? "" : "none";
+    $("productDetailPage").classList.toggle("active", page === "product");
+    $("accountPage").classList.toggle("active", page === "account");
+    document.querySelector(".footer").style.display = page === "home" ? "" : "none";
+
+    if (page === "product") {
+        const id = params.get("id") || "";
+        const product = allProducts.find(item => productKey(item) === id);
+        renderProductDetailsPage(product);
+    }
+    if (page === "account") {
+        if (!customer) {
+            openAccount();
+            return;
+        }
+        $("accountPageContent").appendChild($("loggedInBox"));
+        renderCustomerProfile();
+        loadCustomerOrders();
+    }
+}
+
+function renderCustomerProfile() {
+    if (!customer) return;
+    const name = customer.name || customer.full_name || customer.customer_name || "—";
+    const mobile = customer.mobile || customer.customer_mobile || customer.phone || "—";
+    const email = customer.email || customer.customer_email || "—";
+    $("accountCustomerDetailsGrid").innerHTML = `
+        <div><strong>Name:</strong> ${escapeHTML(name)}</div>
+        <div><strong>Mobile:</strong> ${escapeHTML(mobile)}</div>
+        <div><strong>Email:</strong> ${escapeHTML(email)}</div>
+        <div><strong>Account:</strong> Active</div>`;
+}
+
+$("backFromProduct").addEventListener("click", openStorePage);
+$("accountPageLogout").addEventListener("click", customerLogout);
 function buySelectedProduct(product) {
     if (!product) return;
     cart = [{
@@ -926,9 +1083,12 @@ async function handleCashfreeReturn() {
 
 /* Customer Login */
 function openAccount() {
+    if (customer) {
+        showAccountPage();
+        return;
+    }
     $("accountModal").classList.add("show");
     updateAccountUI();
-    if (customer) loadCustomerOrders();
 }
 
 function closeAccount() {
@@ -1020,7 +1180,7 @@ async function submitAccount() {
 
         if (customer) {
             updateAccountUI();
-            loadCustomerOrders(true);
+            showAccountPage();
         } else {
             $("accountMessage").textContent =
                 data.message || "Login Status नहीं मिल सका।";
@@ -1059,6 +1219,7 @@ function updateAccountUI() {
         $("loggedInBox").style.display = "block";
         $("loggedInName").textContent =
             "स्वागत है, " + (customer.name || customer.full_name || customer.mobile || "Customer");
+        renderCustomerProfile();
     } else {
         button.textContent = "Login";
         $("accountForms").style.display = "block";
@@ -1545,7 +1706,12 @@ async function customerLogout() {
     $("accountOrdersList").removeAttribute("data-loaded");
 
     updateAccountUI();
+    $("accountModal").querySelector(".modal-box").appendChild($("loggedInBox"));
     closeAccount();
+    const clean = new URL(window.location.href);
+    clean.searchParams.delete("page");
+    clean.searchParams.delete("id");
+    window.location.href = clean.pathname + clean.search + clean.hash;
 }
 
 /* Search Box */
@@ -1599,8 +1765,10 @@ document.addEventListener("keydown",event => {
 $("currentYear").textContent = new Date().getFullYear();
 
 updateCartCount();
-loadCatalog();
-checkCustomer().then(handleCashfreeReturn);
+Promise.all([loadCatalog(), checkCustomer()]).then(() => {
+    renderCurrentPage();
+    handleCashfreeReturn();
+});
 </script>
 </body>
 </html>
