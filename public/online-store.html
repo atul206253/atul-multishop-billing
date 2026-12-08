@@ -35,7 +35,14 @@ button{cursor:pointer}
 .hero-slider{width:100%;height:400px;position:relative}
 position:relative}
     
-.hero-slider img{width:100%;height:100%;object-fit:cover;display:none}
+.hero-slider img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:none;
+  background:#e8eef7;
+}
+    
 .hero-slider img.active{display:block}
 .hero-empty{display:flex;width:100%;height:100%;align-items:center;justify-content:center;color:#61728a;font-weight:bold}
 .slider-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px}
