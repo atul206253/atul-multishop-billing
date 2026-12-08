@@ -218,63 +218,9 @@ button{cursor:pointer}
 .page-view-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .page-view-head h2{margin:0;color:var(--navy);font-size:22px}
 .page-back-btn{border:1px solid var(--border);background:#f5f8fd;color:var(--navy);padding:9px 13px;border-radius:7px;font-weight:bold}
-/* Product Details: Image Top, Full Details Below */
-.product-detail-layout{
-    display:flex;
-    flex-direction:column;
-    gap:22px;
-    width:100%;
-}
-
-.product-detail-page-image{
-    width:100%;
-    min-height:300px;
-    max-height:550px;
-    background:#f4f6fa;
-    border-radius:9px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-}
-
-.product-detail-page-image img{
-    width:100%;
-    height:100%;
-    max-height:550px;
-    object-fit:contain;
-    display:block;
-}
-
-.product-detail-page-category{
-    color:var(--blue);
-    font-size:14px;
-    margin-bottom:10px;
-}
-
-.product-detail-page-name{
-    font-size:25px;
-    color:var(--navy);
-    margin:0 0 12px;
-}
-
-.product-detail-page-price{
-    font-size:25px;
-    font-weight:bold;
-    color:var(--green);
-    margin:12px 0;
-}
-
-.product-detail-page-description{
-    white-space:pre-wrap;
-    line-height:1.9;
-    color:#526174;
-    overflow-wrap:anywhere;
-    margin:15px 0;
-    font-size:15px;
-}
-
-    
+.product-detail-layout{display:grid;grid-template-columns:minmax(240px, .9fr) minmax(0,1.1fr);gap:25px}
+.product-detail-page-image{width:100%;min-height:300px;background:#f4f6fa;border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-detail-page-image img{width:100%;height:100%;max-height:440px;object-fit:contain}
 .product-detail-page-category{color:var(--blue);font-size:13px;margin-bottom:8px}
 .product-detail-page-name{font-size:25px;color:var(--navy);margin:0 0 12px}
 .product-detail-page-price{font-size:24px;font-weight:bold;color:var(--green);margin:12px 0}
@@ -354,16 +300,6 @@ button{cursor:pointer}
 </aside>
 
 <main class="content">
-
-<section class="section" id="featuredSection">
-<div class="section-head">
-<h2>Featured Products</h2>
-<small>Top 5 Products</small>
-</div>
-<div class="product-grid" id="featuredProductGrid">
-<div class="loading">Products लोड हो रहे हैं...</div>
-</div>
-</section>
 
 <section class="section" id="products">
 <div class="section-head">
@@ -748,21 +684,11 @@ function renderProductCards(products) {
 function renderProducts() {
     visibleProducts = getFilteredProducts();
     const grid = $("productGrid");
-    const featuredGrid = $("featuredProductGrid");
     const count = visibleProducts.length;
 
     $("productCount").textContent = searchTerm.trim()
         ? count + " Products मिले"
         : count + " Products";
-
-    const isDefaultCatalog = !searchTerm.trim() && activeCategory === "all";
-    $("featuredSection").style.display = isDefaultCatalog ? "" : "none";
-    if (isDefaultCatalog) {
-        const featured = allProducts.slice(0, 5);
-        featuredGrid.innerHTML = featured.length
-            ? renderProductCards(featured)
-            : '<div class="empty">अभी कोई Product उपलब्ध नहीं है।</div>';
-    }
 
     if (!count) {
         const message = searchTerm.trim()
@@ -782,8 +708,7 @@ function handleProductGridClick(event) {
     event.stopPropagation();
 
     const productId = button.dataset.productId;
-    const pool = button.closest("#featuredProductGrid") ? allProducts.slice(0,5) : visibleProducts;
-    const product = pool.find(item => productKey(item) === productId);
+    const product = visibleProducts.find(item => productKey(item) === productId);
     if (!product) {
         alert("Product की जानकारी नहीं मिल सकी। कृपया पेज Refresh करें।");
         return;
@@ -792,7 +717,6 @@ function handleProductGridClick(event) {
     if (button.dataset.action === "buy") buySelectedProduct(product);
 }
 $("productGrid").addEventListener("click", handleProductGridClick);
-$("featuredProductGrid").addEventListener("click", handleProductGridClick);
 
 function applySearch(shouldScroll = false) {
     searchTerm = $("storeSearchField").value.trim();
