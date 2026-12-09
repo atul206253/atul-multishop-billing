@@ -737,6 +737,29 @@ function handleProductGridClick(event) {
     if (button.dataset.action === "details") showProductDetails(product);
     if (button.dataset.action === "buy") buySelectedProduct(product);
 }
+
+
+function formatProductDescription(description) {
+    const safe = String(description || "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[ch]);
+
+    return safe
+        .replace(/\r\n/g, "\n")
+        .replace(/^#{1,6}\s+(.+)$/gm, "<h3>$1</h3>")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/__(.*?)__/g, "<strong>$1</strong>")
+        .replace(/^\s*[-•✓]\s+(.+)$/gm, "<div class='description-list'>✓ $1</div>")
+        .replace(/^\s*(\d+)\.\s+(.+)$/gm, "<div class='description-list'>$1. $2</div>")
+        .replace(/\n/g, "<br>");
+}
+
+
+    
 $("productGrid").addEventListener("click", handleProductGridClick);
 
 function applySearch(shouldScroll = false) {
@@ -830,7 +853,7 @@ function renderProductDetailsPage(product) {
                 <div class="product-detail-page-price">${money(price)}
                     ${oldPrice > price ? `<span class="details-old-price">${money(oldPrice)}</span>` : ""}
                 </div>
-                <div class="product-detail-page-description">${escapeHTML(description)}</div>
+                <div class="product-detail-page-description">${formatProductDescription(description)}</div>
                 <button type="button" class="details-buy-btn" id="productPageBuyButton">Buy Now</button>
             </div>
         </div>`;
@@ -1406,6 +1429,34 @@ function printCustomerInvoice(orderIndex) {
 <title>Atul Jan Seva Kendra - Online - Invoice ${safeInvoiceNumber}</title>
 
 <style>
+
+
+.product-detail-page-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-page-description h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #123b72;
+    margin: 15px 0 8px;
+}
+
+.product-detail-page-description strong {
+    font-weight: 700;
+    color: #123b72;
+}
+
+.description-list {
+    margin: 5px 0;
+    padding-left: 5px;
+}
+
+
+
 *{box-sizing:border-box}
 body{margin:0;padding:25px;font-family:Arial,Helvetica,sans-serif;color:#222;background:#f2f4f8}
 .invoice{max-width:850px;margin:auto;padding:35px;background:#fff;border:1px solid #ddd}
