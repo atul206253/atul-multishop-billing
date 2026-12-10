@@ -156,20 +156,35 @@ th{background:#f3f6fb;color:#42536d;white-space:nowrap}
 
 <body>
 
+
+
+
+
+
+
+
+
+  
 <header>
   <div>
     <h2>MAIN ADMIN PANEL</h2>
     <small id="adminInfo">Admin डेटा लोड हो रहा है...</small>
   </div>
 
-  <div>
-    <button class="store-admin-btn" id="storeAdminButton"
-      onclick="openStoreAdmin()" hidden>
-      E-Store Management
-    </button>
-    <button class="refresh" onclick="loadAdmin()">Refresh</button>
-    <button class="logout" onclick="logout()">Logout</button>
-  </div>
+<div>
+  <button class="store-admin-btn" id="storeAdminButton"
+    onclick="openStoreAdmin()" hidden>
+    E-Store Management
+  </button>
+
+  <a href="/online-store" target="_blank" rel="noopener noreferrer"
+    style="color:#245bd4;text-decoration:none;font-size:13px;font-weight:bold;margin-right:12px">
+    View Store ↗
+  </a>
+
+  <button class="refresh" onclick="loadAdmin()">Refresh</button>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
 </header>
 
 <main class="container">
@@ -451,6 +466,17 @@ function openStoreAdmin() {
   location.href = "/store-admin";
 }
 
+
+
+
+
+
+
+
+
+
+
+  
 /* OPERATOR PASSWORD CHANGE */
 function openPasswordModal(userId) {
   const operator = adminUsers.find(u => String(u.id) === String(userId));
