@@ -44,8 +44,6 @@ function cleanText(value, maxLength = 5000) {
   return String(value ?? "").trim().slice(0, maxLength);
 }
 
-
-
 function bytesToHex(bytes) {
   return Array.from(new Uint8Array(bytes))
     .map(b => b.toString(16).padStart(2, "0"))
@@ -77,11 +75,6 @@ async function hashPassword(password, salt) {
   return bytesToHex(hash);
 }
 
-
-
-
-
-
 function validPrice(value, fieldName) {
   const number = Number(value ?? 0);
 
@@ -105,61 +98,62 @@ export async function onRequestPost({ request, env }) {
     const action = cleanText(body.action, 50);
 
     // CUSTOMER PASSWORD RESET
-if (action === "customer_password_reset") {
-  const customerId = cleanText(body.customer_id, 100);
-  const newPassword = String(body.new_password || "");
+    if (action === "customer_password_reset") {
+      const customerId = cleanText(body.customer_id, 100);
+      const newPassword = String(body.new_password || "");
 
-  if (!customerId) {
-    return json({
-      success: false,
-      message: "Customer ID नहीं मिली।"
-    }, 400);
-  }
+      if (!customerId) {
+        return json({
+          success: false,
+          message: "Customer ID नहीं मिली।"
+        }, 400);
+      }
 
-  if (newPassword.length < 8 || newPassword.length > 128) {
-    return json({
-      success: false,
-      message: "Password कम से कम 8 और अधिकतम 128 अक्षरों का होना चाहिए।"
-    }, 400);
-  }
+      if (newPassword.length < 8 || newPassword.length > 128) {
+        return json({
+          success: false,
+          message: "Password कम से कम 8 और अधिकतम 128 अक्षरों का होना चाहिए।"
+        }, 400);
+      }
 
-  const customer = await env.DB.prepare(`
-    SELECT id, customer_name, mobile
-    FROM store_accounts
-    WHERE id = ? AND role = 'customer'
-    LIMIT 1
-  `).bind(customerId).first();
+      const customer = await env.DB.prepare(`
+        SELECT id, customer_name, mobile
+        FROM store_accounts
+        WHERE id = ? AND role = 'customer'
+        LIMIT 1
+      `).bind(customerId).first();
 
-  if (!customer) {
-    return json({
-      success: false,
-      message: "Customer Account नहीं मिला।"
-    }, 404);
-  }
+      if (!customer) {
+        return json({
+          success: false,
+          message: "Customer Account नहीं मिला।"
+        }, 404);
+      }
 
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const passwordSalt = bytesToHex(salt);
-  const passwordHash = await hashPassword(newPassword, salt);
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const passwordSalt = bytesToHex(salt);
+      const passwordHash = await hashPassword(newPassword, salt);
 
-  await env.DB.batch([
-    env.DB.prepare(`
-      UPDATE store_accounts
-      SET password_hash = ?, password_salt = ?
-      WHERE id = ? AND role = 'customer'
-    `).bind(passwordHash, passwordSalt, customerId),
+      await env.DB.batch([
+        env.DB.prepare(`
+          UPDATE store_accounts
+          SET password_hash = ?, password_salt = ?
+          WHERE id = ? AND role = 'customer'
+        `).bind(passwordHash, passwordSalt, customerId),
 
-    env.DB.prepare(`
-      DELETE FROM store_account_sessions
-      WHERE account_id = ?
-    `).bind(customerId)
-  ]);
+        env.DB.prepare(`
+          DELETE FROM store_account_sessions
+          WHERE account_id = ?
+        `).bind(customerId)
+      ]);
 
-  return json({
-    success: true,
-    message: "Customer का Password सफलतापूर्वक बदल दिया गया है। पुराने Login Sessions बंद कर दिए गए हैं।",
-    customer_id: customerId
-  });
-}
+      return json({
+        success: true,
+        message: "Customer का Password सफलतापूर्वक बदल दिया गया है। पुराने Login Sessions बंद कर दिए गए हैं।",
+        customer_id: customerId
+      });
+    }
+
     // CUSTOMER BLOCK / UNBLOCK
     if (action === "customer_status") {
       const customerId = cleanText(body.customer_id, 100);
@@ -194,7 +188,6 @@ if (action === "customer_password_reset") {
       }
 
       if (status === "blocked") {
-        // Customer के सभी पुराने Login Sessions बंद करें
         await env.DB.batch([
           env.DB.prepare(`
             UPDATE store_accounts
@@ -216,7 +209,6 @@ if (action === "customer_password_reset") {
         });
       }
 
-      // Customer को Unblock करें
       await env.DB.prepare(`
         UPDATE store_accounts
         SET status = 'active'
@@ -231,6 +223,59 @@ if (action === "customer_password_reset") {
       });
     }
 
+    // ORDER STATUS UPDATE (ADMIN)
+    if (action === "order_status_update") {
+      const orderId = cleanText(body.order_id, 100);
+      const status = cleanText(body.status, 20).toLowerCase();
+
+      if (!orderId) {
+        return json({
+          success: false,
+          message: "Order ID नहीं मिली।"
+        }, 400);
+      }
+
+      if (status !== "completed") {
+        return json({
+          success: false,
+          message: "अभी केवल Completed Status सेट किया जा सकता है।"
+        }, 400);
+      }
+
+      const order = await env.DB.prepare(`
+        SELECT id, payment_status
+        FROM store_orders
+        WHERE id = ?
+        LIMIT 1
+      `).bind(orderId).first();
+
+      if (!order) {
+        return json({
+          success: false,
+          message: "Order नहीं मिला।"
+        }, 404);
+      }
+
+      if (!["paid", "success"].includes(String(order.payment_status || "").toLowerCase())) {
+        return json({
+          success: false,
+          message: "केवल सफल Payment वाले Order को Completed किया जा सकता है।"
+        }, 400);
+      }
+
+      await env.DB.prepare(`
+        UPDATE store_orders
+        SET order_status = 'completed',
+            updated_at = CURRENT_TIMESTAMP
+        WHERE id = ?
+      `).bind(orderId).run();
+
+      return json({
+        success: true,
+        message: "Order सफलतापूर्वक Completed कर दिया गया है।",
+        order_status: "completed"
+      });
+    }
 
     // ORDER DOWNLOAD LINK SAVE
     if (action === "order_delivery_save") {
