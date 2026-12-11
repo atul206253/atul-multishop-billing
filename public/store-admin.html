@@ -1017,7 +1017,66 @@ function renderOrders(){
      <td style="white-space:normal;min-width:320px">${productList}</td>
      <td><strong>${orderMoney(order.total_amount)}</strong></td>
      <td>${esc(orderPaymentLabel(order.payment_status))}</td>
-     <td>${esc(orderStatusLabel(order.order_status))}</td>
+
+
+/* ORDER STATUS UPDATE */
+
+$('orderRows').addEventListener('click',async function(event){
+ const button=event.target.closest('[data-complete-order="1"]');
+ if(!button)return;
+
+ const orderId=button.dataset.orderId;
+
+ if(!confirm('क्या आप इस Order को Completed करना चाहते हैं?'))return;
+
+ button.disabled=true;
+ button.textContent='Updating...';
+
+ try{
+  const result=await postAction({
+   action:'order_status_update',
+   order_id:orderId,
+   status:'completed'
+  });
+
+  alert(result.message||'Order Completed हो गया।');
+  await loadOrders();
+
+ }catch(error){
+  alert('Order Status Update Error:\n'+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent='Mark Completed';
+ }
+});
+
+
+
+
+
+<td>
+ ${esc(orderStatusLabel(order.order_status))}
+ ${String(order.order_status||'').toLowerCase()!=='completed' &&
+   ['paid','success'].includes(String(order.payment_status||'').toLowerCase())
+   ?`<div style="margin-top:7px">
+      <button
+       type="button"
+       class="primary"
+       data-complete-order="1"
+       data-order-id="${esc(order.id)}"
+      >Mark Completed</button>
+     </div>`
+   :''}
+</td>
+
+
+
+
+
+
+
+
+    
      <td>${esc(order.cashfree_payment_id||'—')}</td>
      <td>${esc(orderDate(order.created_at))}</td>
     </tr>
